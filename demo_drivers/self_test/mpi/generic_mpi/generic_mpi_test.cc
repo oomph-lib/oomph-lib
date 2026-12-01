@@ -432,6 +432,9 @@ int main(int argc, char* argv[])
     "A valid unequal distributed row partition didn't behave as expected.");
 
 
+   // Check construtions of illegal distributions and make sure they
+   // throw errors in paranoid mode
+#ifdef PARANOID
 
    // Construct three deliberately illegal distributed partitions. The
    // per-rank constructor gathers every rank's interval, so all ranks must
@@ -444,7 +447,6 @@ int main(int argc, char* argv[])
    //-----------------------------------------------------------------------
    if (my_rank == 0)
     {
-
      // Gap: rank 0 owns row 0, while every rank p>0 owns
      // row p+1. Thus global row 1 is unowned and rank 1 starts at row 2
      // rather than at the endpoint of rank 0's interval.
@@ -529,7 +531,7 @@ int main(int argc, char* argv[])
     }
 
 
-
+  
    // Check legal partitions in which one or more ranks own no rows. Processors
    // with zero rows are permitted provided that the rows owned by all remaining
    // processors form an ordered, contiguous partition of all global rows.
@@ -692,8 +694,14 @@ int main(int argc, char* argv[])
    // Restore the library default for tests that follow.
    LinearAlgebraDistribution::Suppress_warning_about_zero_row_distribution =
     false;
+
+#endif // endif for paranoid only checks
+   
   }
 
+
+
+ 
  // Show us how many rows this processor holds
  oomph_info << "distributed distribution: first_row and nrow_local: "
             << distributed_distribution.first_row() << " "
