@@ -112,9 +112,6 @@
   <div class="headertitle"><div class="title">SimpleSpineMesh&lt; ELEMENT &gt; Class Template Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Simple spine mesh class derived from standard 2D mesh. Vertical lines of nodes are located on spines.  
- <a href="classSimpleSpineMesh.html#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for SimpleSpineMesh&lt; ELEMENT &gt;:</div>
 <div class="dyncontent">
@@ -125,25 +122,20 @@ Inheritance diagram for SimpleSpineMesh&lt; ELEMENT &gt;:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a671d96f0143dfeb7aaba8af56c0c0620" id="r_a671d96f0143dfeb7aaba8af56c0c0620"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimpleSpineMesh.html">typedef</a> <a class="el" href="classSimpleSpineMesh.html">double</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#a671d96f0143dfeb7aaba8af56c0c0620">HeightFctPt</a>) (<a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">double</a> &amp;<a class="el" href="classSimpleSpineMesh.html">x</a>)</td></tr>
-<tr class="memdesc:a671d96f0143dfeb7aaba8af56c0c0620"><td class="mdescLeft">&#160;</td><td class="mdescRight">Function pointer to function, h(x), that may be used to specify the "height" of the domain, by assigning the function values to the spine heights.  <br /></td></tr>
 <tr class="separator:a671d96f0143dfeb7aaba8af56c0c0620"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a69815e3a950e6e5ede2f85004796dadb" id="r_a69815e3a950e6e5ede2f85004796dadb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#a69815e3a950e6e5ede2f85004796dadb">SimpleSpineMesh</a> (<a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">unsigned</a> &amp;<a class="el" href="classSimpleSpineMesh.html">nx</a>, <a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">unsigned</a> &amp;<a class="el" href="classSimpleSpineMesh.html">ny</a>, <a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">double</a> &amp;<a class="el" href="classSimpleSpineMesh.html">lx</a>, <a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">double</a> &amp;<a class="el" href="classSimpleSpineMesh.html">h</a>, GeomObject *<a class="el" href="classSimpleSpineMesh.html">substrate_pt</a>, <a class="el" href="classSimpleSpineMesh.html">TimeStepper</a> *<a class="el" href="classSimpleSpineMesh.html">time_stepper_pt</a>=&amp;Mesh::Default_TimeStepper)</td></tr>
-<tr class="memdesc:a69815e3a950e6e5ede2f85004796dadb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor: Pass number of elements in x-direction, number of elements in y-direction, length in x direction, initial height of mesh, and pointer to timestepper (defaults to Steady timestepper)  <br /></td></tr>
 <tr class="separator:a69815e3a950e6e5ede2f85004796dadb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7e3ca1d4c8377de6fe21048d22958cc" id="r_ae7e3ca1d4c8377de6fe21048d22958cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimpleSpineMesh.html#a671d96f0143dfeb7aaba8af56c0c0620">HeightFctPt</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#ae7e3ca1d4c8377de6fe21048d22958cc">height_fct_pt</a> ()</td></tr>
 <tr class="memdesc:ae7e3ca1d4c8377de6fe21048d22958cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access function: Pointer to height function.  <br /></td></tr>
 <tr class="separator:ae7e3ca1d4c8377de6fe21048d22958cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a99398fc7ef50db36d30f6c1d01aa3758" id="r_a99398fc7ef50db36d30f6c1d01aa3758"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimpleSpineMesh.html">double</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#a99398fc7ef50db36d30f6c1d01aa3758">height_fct</a> (<a class="el" href="classSimpleSpineMesh.html">const</a> <a class="el" href="classSimpleSpineMesh.html">double</a> &amp;<a class="el" href="classSimpleSpineMesh.html">x</a>)</td></tr>
-<tr class="memdesc:a99398fc7ef50db36d30f6c1d01aa3758"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height function &ndash; this is called by <a class="el" href="classSimpleSpineMesh.html#a2248fb8df448b0a02377a0cfb6f57851" title="Update the spine heights according to the function specified by height_fct_pt().">update_spine_heights()</a> when spine heights are assigned.  <br /></td></tr>
 <tr class="separator:a99398fc7ef50db36d30f6c1d01aa3758"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2248fb8df448b0a02377a0cfb6f57851" id="r_a2248fb8df448b0a02377a0cfb6f57851"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimpleSpineMesh.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#a2248fb8df448b0a02377a0cfb6f57851">update_spine_heights</a> ()</td></tr>
-<tr class="memdesc:a2248fb8df448b0a02377a0cfb6f57851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the spine heights according to the function specified by <a class="el" href="classSimpleSpineMesh.html#ae7e3ca1d4c8377de6fe21048d22958cc" title="Access function: Pointer to height function.">height_fct_pt()</a>.  <br /></td></tr>
 <tr class="separator:a2248fb8df448b0a02377a0cfb6f57851"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4735e047eab146cafc3090f829373ef2" id="r_a4735e047eab146cafc3090f829373ef2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classSimpleSpineMesh.html">virtual</a> <a class="el" href="classSimpleSpineMesh.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSimpleSpineMesh.html#a4735e047eab146cafc3090f829373ef2">spine_node_update</a> (<a class="el" href="classSimpleSpineMesh.html">SpineNode</a> *<a class="el" href="classSimpleSpineMesh.html">spine_node_pt</a>)</td></tr>
-<tr class="memdesc:a4735e047eab146cafc3090f829373ef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">General node update function implements pure virtual function defined in SpineMesh base class and performs specific node update actions: Nodes are located along vertical "spines" that emanate from the "substrate" (the lower wall) specified by a GeomObject.  <br /></td></tr>
 <tr class="separator:a4735e047eab146cafc3090f829373ef2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
@@ -177,7 +169,6 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
         </tr>
       </table>
 </div><div class="memdoc">
-
 <p>Function pointer to function, h(x), that may be used to specify the "height" of the domain, by assigning the function values to the spine heights. </p>
 
 <p class="definition">Definition at line <a class="el" href="simple__spine__channel_8cc_source.html#l00110">110</a> of file <a class="el" href="simple__spine__channel_8cc_source.html">simple_spine_channel.cc</a>.</p>
@@ -236,14 +227,15 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Constructor: Pass number of elements in x-direction, number of elements in y-direction, length in x direction, initial height of mesh, and pointer to timestepper (defaults to Steady timestepper) </p>
+<p>Constructor: Pass number of elements in x-direction, number of elements in y-direction, length in x direction, initial height of mesh, and pointer to timestepper (defaults to Steady timestepper)</p>
 <p>Constructor for spine 2D mesh: Pass number of elements in x-direction, number of elements in y-direction, axial length and height of layer, pointer to geometric object that specifies the substrate (the lower wall) and pointer to timestepper (defaults to Static timestepper).</p>
-<p>The mesh contains a layer of spine-ified fluid elements (of type ELEMENT; <a class="el" href="classSimpleSpineMesh.html#a69815e3a950e6e5ede2f85004796dadb" title="Constructor: Pass number of elements in x-direction, number of elements in y-direction,...">e.g</a> SpineElement&lt;QCrouzeixRaviartElement&lt;2&gt;) </p>
+<p>The mesh contains a layer of spine-ified fluid elements (of type ELEMENT; <a class="el" href="classSimpleSpineMesh.html#a69815e3a950e6e5ede2f85004796dadb">e.g</a> SpineElement&lt;QCrouzeixRaviartElement&lt;2&gt;) </p>
 
 <p class="definition">Definition at line <a class="el" href="simple__spine__channel_8cc_source.html#l00206">206</a> of file <a class="el" href="simple__spine__channel_8cc_source.html">simple_spine_channel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="simple__spine__channel_8cc_source.html#l00190">SimpleSpineMesh&lt; ELEMENT &gt;::Substrate_pt</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="spine__channel_8cc_source.html#l00237">SinusoidalWall::d2position()</a>, <a class="el" href="spine__channel_8cc_source.html#l00258">SinusoidalWall::d2position()</a>, <a class="el" href="spine__channel_8cc_source.html#l00218">SinusoidalWall::dposition()</a>, <a class="el" href="spine__channel_8cc_source.html#l00184">SinusoidalWall::position()</a>, and <a class="el" href="spine__channel_8cc_source.html#l00158">SinusoidalWall::position()</a>.</p>
 
 </div>
 </div>
@@ -273,8 +265,7 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Height function &ndash; this is called by <a class="el" href="classSimpleSpineMesh.html#a2248fb8df448b0a02377a0cfb6f57851" title="Update the spine heights according to the function specified by height_fct_pt().">update_spine_heights()</a> when spine heights are assigned. </p>
+<p>Height function &ndash; this is called by <a class="el" href="classSimpleSpineMesh.html#a2248fb8df448b0a02377a0cfb6f57851">update_spine_heights()</a> when spine heights are assigned. </p>
 
 <p class="definition">Definition at line <a class="el" href="simple__spine__channel_8cc_source.html#l00121">121</a> of file <a class="el" href="simple__spine__channel_8cc_source.html">simple_spine_channel.cc</a>.</p>
 
@@ -342,7 +333,6 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
   </tr>
 </table>
 </div><div class="memdoc">
-
 <p>General node update function implements pure virtual function defined in SpineMesh base class and performs specific node update actions: Nodes are located along vertical "spines" that emanate from the "substrate" (the lower wall) specified by a GeomObject. </p>
 
 <p class="definition">Definition at line <a class="el" href="simple__spine__channel_8cc_source.html#l00157">157</a> of file <a class="el" href="simple__spine__channel_8cc_source.html">simple_spine_channel.cc</a>.</p>
@@ -373,7 +363,6 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
   </tr>
 </table>
 </div><div class="memdoc">
-
 <p>Update the spine heights according to the function specified by <a class="el" href="classSimpleSpineMesh.html#ae7e3ca1d4c8377de6fe21048d22958cc" title="Access function: Pointer to height function.">height_fct_pt()</a>. </p>
 
 <p class="definition">Definition at line <a class="el" href="simple__spine__channel_8cc_source.html#l00137">137</a> of file <a class="el" href="simple__spine__channel_8cc_source.html">simple_spine_channel.cc</a>.</p>
@@ -506,7 +495,7 @@ template&lt;<a class="el" href="classSimpleSpineMesh.html">class</a> <a class="e
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:58:20
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:23:19
         </div>
       </div>
     </footer>

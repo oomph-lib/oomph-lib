@@ -327,12 +327,12 @@ We shall now construct a particular set of piecewise linear basis functions --- 
  The finite-\/element shape functions have finite support; in particular, the function $ \psi_j(x) $ is nonzero only in the vicinity of node j and varies linearly between one (at node j) and zero (at nodes $ j-1 $ and $ j+1 $). Furthermore, the shape functions satisfy the "{}interpolation condition"{}  \[  \psi_j(X_i) = \delta_{ij} = 
      \left\{\begin{array}{c} 1, \mbox{ if } i=j,\\
      0, \mbox{ if } i\neq j, \end{array}\right. \] where $ \delta_{ij}$ is the Kronecker delta. ~\newline
- The coefficients $V_j$ in an expansion of the form \[ \tilde{v}(x) = \sum_{j=1}^{N} V_j \ \psi_j(x)\] have a straightforward interpretation\+: $V_j$ is the value of the function $ v(x) $ at node $ j $. The global shape functions vary linearly between the nodes, and so $ \tilde{v}(x) $ provides piecewise linear interpolation between the `nodal values' $V_j$.
+ The coefficients $V_j$ in an expansion of the form \[ \tilde{v}(x) = \sum_{j=1}^{N} V_j \ \psi_j(x)\] have a straightforward interpretation\+: $V_j$ is the value of the function $ v(x) $ at node $ j $. The global shape functions vary linearly between the nodes, and so $ \tilde{v}(x) $ provides piecewise linear interpolation between the "{}nodal values"{} $V_j$.
 
  
 \begin{DoxyImage}
 \includegraphics[width=0.75\textwidth]{fe_is_interpolant}
-\doxyfigcaption{The superposition of the (global) linear finite-\/element shape functions provides a piecewise linear interpolation between the \`{}nodal values\textquotesingle{}. }
+\doxyfigcaption{The superposition of the (global) linear finite-\/element shape functions provides a piecewise linear interpolation between the nodal values. }
 \end{DoxyImage}
 
 
@@ -442,12 +442,7 @@ Furthermore, we associate each unknown nodal value, $ U_j $, with a distinct equ
 \begin{center} {\bfseries{ Algorithm 3\+: Finite Element solution of problem P1 }} \end{center}  ~\newline
  {\bfseries{ Phase 1\+: Setup}}
 \begin{DoxyItemize}
-\item Discretise the domain with $ N $ nodes which are located at $ X_j, \ j=1,...,N$, and choose the order of the global shape functions $ \psi_j(x).$ \tabulinesep=1mm
-\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
-\hline
-\\\cline{1-1}
-\end{longtabu}
-
+\item Discretise the domain with $ N $ nodes which are located at $ X_j, \ j=1,...,N$, and choose the order of the global shape functions $ \psi_j(x).$
 \item Initialise the total number of unknowns, $M=0.$
 \item Loop over all nodes $ j=1,...,N $\+:
 \begin{DoxyItemize}
@@ -474,9 +469,6 @@ Furthermore, we associate each unknown nodal value, $ U_j $, with a distinct equ
 \end{DoxyItemize}
 
 {\bfseries{ Phase 2\+: Solution }} ~\newline
-\tabulinesep=1mm
-\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
-\hline
 
 \begin{DoxyItemize}
 \item Loop over all nodes $ k=1,...,N$\+:
@@ -497,16 +489,11 @@ Furthermore, we associate each unknown nodal value, $ U_j $, with a distinct equ
       \]
 \end{DoxyItemize}
 \end{DoxyItemize}
-\end{DoxyItemize}\\\cline{1-1}
-\end{longtabu}
-
+\end{DoxyItemize}
 \begin{DoxyItemize}
 \item Solve the $ M \times M$ linear system  \[ \sum_{j=1}^{M}  J_{kj} \ y_j = - r_k 
         \mbox{\ \  \ for $k=1,...,M.$} \] for $ y_k \ (k=1,...,M)$.
-\end{DoxyItemize}\tabulinesep=1mm
-\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
-\hline
-
+\end{DoxyItemize}
 \begin{DoxyItemize}
 \item Loop over all nodes $ j=1,...,N$\+:
 \begin{DoxyItemize}
@@ -514,11 +501,7 @@ Furthermore, we associate each unknown nodal value, $ U_j $, with a distinct equ
 \item If $ {\cal E}(j) \ne -1 $\+:
 \item Correct the initial guess via \[ U_{{\cal E}(j)} =  U_{{\cal E}(j)} +  y_{{\cal E}(j)} \]
 \end{DoxyItemize}. ~\newline
-   
-\end{DoxyItemize}\\\cline{1-1}
-\end{longtabu}
 
-\begin{DoxyItemize}
 \item P1 is a linear problem, so $ U_j  \ (j=1,...,N) $ is the exact solution. For nonlinear problems, we would have to continue the \doxylink{index_Newton}{Newton} iteration until the residuals $r_k \ (k=1,...,M) $ were sufficiently small.
 \end{DoxyItemize}
 
@@ -1275,10 +1258,9 @@ Concrete problems, such as the {\ttfamily Fish\+Poisson\+Problem} discussed abov
 
 Here is an overview of overall data structure, as required by the Poisson problems described above. The complete data structure implemented in {\ttfamily oomph-\/lib} contains numerous extensions to permit the solution of time-\/dependent problems, problems with many nodal values, problems in deforming domains, adaptive mesh refinement and many other features. A complete description of \href{../../the_data_structure/html/index.html}{\texttt{ the data structure }} is given elsewhere.
 
-\begin{center} \tabulinesep=1mm
+\begin{center} \begin{center} \tabulinesep=1mm
 \begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
 \hline
-\begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
 \begin{center} {\bfseries{Data\+:}} \end{center} 
 \begin{DoxyItemize}
 \item Stores and provides access to\+:
@@ -1292,8 +1274,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item assign global equation numbers to all unknown values.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-{\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\end{center}  \begin{center} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Node\+:}} ~\newline
 \mbox{[}derived from {\bfseries{Data}}\mbox{]} \end{center} 
 \begin{DoxyItemize}
@@ -1303,15 +1287,12 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item the Eulerian coordinates of the Node.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center} \\\cline{1-1}
 \end{longtabu}
-\end{center} 
+\end{center}  \end{center} 
 
-\begin{center}\tabulinesep=1mm
+\begin{center} \begin{center} \tabulinesep=1mm
 \begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
 \hline
-\begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
 \begin{center} {\bfseries{Generalised\+Element\+:}} \end{center} 
 \begin{DoxyItemize}
 \item Stores and provides access to\+:
@@ -1328,8 +1309,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item return the number of degrees of freedom (= the total number of unknowns) in the element.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}  \begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\end{center}  \begin{center} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Finite\+Element\+:}} ~\newline
 \mbox{[}derived from {\bfseries{Generalised\+Element}}\mbox{]} \end{center} 
 \begin{DoxyItemize}
@@ -1354,8 +1337,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item assign local equation numbers to the values stored at the {\ttfamily Nodes}.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}  {\begin{tabularx}{\linewidth}{|*{2}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\end{center}  \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Specific Geometric Element\+:}} \mbox{[}e.\+g. a {\ttfamily QElement}\mbox{]} ~\newline
  \mbox{[}derived from {\bfseries{Finite\+Element}}\mbox{]} \end{center} 
 \begin{DoxyItemize}
@@ -1391,8 +1376,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \begin{DoxyItemize}
 \item Templating is often used to implement the equations in arbitrary spatial dimensions, such as {\ttfamily Poisson\+Equations$<$\+DIM$>$}.   
 \end{DoxyItemize}\\\cline{1-2}
-\end{tabularx}}
-\begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\begin{center} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Specific Element\+:}} \mbox{[}e.\+g. a {\ttfamily QPoisson\+Element}\mbox{]} ~\newline
  \mbox{[}Derived from a {\bfseries{Specific Equation }} and a {\bfseries{Specific Geometric Element}} by multiple inheritance\mbox{]} \end{center}  
 
@@ -1402,22 +1389,17 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \begin{DoxyItemize}
 \item specify the number of nodal values etc. to be stored at each {\ttfamily Node}; this implements the virtual functions ~\newline
  \mbox{[}V4\mbox{]} defined in {\ttfamily Finite\+Element}.
-\item provide any additional functionality that might be required at the {\bfseries{Specific}} {\bfseries{Element}} level. 
+\item provide any additional functionality that might be required at the {\bfseries{Specific}} {\bfseries{Element}} level.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center} \\\cline{1-1}
 \end{longtabu}
-\end{center}  
-
-\begin{center} \end{center} 
+\end{center}  \end{center} 
 
 {\bfseries{Note\+:}} The subdivision into classes that define the element geometry and the specific equations to be solved is often useful but not compulsory. It is possible (and in some cases probably preferable) to provide the complete implementation for a specific element in a single class. Furthermore, not all elements in {\ttfamily oomph-\/lib} need to be {\ttfamily Finite\+Elements}. It is possible to formulate fully functional Generalised\+Elements. Such elements are often used to formulate discrete constraints or boundary conditions.
 
-\begin{center} \tabulinesep=1mm
+\begin{center} \begin{center} \tabulinesep=1mm
 \begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
 \hline
-\begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
 \begin{center} {\bfseries{Mesh\+:}} \end{center} 
 \begin{DoxyItemize}
 \item Stores and provides access to\+:
@@ -1432,8 +1414,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item execute the {\ttfamily Generalised\+Element\+::assign\+\_\+local\+\_\+eqn\+\_\+numbers()} function for all constituent Generalised\+Elements.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}  \begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\end{center}  \begin{center} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Specific Mesh\+:}} ~\newline
 \mbox{[}derived from {\bfseries{Mesh}}\mbox{]} \end{center} 
 \begin{DoxyItemize}
@@ -1446,15 +1430,12 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \end{DoxyItemize}
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}    \\\cline{1-1}
 \end{longtabu}
-\end{center} 
+\end{center}  \end{center} 
 
-\begin{center} \tabulinesep=1mm
+\begin{center} \begin{center} \tabulinesep=1mm
 \begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
 \hline
-\begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
 \begin{center} {\bfseries{Problem\+:}} \end{center} 
 \begin{DoxyItemize}
 \item Stores and provides access to\+:
@@ -1472,8 +1453,10 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item allow the entire Problem to be written to disk, in a format that allows restarts.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}  \begin{center} {\begin{tabularx}{\linewidth}{|*{1}{>{\raggedright\arraybackslash}X|}}\hline
+\end{longtabu}
+\end{center}  \begin{center} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
+\hline
 \begin{center} {\bfseries{Specific Problem\+:}} ~\newline
 \mbox{[}derived from {\bfseries{Problem}}\mbox{]} \end{center} 
 \begin{DoxyItemize}
@@ -1493,10 +1476,8 @@ Here is an overview of overall data structure, as required by the Poisson proble
 \item perform the post-\/processing of the results.   
 \end{DoxyItemize}
 \end{DoxyItemize}\\\cline{1-1}
-\end{tabularx}}
-\end{center}    \\\cline{1-1}
 \end{longtabu}
-\end{center} 
+\end{center}  \end{center} 
 
 \DoxyHorRuler{0}
  \DoxyHorRuler{0}

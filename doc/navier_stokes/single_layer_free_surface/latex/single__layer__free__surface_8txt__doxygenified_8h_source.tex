@@ -142,8 +142,8 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00139}00139\ \textcolor{comment}{the\ motion\ of\ the\ free\ surface.\ This\ is\ achieved\ by\ treating\ the}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00140}00140\ \textcolor{comment}{interior\ of\ the\ mesh\ as\ a\ fictitious\ elastic\ solid,\ and\ solving\ a}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00141}00141\ \textcolor{comment}{solid\ mechanics\ problem\ for\ the\ (unknown)\ nodal\ positions.\ This}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00142}00142\ \textcolor{comment}{technique,\ which\ will\ subsequently\ be\ referred\ to\ as\ a\ \`{}pseudo-\/solid}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00143}00143\ \textcolor{comment}{node-\/update\ strategy',\ employs\ wrapper\ elements\ to}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00142}00142\ \textcolor{comment}{technique,\ which\ will\ subsequently\ be\ referred\ to\ as\ a\ "{}pseudo-\/solid}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00143}00143\ \textcolor{comment}{node-\/update\ strategy"{},\ employs\ wrapper\ elements\ to}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00144}00144\ \textcolor{comment}{existing\ fluid\ and\ solid\ equation\ classes.\ The\ specific\ element\ used}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00145}00145\ \textcolor{comment}{in\ this\ example\ is\ a\ \(\backslash\)c\ PseudoSolidNodeUpdateElement<QCrouzeixRaviartElement<2>,\ \(\backslash\)c\ QPVDElement<2,3>\ \(\backslash\)c\ >}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00146}00146\ \textcolor{comment}{element,\ which\ takes\ two\ template\ arguments.\ The\ first\ is\ the\ standard}}
@@ -153,9 +153,9 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00150}00150\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00151}00151\ \textcolor{comment}{The\ deformation\ of\ the\ free\ surface\ boundary\ is\ imposed\ by\ introducing}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00152}00152\ \textcolor{comment}{a\ field\ of\ Lagrange\ multipliers\ at\ the\ free\ surface,\ following\ the}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00153}00153\ \textcolor{comment}{method\ outlined\ in\ Cairncross\ et\ al.,\ \`{}A\ finite\ element\ method\ for}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00153}00153\ \textcolor{comment}{method\ outlined\ in\ Cairncross\ et\ al.,\ "{}A\ finite\ element\ method\ for}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00154}00154\ \textcolor{comment}{free\ surface\ flows\ of\ incompressible\ fluids\ in\ three\ dimensions.\ Part}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00155}00155\ \textcolor{comment}{I.\ Boundary\ fitted\ mesh\ motion'\ (2000).\ These\ new\ unknowns\ are\ stored}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00155}00155\ \textcolor{comment}{I.\ Boundary\ fitted\ mesh\ motion"{}\ (2000).\ These\ new\ unknowns\ are\ stored}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00156}00156\ \textcolor{comment}{as\ nodal\ values,\ and\ so\ the\ vector\ of\ values\ at\ each\ node\ is\ resized}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00157}00157\ \textcolor{comment}{accordingly.\ Since\ this\ introduces\ further\ degrees\ of\ freedom\ into\ the}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00158}00158\ \textcolor{comment}{problem,\ we\ require\ an\ additional\ equation:\ the\ kinematic\ boundary}}
@@ -176,9 +176,9 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00173}00173\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00174}00174\ \textcolor{comment}{Within\ a\ finite\ element\ framework,\ the\ dynamic\ boundary\ condition\ is}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00175}00175\ \textcolor{comment}{incorporated\ as\ contributions\ to\ each\ of\ the\ momentum\ equations\ at\ the}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00176}00176\ \textcolor{comment}{free\ surface.\ We\ refer\ to\ Ruschak,\ \`{}A\ method\ for\ incorporating\ free}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00176}00176\ \textcolor{comment}{free\ surface.\ We\ refer\ to\ Ruschak,\ "{}A\ method\ for\ incorporating\ free}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00177}00177\ \textcolor{comment}{boundaries\ with\ surface\ tension\ in\ finite\ element\ fluid-\/flow}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00178}00178\ \textcolor{comment}{simulators'\ (1980),\ for\ details\ on\ the\ formulation,\ which\ can\ also\ be}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00178}00178\ \textcolor{comment}{simulators"{}\ (1980),\ for\ details\ on\ the\ formulation,\ which\ can\ also\ be}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00179}00179\ \textcolor{comment}{found\ in\ our\ <a\ href="{}../../surface\_theory/html/index.html\#boundary\_conditions"{}>\ free}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00180}00180\ \textcolor{comment}{surface\ theory\ </a>\ document.}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00181}00181\ \textcolor{comment}{Since\ both\ Taylor-\/-\/Hood\ and\ Crouzeix-\/-\/Raviart\ elements}}
@@ -342,9 +342,9 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00339}00339\ \textcolor{comment}{amplitudes,\ \(\backslash\)f\$\ \(\backslash\)epsilon\ \(\backslash\)ll\ 1\ \(\backslash\)f\$,\ we\ can\ linearise\ the\ governing}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00340}00340\ \textcolor{comment}{equations\ by\ proposing\ that\ we\ can\ write\ the\ fluid\ velocities\ and}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00341}00341\ \textcolor{comment}{pressure,\ \(\backslash\)f\$\ u(x,y,t)\ \(\backslash\)f\$,\ \(\backslash\)f\$\ v(x,y,t)\ \(\backslash\)f\$\ and\ \(\backslash\)f\$\ p(x,y,t)\ \(\backslash\)f\$,\ as}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00342}00342\ \textcolor{comment}{well\ as\ the\ \`{}height'\ of\ the\ interface,\ \(\backslash\)f\$\ h(x,t)\ \(\backslash\)f\$,\ in\ the\ form\ \(\backslash\)f\$}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00342}00342\ \textcolor{comment}{well\ as\ the\ "{}height"{}\ of\ the\ interface,\ \(\backslash\)f\$\ h(x,t)\ \(\backslash\)f\$,\ in\ the\ form\ \(\backslash\)f\$}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00343}00343\ \textcolor{comment}{x\ =\ \(\backslash\)bar\{x\}\ +\ \(\backslash\)epsilon\ \(\backslash\)hat\{x\}\ \(\backslash\)f\$,\ where\ the\ barred\ quantities}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00344}00344\ \textcolor{comment}{correspond\ to\ the\ \`{}base'\ state,\ chosen\ here\ to\ be\ the\ trivial\ solution\ \(\backslash\)f\$}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00344}00344\ \textcolor{comment}{correspond\ to\ the\ "{}base"{}\ state,\ chosen\ here\ to\ be\ the\ trivial\ solution\ \(\backslash\)f\$}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00345}00345\ \textcolor{comment}{\(\backslash\)bar\{h\}\ =\ \(\backslash\)bar\{u\}\ =\ \(\backslash\)bar\{v\}\ =\ \(\backslash\)bar\{p\}\ =\ 0\ \(\backslash\)f\$.\ Once\ the\ linearised}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00346}00346\ \textcolor{comment}{forms\ of\ the\ governing\ equations\ and\ boundary\ conditions\ have\ been}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00347}00347\ \textcolor{comment}{determined\ we\ propose\ a\ separable\ solution\ of\ the\ form}}
@@ -446,7 +446,7 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00443}00443\ \textcolor{comment}{\(\backslash\)skipline\ Set\ direction\ of\ gravity}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00444}00444\ \textcolor{comment}{\(\backslash\)until\ G[1]}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00445}00445\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00446}00446\ \textcolor{comment}{Finally,\ we\ build\ the\ problem\ using\ the\ \`{}pseudo-\/solid'\ version\ of\ \(\backslash\)c}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00446}00446\ \textcolor{comment}{Finally,\ we\ build\ the\ problem\ using\ the\ "{}pseudo-\/solid"{}\ version\ of\ \(\backslash\)c}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00447}00447\ \textcolor{comment}{QCrouzeixRaviartElements\ and\ the\ \(\backslash\)c\ BDF<2>\ timestepper,\ before\ calling\ \(\backslash\)c}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00448}00448\ \textcolor{comment}{unsteady\_run(...).\ This\ function\ solves\ the\ system\ at\ each\ timestep}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00449}00449\ \textcolor{comment}{using\ the\ \(\backslash\)c\ Problem::unsteady\_newton\_solve(...)\ function\ before}}
@@ -515,7 +515,7 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00512}00512\ \textcolor{comment}{Next\ we\ build\ the\ bulk\ mesh.\ The\ mesh\ we\ are\ using\ is\ the\ \(\backslash\)c}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00513}00513\ \textcolor{comment}{ElasticRectangularQuadMesh<ELEMENT>,\ which\ takes\ the\ bulk\ element\ as}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00514}00514\ \textcolor{comment}{a\ template\ argument.\ The\ boolean\ argument\ in\ the\ mesh\ constructor,}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00515}00515\ \textcolor{comment}{which\ is\ set\ to\ \`{}true'\ here,\ indicates\ whether\ or\ not\ the\ domain\ is\ to}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00515}00515\ \textcolor{comment}{which\ is\ set\ to\ "{}true"{}\ here,\ indicates\ whether\ or\ not\ the\ domain\ is\ to}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00516}00516\ \textcolor{comment}{be\ periodic\ in\ \(\backslash\)f\$\ x\ \(\backslash\)f\$.\ The\ surface\ mesh\ is\ also\ built,\ although\ it}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00517}00517\ \textcolor{comment}{is\ empty\ at\ this\ point.}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00518}00518\ \textcolor{comment}{}}
@@ -525,7 +525,7 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00522}00522\ \textcolor{comment}{Having\ created\ the\ bulk\ elements,\ we\ now\ create\ the\ interface}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00523}00523\ \textcolor{comment}{elements.\ We\ first\ build\ an\ empty\ mesh\ in\ which\ to\ store\ them,\ before}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00524}00524\ \textcolor{comment}{looping\ over\ the\ bulk\ elements\ adjacent\ to\ the\ free\ surface\ and}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00525}00525\ \textcolor{comment}{\`{}attaching'\ interface\ elements\ to\ their\ upper\ faces.\ These}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00525}00525\ \textcolor{comment}{"{}attaching"{}\ interface\ elements\ to\ their\ upper\ faces.\ These}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00526}00526\ \textcolor{comment}{newly-\/created\ elements\ are\ then\ stored\ in\ the\ surface\ mesh.}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00527}00527\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00528}00528\ \textcolor{comment}{\(\backslash\)skipline\ Create\ the}}
@@ -754,12 +754,12 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00751}00751\ \textcolor{comment}{C\_\{solid\}\ \(\backslash\)f\$\ is\ prescribed\ by\ Dirichlet\ boundary\ conditions,\ and\ we\ <A\ HREF="{}../../../intro/html/index.html\#galerkin"{}>recall</A>\ }}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00752}00752\ \textcolor{comment}{that\ the\ global\ test\ functions\ \(\backslash\)f\$\ \(\backslash\)psi\_l\ \(\backslash\)f\$\ vanish\ in\ this\ case.\ On}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00753}00753\ \textcolor{comment}{non-\/Dirichlet\ boundaries\ we\ must\ either\ specify\ the\ external\ pressure\ \(\backslash\)f\$}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00754}00754\ \textcolor{comment}{p\_\{ext\}\ \(\backslash\)f\$,\ or\ deliberately\ neglect\ this\ term\ to\ obtain\ the\ \`{}natural'}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00754}00754\ \textcolor{comment}{p\_\{ext\}\ \(\backslash\)f\$,\ or\ deliberately\ neglect\ this\ term\ to\ obtain\ the\ "{}natural"{}}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00755}00755\ \textcolor{comment}{condition\ \(\backslash\)f\$\ p\_\{ext\}\ =\ 0\ \(\backslash\)f\$.}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00756}00756\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00757}00757\ \textcolor{comment}{\(\backslash\)subsection\ contact\_line\ The\ contact\ line}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00758}00758\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00759}00759\ \textcolor{comment}{In\ this\ two-\/dimensional\ case,\ the\ contact\ \`{}line'\ actually\ reduces\ to}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00759}00759\ \textcolor{comment}{In\ this\ two-\/dimensional\ case,\ the\ contact\ "{}line"{}\ actually\ reduces\ to}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00760}00760\ \textcolor{comment}{two\ contact\ points,\ \(\backslash\)f\$\ c\_1\ \(\backslash\)f\$\ and\ \(\backslash\)f\$\ c\_2\ \(\backslash\)f\$,\ which\ are\ located\ at}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00761}00761\ \textcolor{comment}{either\ side\ of\ the\ portion\ of\ the\ domain\ boundary\ corresponding\ to\ the}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00762}00762\ \textcolor{comment}{free\ surface\ \(\backslash\)f\$\ C\_\{surface\}\ \(\backslash\)f\$.\ The\ two\ point\ contributions\ are}}
@@ -769,7 +769,7 @@
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00766}00766\ \textcolor{comment}{neighbouring\ domain\ boundary.\ We\ note\ that\ in\ the\ problem\ considered}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00767}00767\ \textcolor{comment}{here\ we\ do\ not\ explicitly\ apply\ any\ boundary\ conditions\ at\ either\ end}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00768}00768\ \textcolor{comment}{of\ the\ free\ surface.\ Neglecting\ these\ contributions\ corresponds\ to\ the}}
-\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00769}00769\ \textcolor{comment}{\`{}natural'\ condition\ of\ prescribing\ a\ \(\backslash\)f\$\ 90\string^o\ \(\backslash\)f\$\ contact\ angle,\ which}}
+\DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00769}00769\ \textcolor{comment}{"{}natural"{}\ condition\ of\ prescribing\ a\ \(\backslash\)f\$\ 90\string^o\ \(\backslash\)f\$\ contact\ angle,\ which}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00770}00770\ \textcolor{comment}{happens\ to\ be\ the\ appropriate\ condition\ in\ this\ case.\ Contact\ angles}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00771}00771\ \textcolor{comment}{of\ arbitrary\ size\ can\ be\ enforced\ using\ \(\backslash\)c\ FluidInterfaceBoundingElements,}}
 \DoxyCodeLine{\Hypertarget{single__layer__free__surface_8txt__doxygenified_8h_source_l00772}00772\ \textcolor{comment}{which\ are\ discussed\ in\ a\ <A\ HREF="{}../../static\_single\_layer/html/index.html\#contact\_angle"{}>later\ tutorial</A>.}}

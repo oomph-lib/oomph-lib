@@ -245,10 +245,9 @@ include it into the library.
 <B>Example driver code:</B> \n
 - This mesh is used in the driver code for 
   <a HREF="../../../helmholtz/scattering/html/index.html">
-  the 2D Helmholtz equation</a >and the 
+  the 2D Helmholtz equation</a> and the
   <a HREF="../../../time_harmonic_linear_elasticity/elastic_annulus/html/index.html">time-harmonic 
   linear elasticity equations</a>.
-  </a>
 .
 </td>
 <td>
@@ -310,7 +309,7 @@ include it into the library.
 </td>
 </tr>
 <tr>
-<td> 
+<td>
 <a HREF="classoomph_1_1FishMesh.html"><B>
 <CODE>FishMesh&lt;ELEMENT&gt;</CODE>
 </B></a> \n\n
@@ -335,9 +334,9 @@ include it into the library.
 \image latex fish_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
-<a NAME="collapsible_channel">
+<a NAME="collapsible_channel"></a>
 <a HREF="classoomph_1_1CollapsibleChannelMesh.html"><B>
 <CODE>CollapsibleChannelMesh&lt;ELEMENT&gt;</CODE>
 </B></a> \n\n
@@ -419,7 +418,7 @@ include it into the library.
 \image latex bretherton_spine_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1QuarterCircleSectorMesh.html"><B>
 <CODE>QuarterCircleSectorMesh&lt;ELEMENT&gt;</CODE>
@@ -447,7 +446,7 @@ include it into the library.
 \image latex quarter_circle_sector_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1SimpleCubicMesh.html"><B>
 <CODE>SimpleCubicMesh&lt;ELEMENT&gt;</CODE>
@@ -468,7 +467,7 @@ include it into the library.
 \image latex simple_cubic_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1SimpleCubicTetMesh.html"><B>
 <CODE>SimpleCubicTetMesh&lt;ELEMENT&gt;</CODE>
@@ -489,7 +488,7 @@ include it into the library.
 \image latex simple_cubic_tetmesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1QuarterTubeMesh.html"><B>
 <CODE>QuarterTubeMesh&lt;ELEMENT&gt;</CODE>
@@ -517,7 +516,7 @@ include it into the library.
 \image latex quarter_tube_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1TubeMesh.html"><B>
 <CODE>TubeMesh&lt;ELEMENT&gt;</CODE>
@@ -543,7 +542,7 @@ include it into the library.
 \image latex tube_mesh.eps " " width=0.75\textwidth
 </td>
 </tr>
-<tr>   
+<tr>
 <td>
 <a HREF="classoomph_1_1EighthSphereMesh.html"><B>
 <CODE>EighthSphereMesh&lt;ELEMENT&gt;</CODE>

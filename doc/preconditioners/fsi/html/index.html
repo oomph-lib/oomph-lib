@@ -160,7 +160,8 @@ Theory</h1>
 \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (2)
 \]" src="form_2.png" width="133" height="16"/>
 </p>
-<p> are the Jacobian matrices from the corresponding single-physics (fluid and solid) problems. The off-diagonal matrix blocks <img class="formulaInl" alt="${\bf C}_{**}$" src="form_3.png" width="20" height="11"/> arise from the interaction between fluid and solid equations: <img class="formulaInl" alt="$ {\bf C}_{us}$" src="form_4.png" width="20" height="13"/> and <img class="formulaInl" alt="$ {\bf C}_{ps}$" src="form_5.png" width="20" height="14"/> contain the so-called `&lsquo;shape derivatives&rsquo;' &mdash; the derivatives of the Navier&ndash;Stokes residuals with respect to the solid displacements that affect the nodal positions in the fluid mesh. Similarly, <img class="formulaInl" alt="${\bf C}_{su}$" src="form_6.png" width="21" height="13"/> and <img class="formulaInl" alt="${\bf C}_{sp}$" src="form_7.png" width="20" height="14"/> contain the derivatives of the solid residuals with respect to the fluid variables; this interaction arises through the fluid loading on the wall. <code>oomph-lib's</code> algebraic node-update strategy ensures that the interaction matrices are very sparse. The maximum fill level for the examples presented in <a href="http://www.springerlink.com/content/m3r6318701g338g4/">Heil, Hazel &amp; Boyle's (2008) paper </a> is about 3% and such (relatively) large values only arose in computations with very coarse meshes; the much finer meshes used in typical production runs resulted in much sparser matrices.</p>
+<p> are the Jacobian matrices from the corresponding single-physics (fluid and solid) problems. The off-diagonal matrix blocks <img class="formulaInl" alt="${\bf C}_{**}$" src="form_3.png" width="20" height="11"/> arise from the interaction between fluid and solid equations: <img class="formulaInl" alt="$ {\bf C}_{us}$" src="form_4.png" width="20" height="13"/> and <img class="formulaInl" alt="$ {\bf C}_{ps}$" src="form_5.png" width="20" height="14"/> contain the so-called "shape
+derivatives" &mdash; the derivatives of the Navier&ndash;Stokes residuals with respect to the solid displacements that affect the nodal positions in the fluid mesh. Similarly, <img class="formulaInl" alt="${\bf C}_{su}$" src="form_6.png" width="21" height="13"/> and <img class="formulaInl" alt="${\bf C}_{sp}$" src="form_7.png" width="20" height="14"/> contain the derivatives of the solid residuals with respect to the fluid variables; this interaction arises through the fluid loading on the wall. <code>oomph-lib's</code> algebraic node-update strategy ensures that the interaction matrices are very sparse. The maximum fill level for the examples presented in <a href="http://www.springerlink.com/content/m3r6318701g338g4/">Heil, Hazel &amp; Boyle's (2008) paper </a> is about 3% and such (relatively) large values only arose in computations with very coarse meshes; the much finer meshes used in typical production runs resulted in much sparser matrices.</p>
 <p>We showed in an earlier paper [ <a href="http://www.sciencedirect.com/science?_ob=ArticleURL&amp;_udi=B6V29-4B5C1C6-1&amp;_user=494590&amp;_rdoc=1&amp;_fmt=&amp;_orig=search&amp;_sort=d&amp;view=c&amp;_acct=C000024058&amp;_version=1&amp;_urlVersion=0&amp;_userid=494590&amp;md5=1ed12ccb0a1535610fb2d11dca48a4e3">Heil, M. "An efficient solver
 for the fully-coupled solution of large-displacement fluid-structure
 interaction problems". Computer Methods in Applied Mechanics and Engineering <b>193</b>, 1-23, (2004)</a>] that the use of block-triangular approximations to the global Jacobian matrix, obtained by neglecting the fluid-solid or solid-fluid interaction blocks,  </p><p class="formulaDsp">
@@ -197,7 +198,8 @@ interaction problems". Computer Methods in Applied Mechanics and Engineering <b>
 \]" src="form_8.png" width="478" height="48"/>
 </p>
 <p> in the Newton method seriously degrades its performance, resulting in the loss of its quadratic convergence and thus one of its the most attractive features. However, the block-triangular approximations were shown to be excellent preconditioners for the solution of the linear system by Krylov subspace methods. Because of their block-triangular structure, each application of the preconditioners involves linear solves with each of the two single-physics systems (1) and (2), and matrix-vector products with the retained interaction matrices.</p>
-<p>The current implementation of the FSI preconditioner within <code>oomph-lib</code> employs Elman, Silvester &amp; Wathen's `&lsquo;least squares commutator&rsquo;' (LSC) preconditioner, <a href="../../lsc_navier_stokes/html/index.html">discussed in another tutorial</a> to approximately solve the linear system involving the fluid matrix (1).</p>
+<p>The current implementation of the FSI preconditioner within <code>oomph-lib</code> employs Elman, Silvester &amp; Wathen's "least squares
+commutator" (LSC) preconditioner, <a href="../../lsc_navier_stokes/html/index.html">discussed in another tutorial</a> to approximately solve the linear system involving the fluid matrix (1).</p>
 <hr  />
  <hr  />
 <h1><a class="anchor" id="example"></a>
@@ -436,7 +438,7 @@ PDF file</h1>
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:59:33
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:25:39
         </div>
       </div>
     </footer>

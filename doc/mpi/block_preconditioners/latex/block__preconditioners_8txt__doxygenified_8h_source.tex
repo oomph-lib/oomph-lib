@@ -370,11 +370,11 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00367}00367\ \textcolor{comment}{the\ application\ of\ the\ preconditioner\ to\ a\ vector\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$.\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00368}00368\ \textcolor{comment}{Formally,\ the\ operator\ \(\backslash\)f\$\{\(\backslash\)bf\ P\}\string^\{-\/1\}\(\backslash\)f\$\ represents\ the\ inverse\ of\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00369}00369\ \textcolor{comment}{the\ matrix\ \(\backslash\)f\$\{\(\backslash\)bf\ P\}\(\backslash\)f\$\ but\ its\ application\ may,\ of\ course,\ be\ performed\ \ }}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00370}00370\ \textcolor{comment}{approximately\ by\ another\ \`{}\`{}subsidiary''\ preconditioner/inexact\ solver}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00370}00370\ \textcolor{comment}{approximately\ by\ another\ "{}subsidiary"{}\ preconditioner/inexact\ solver}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00371}00371\ \textcolor{comment}{e.g.\ by\ performing\ a\ small\ number\ of\ multigrid\ cycles,\ say.}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00372}00372\ \textcolor{comment}{(Note\ that\ we\ say\ \`{}\`{}formally''\ because\ the\ preconditioner\ does\ not}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00372}00372\ \textcolor{comment}{(Note\ that\ we\ say\ "{}formally"{}\ because\ the\ preconditioner\ does\ not}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00373}00373\ \textcolor{comment}{actually\ have\ to\ be\ associated\ with\ a\ specific\ matrix\ -\/-\/\ it\ simply\ has}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00374}00374\ \textcolor{comment}{to\ act\ as\ a\ linear\ operator\ that\ \`{}\`{}turns\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$\ into\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$'').}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00374}00374\ \textcolor{comment}{to\ act\ as\ a\ linear\ operator\ that\ "{}turns\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$\ into\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$"{}).}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00375}00375\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00376}00376\ \textcolor{comment}{A\ specific\ block\ preconditioner\ must\ be\ derived\ from\ the}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00377}00377\ \textcolor{comment}{\(\backslash\)c\ BlockPreconditioner\ base\ class\ and\ must\ implement\ two\ }}
@@ -408,7 +408,7 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00405}00405\ \textcolor{comment}{(3).\ We\ stress\ that\ the\ purpose}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00406}00406\ \textcolor{comment}{of\ this\ exercise\ is\ not\ the\ development\ of\ particularly\ clever}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00407}00407\ \textcolor{comment}{preconditioners\ but\ simply\ an\ excuse\ to\ demonstrate\ the\ use\ of\ the}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00408}00408\ \textcolor{comment}{available\ \`{}\`{}machinery''.\ Specifically\ we\ will\ demonstrate\ how\ to:}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00408}00408\ \textcolor{comment}{available\ "{}machinery"{}.\ Specifically\ we\ will\ demonstrate\ how\ to:}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00409}00409\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00410}00410\ \textcolor{comment}{-\/\ extract\ selected\ blocks\ from\ the\ system\ matrix\ (usually\ the\ Jacobian}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00411}00411\ \textcolor{comment}{\ \ matrix\ assembled\ by\ the\ Newton\ solver).}}
@@ -476,16 +476,16 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00473}00473\ \textcolor{comment}{(5)}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00474}00474\ \textcolor{comment}{\(\backslash\)f]}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00475}00475\ \textcolor{comment}{where\ we\ have\ assumed\ that\ the\ two\ vectors\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00476}00476\ \textcolor{comment}{are\ re-\/ordered\ into\ \`{}\`{}block\ vectors''\ in\ the\ same\ way\ as\ }}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00476}00476\ \textcolor{comment}{are\ re-\/ordered\ into\ "{}block\ vectors"{}\ in\ the\ same\ way\ as}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00477}00477\ \textcolor{comment}{the\ vectors\ \(\backslash\)f\$\(\backslash\)delta\ \{\(\backslash\)bf\ x\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ r\}\(\backslash\)f\$\ in\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00478}00478\ \textcolor{comment}{"{}the\ original\ linear\ system"{}\ (2)\ are\ re-\/ordered\ into}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00479}00479\ \textcolor{comment}{the\ \`{}\`{}block\ vectors''\ in\ (3).}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00479}00479\ \textcolor{comment}{the\ "{}block\ vectors"{}\ in\ (3).}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00480}00480\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00481}00481\ \textcolor{comment}{The\ implementation\ of\ the\ preconditioning\ operations\ in\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00482}00482\ \textcolor{comment}{(5)\ \ can\ naturally\ be\ subdivided\ into\ two}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00483}00483\ \textcolor{comment}{distinct\ \(\backslash\)c\ setup()\ and\ \(\backslash\)c\ preconditioner\(\backslash\)\_solve(...)\ phases.}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00484}00484\ \textcolor{comment}{Assuming\ that\ the\ linear\ systems\ in\ (5)\ are\ solved\ exactly\ }}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00485}00485\ \textcolor{comment}{by\ a\ direct\ solver\ (an\ \`{}\`{}exact\ preconditioner'')\ that\ }}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00485}00485\ \textcolor{comment}{by\ a\ direct\ solver\ (an\ "{}exact\ preconditioner"{})\ that}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00486}00486\ \textcolor{comment}{can\ pre-\/compute\ and\ store\ the\ LU\ decomposition\ of\ the\ diagonal\ matrix\ blocks,}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00487}00487\ \textcolor{comment}{the\ \(\backslash\)c\ setup()\ phase\ involves\ the\ following\ operations}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00488}00488\ \textcolor{comment}{[text\ in\ square\ brackets\ refers\ to\ their\ \(\backslash\)c\ oomph-\/lib\ -\/specific\ }}
@@ -507,14 +507,14 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00504}00504\ \textcolor{comment}{Once\ the\ \(\backslash\)c\ setup()\ phase\ has\ been\ completed,\ the\ solution\ of\ the\ linear}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00505}00505\ \textcolor{comment}{system\ \(\backslash\)f\$\{\(\backslash\)bf\ P\}\ \{\(\backslash\)bf\ y\}\ =\ \{\(\backslash\)bf\ z\}\(\backslash\)f\$\ by\ the\ \(\backslash\)c\ preconditioner\(\backslash\)\_solve(...)\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00506}00506\ \textcolor{comment}{function\ involves\ the\ following\ steps:}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00507}00507\ \textcolor{comment}{-\/\ Extract\ the\ five\ \`{}\`{}block\ vectors''\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00507}00507\ \textcolor{comment}{-\/\ Extract\ the\ five\ "{}block\ vectors"{}\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00508}00508\ \textcolor{comment}{from\ the\ vector\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$\ [using\ the\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00509}00509\ \textcolor{comment}{\(\backslash\)c\ BlockPreconditioner::get\(\backslash\)\_block\(\backslash\)\_vectors(...)\ function].}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00510}00510\ \textcolor{comment}{-\/\ Solve\ the\ linear\ systems\ \(\backslash\)f\$\{\(\backslash\)bf\ J\}\_\{ii\}\ \(\backslash\)\ \{\(\backslash\)bf\ y\}\_i\ =\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00511}00511\ \textcolor{comment}{\{\(\backslash\)bf\ z\}\_i\(\backslash\)f\$\ for\ the\ vectors\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)\ \ using\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00512}00512\ \textcolor{comment}{the\ precomputed\ LU\ decomposition\ of\ the\ diagonal\ blocks\ \(\backslash\)f\$\{\(\backslash\)bf\ J\}\_\{ii\}\(\backslash\)f\$\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00513}00513\ \textcolor{comment}{(for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)\ created\ during\ the\ \(\backslash\)c\ setup()\ phase.}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00514}00514\ \textcolor{comment}{-\/\ Combine\ the\ five\ \`{}\`{}block\ vectors''\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00514}00514\ \textcolor{comment}{-\/\ Combine\ the\ five\ "{}block\ vectors"{}\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,5\(\backslash\)f\$)}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00515}00515\ \textcolor{comment}{to\ the\ full-\/length\ vector\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$\ [using\ the\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00516}00516\ \textcolor{comment}{\(\backslash\)c\ BlockPreconditioner::return\(\backslash\)\_block\(\backslash\)\_vectors(...)\ function].}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00517}00517\ \textcolor{comment}{}}
@@ -702,10 +702,10 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00699}00699\ \textcolor{comment}{\(\backslash\)f]}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00700}00700\ \textcolor{comment}{where\ we\ have\ again\ assumed\ that\ the\ two\ vectors\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00701}00701\ \textcolor{comment}{\(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00702}00702\ \textcolor{comment}{are\ re-\/ordered\ into\ \`{}\`{}block\ vectors''\ in\ the\ same\ way\ as\ }}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00702}00702\ \textcolor{comment}{are\ re-\/ordered\ into\ "{}block\ vectors"{}\ in\ the\ same\ way\ as}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00703}00703\ \textcolor{comment}{the\ vectors\ \(\backslash\)f\$\(\backslash\)delta\ \{\(\backslash\)bf\ x\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ r\}\(\backslash\)f\$\ in\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00704}00704\ \textcolor{comment}{"{}the\ original\ linear\ system"{}\ (2)\ are\ re-\/ordered\ into}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00705}00705\ \textcolor{comment}{the\ \`{}\`{}block\ vectors''\ in\ (3).}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00705}00705\ \textcolor{comment}{the\ "{}block\ vectors"{}\ in\ (3).}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00706}00706\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00707}00707\ \textcolor{comment}{The\ main\ difference\ to\ the\ block\ diagonal\ preconditioner\ considered}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00708}00708\ \textcolor{comment}{before\ is\ that\ the\ right\ hand\ sides\ of\ the\ linear\ systems\ have\ to\ be}}
@@ -719,7 +719,7 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00716}00716\ \textcolor{comment}{(7)\ \ can\ again\ be\ subdivided\ into\ two}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00717}00717\ \textcolor{comment}{distinct\ \(\backslash\)c\ setup()\ and\ \(\backslash\)c\ preconditioner\(\backslash\)\_solve(...)\ phases.}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00718}00718\ \textcolor{comment}{Assuming\ that\ the\ linear\ systems\ in\ (7)}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00719}00719\ \textcolor{comment}{are\ solved\ exactly\ by\ a\ direct\ solver\ (an\ \`{}\`{}exact\ preconditioner'')}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00719}00719\ \textcolor{comment}{are\ solved\ exactly\ by\ a\ direct\ solver\ (an\ "{}exact\ preconditioner"{})}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00720}00720\ \textcolor{comment}{that\ can\ pre-\/compute\ and\ store\ the\ LU\ decomposition\ of\ the\ diagonal}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00721}00721\ \textcolor{comment}{matrix\ blocks,\ the\ \(\backslash\)c\ setup()\ phase\ involves\ the\ following\ operations}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00722}00722\ \textcolor{comment}{[text\ in\ square\ brackets\ refers\ to\ their\ \(\backslash\)c\ oomph-\/lib\ specific\ }}
@@ -947,7 +947,7 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00944}00944\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00945}00945\ \textcolor{comment}{Assuming\ again\ that\ the\ linear\ systems\ in}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00946}00946\ \textcolor{comment}{(8)\ and\ (9)\ are}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00947}00947\ \textcolor{comment}{solved\ exactly\ by\ a\ direct\ solver\ (an\ \`{}\`{}exact\ preconditioner'')\ that\ }}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00947}00947\ \textcolor{comment}{solved\ exactly\ by\ a\ direct\ solver\ (an\ "{}exact\ preconditioner"{})\ that}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00948}00948\ \textcolor{comment}{can\ pre-\/compute\ and\ store\ the\ LU\ decomposition\ of\ the\ diagonal\ matrix\ blocks,}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00949}00949\ \textcolor{comment}{\(\backslash\)f\$\ B\_\{11\}\ \(\backslash\)f\$\ and\ \(\backslash\)f\$\ B\_\{22\}\ \(\backslash\)f\$,\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00950}00950\ \textcolor{comment}{the\ \(\backslash\)c\ setup()\ phase\ involves\ the\ following\ operations}}
@@ -971,14 +971,14 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00968}00968\ \textcolor{comment}{Once\ the\ \(\backslash\)c\ setup()\ phase\ has\ been\ completed,\ the\ solution\ of\ the\ linear}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00969}00969\ \textcolor{comment}{system\ \(\backslash\)f\$\{\(\backslash\)bf\ P\}\ \{\(\backslash\)bf\ y\}\ =\ \{\(\backslash\)bf\ z\}\(\backslash\)f\$\ by\ the\ \(\backslash\)c\ preconditioner\(\backslash\)\_solve(...)\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00970}00970\ \textcolor{comment}{function\ involves\ the\ following\ steps:}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00971}00971\ \textcolor{comment}{-\/\ Extract\ the\ two\ \`{}\`{}block\ vectors''\ \(\backslash\)f\$\{\(\backslash\)bf\ Z\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,2\(\backslash\)f\$)}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00971}00971\ \textcolor{comment}{-\/\ Extract\ the\ two\ "{}block\ vectors"{}\ \(\backslash\)f\$\{\(\backslash\)bf\ Z\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,2\(\backslash\)f\$)}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00972}00972\ \textcolor{comment}{from\ the\ vector\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$\ [using\ the\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00973}00973\ \textcolor{comment}{\(\backslash\)c\ BlockPreconditioner::get\(\backslash\)\_block\(\backslash\)\_vectors(...)\ function].}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00974}00974\ \textcolor{comment}{-\/\ Solve\ the\ linear\ systems\ \(\backslash\)f\$\{\(\backslash\)bf\ B\}\_\{ii\}\ \(\backslash\)\ \{\(\backslash\)bf\ Y\}\_i\ =\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00975}00975\ \textcolor{comment}{\{\(\backslash\)bf\ Z\}\_i\(\backslash\)f\$\ for\ the\ vectors\ \(\backslash\)f\$\{\(\backslash\)bf\ Y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,2\(\backslash\)f\$)\ \ using\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00976}00976\ \textcolor{comment}{the\ precomputed\ LU\ decomposition\ of\ the\ diagonal\ blocks\ \(\backslash\)f\$\{\(\backslash\)bf\ B\}\_\{ii\}\(\backslash\)f\$\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00977}00977\ \textcolor{comment}{(for\ \(\backslash\)f\$i=1,2\(\backslash\)f\$)\ created\ during\ the\ \(\backslash\)c\ setup()\ phase.}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00978}00978\ \textcolor{comment}{-\/\ Combine\ the\ two\ \`{}\`{}block\ vectors''\ \(\backslash\)f\$\{\(\backslash\)bf\ Y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,2\(\backslash\)f\$)}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00978}00978\ \textcolor{comment}{-\/\ Combine\ the\ two\ "{}block\ vectors"{}\ \(\backslash\)f\$\{\(\backslash\)bf\ Y\}\_i\(\backslash\)f\$\ (for\ \(\backslash\)f\$i=1,...,2\(\backslash\)f\$)}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00979}00979\ \textcolor{comment}{to\ the\ full-\/length\ vector\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$\ [using\ the\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00980}00980\ \textcolor{comment}{\(\backslash\)c\ BlockPreconditioner::return\(\backslash\)\_block\(\backslash\)\_vectors(...)\ function].}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l00981}00981\ \textcolor{comment}{}}
@@ -1811,10 +1811,10 @@
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01808}01808\ \textcolor{comment}{\(\backslash\)end\{array\}}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01809}01809\ \textcolor{comment}{\(\backslash\)f]}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01810}01810\ \textcolor{comment}{where\ we\ have\ again\ assumed\ that\ the\ two\ vectors\ \(\backslash\)f\$\{\(\backslash\)bf\ y\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ z\}\(\backslash\)f\$}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01811}01811\ \textcolor{comment}{are\ re-\/ordered\ into\ \`{}\`{}block\ vectors''\ in\ the\ same\ way\ as\ }}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01811}01811\ \textcolor{comment}{are\ re-\/ordered\ into\ "{}block\ vectors"{}\ in\ the\ same\ way\ as}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01812}01812\ \textcolor{comment}{the\ vectors\ \(\backslash\)f\$\(\backslash\)delta\ \{\(\backslash\)bf\ x\}\(\backslash\)f\$\ and\ \(\backslash\)f\$\{\(\backslash\)bf\ r\}\(\backslash\)f\$\ in\ }}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01813}01813\ \textcolor{comment}{"{}the\ original\ linear\ system"{}\ (3)\ are\ re-\/ordered\ into}}
-\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01814}01814\ \textcolor{comment}{the\ \`{}\`{}block\ vectors''\ in}}
+\DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01814}01814\ \textcolor{comment}{the\ "{}block\ vectors"{}\ in}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01815}01815\ \textcolor{comment}{(17).}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01816}01816\ \textcolor{comment}{We\ wish\ to\ continue\ to\ solve\ the\ linear\ systems\ involving}}
 \DoxyCodeLine{\Hypertarget{block__preconditioners_8txt__doxygenified_8h_source_l01817}01817\ \textcolor{comment}{the\ compound\ matrices\ \(\backslash\)f\$\ B\_\{11\}\ \ \(\backslash\)f\$\ and\ \(\backslash\)f\$\ B\_\{22\}\ \(\backslash\)f\$\ }}

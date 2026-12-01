@@ -9,10 +9,10 @@ The extension from a single fluid problem to one involving two fluids separated 
 A discussion of the theory and implementation of the boundary conditions at a free surface is given in the \href{../../single_layer_free_surface/html/index.html\#free_surface_eqns}{\texttt{ previous example}}, where we showed that the dynamic boundary condition is given by  \[
 \tau_{ij}^{[2]} \, n_j^{[1]} =
 \tau_{ij}^{[1]} \, n_j^{[1]} + \frac{1}{Ca} \, \kappa \, n_i^{[1]}.
-\] Here $ \tau_{ij}^{[1]} $ and $ \tau_{ij}^{[2]} $ are the stress tensors in the `lower' and `upper' fluids respectively, $
-n_j^{[1]} $ is the unit normal pointing out of the `lower' fluid and $ Ca $ is the Capillary number.
+\] Here $ \tau_{ij}^{[1]} $ and $ \tau_{ij}^{[2]} $ are the stress tensors in the "{}lower"{} and "{}upper"{} fluids respectively, $
+n_j^{[1]} $ is the unit normal pointing out of the "{}lower"{} fluid and $ Ca $ is the Capillary number.
 
-The interface conditions in this two-\/fluid example are implemented in an almost identical way to the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}}. We employ the same pseudo-\/solid node-\/update strategy, where the interior mesh is treated as a fictitious elastic solid and thus the (unknown) nodal positions can be determined by solving a solid mechanics problem. The deformation of the free surface boundary itself is imposed by introducing a a field of Lagrange multipliers at the interface, and the equation associated with these additional unknowns is the kinematic condition. In the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}} this equation is discretised by attaching {\ttfamily Face\+Elements} to the boundaries of the `bulk' elements that are adjacent to the free surface. In this two-\/layer example we attach the same {\ttfamily Face\+Elements} to only those `bulk' elements which are in the `lower' fluid (and have boundaries adjacent to the interface). These same {\ttfamily Face\+Elements} are also responsible for adding the surface tension contributions to the momentum equations that arise through the application of the dynamic boundary condition. We note that since we are solving the Navier--Stokes equations on either side of the interface we do not specify an external pressure, a step that was necessary in the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}}.
+The interface conditions in this two-\/fluid example are implemented in an almost identical way to the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}}. We employ the same pseudo-\/solid node-\/update strategy, where the interior mesh is treated as a fictitious elastic solid and thus the (unknown) nodal positions can be determined by solving a solid mechanics problem. The deformation of the free surface boundary itself is imposed by introducing a a field of Lagrange multipliers at the interface, and the equation associated with these additional unknowns is the kinematic condition. In the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}} this equation is discretised by attaching {\ttfamily Face\+Elements} to the boundaries of the "{}bulk"{} elements that are adjacent to the free surface. In this two-\/layer example we attach the same {\ttfamily Face\+Elements} to only those "{}bulk"{} elements which are in the "{}lower"{} fluid (and have boundaries adjacent to the interface). These same {\ttfamily Face\+Elements} are also responsible for adding the surface tension contributions to the momentum equations that arise through the application of the dynamic boundary condition. We note that since we are solving the Navier--Stokes equations on either side of the interface we do not specify an external pressure, a step that was necessary in the \href{../../single_layer_free_surface/html/index.html\#implementation}{\texttt{ single layer case}}.
 
 The other difference between this problem and the \href{../../single_layer_free_surface/html/index.html}{\texttt{ previous example}} is that we shall be solving this one using spatial adaptivity. We refer to \href{../../../poisson/two_d_poisson_flux_bc_adapt/html/index.html}{\texttt{ another tutorial}} for a discussion of how to apply boundary conditions in such problems.\hypertarget{index_dens_visc_ratios}{}\doxysubsection{\texorpdfstring{Distinguishing between the two fluids}{Distinguishing between the two fluids}}\label{index_dens_visc_ratios}
 In a problem containing a single fluid, the definitions of the Reynolds number, Strouhal number, Capillary number and so on are based on the physical properties of that fluid, as well as the geometry of the problem and typical timescales. In our \href{../../driven_cavity/html/index.html}{\texttt{ discussion of the non-\/dimensionalisation of the Navier--Stokes equations}} we describe how the various dimensionless parameters are defined in terms of a reference density, $ \rho_{ext} $, and a reference viscosity, $ \mu_{ext} $. We can then define two dimensionless ratios, $ R_\rho $ and $ R_\mu $, which describe a particular fluid\textquotesingle{}s density $ \rho $ and kinematic viscosity $ \mu $ relative to these reference quantities\+:  \[
@@ -21,7 +21,7 @@ R_\rho = \frac{\rho}{\rho_{ref}}
 R_\mu = \frac{\mu}{\mu_{ref}}.
 \] {\ttfamily oomph-\/lib\textquotesingle{}s} implementation of the Navier--Stokes equations contains these ratios in the appropriate terms. They default to one but can be set to other values via the member functions {\ttfamily density\+\_\+ratio\+\_\+pt()} and {\ttfamily viscosity\+\_\+ratio\+\_\+pt()} in each element.
 
-It is convenient to choose one of the fluids in this problem to be the `reference fluid' on which the dimensionless parameters are based. We choose the lower fluid (fluid 1), and hence the density $ \rho^{[1]} $ and viscosity $ \mu^{[1]} $ of this fluid are identically equal to $ \rho_{ref} $ and $ \mu_{ref}
+It is convenient to choose one of the fluids in this problem to be the "{}reference fluid"{} on which the dimensionless parameters are based. We choose the lower fluid (fluid 1), and hence the density $ \rho^{[1]} $ and viscosity $ \mu^{[1]} $ of this fluid are identically equal to $ \rho_{ref} $ and $ \mu_{ref}
 $ (and thus $ R_\rho^{[1]} = R_\mu^{[1]} = 1 $). We can now control the relative density and viscosity of the upper fluid to the lower fluid using the ratios $ R_\rho^{[2]} = \rho^{[2]}/\rho_{ref}
 $ and $ R_\mu^{[2]} = \mu^{[2]}/\mu_{ref} $ respectively. For simplicity we will from now on refer to $ R_\rho^{[2]} $ simply as $ R_\rho $ and to $ R_\mu^{[2]} $ as $ R_\mu $.
 
@@ -44,7 +44,7 @@ Re\left(St\frac{\partial u_i}{\partial t} +
 \] and  \[
 \frac{\partial u_i}{\partial x_i} = 0
 \ \ \ \ \ \ \ \ \ \ (2)
-\] in the `lower' fluid, and  \[
+\] in the "{}lower"{} fluid, and  \[
 R_\rho Re\left(St\frac{\partial u_i}{\partial t} +
 \ u_j\frac{\partial u_i}{\partial x_j}\right) =
 - \frac{\partial p}{\partial x_i} + R_\rho \frac{Re}{Fr}G_i +
@@ -55,7 +55,7 @@ R_\rho Re\left(St\frac{\partial u_i}{\partial t} +
 \] and  \[
 \frac{\partial u_i}{\partial x_i} = 0
 \ \ \ \ \ \ \ \ \ \ (4)
-\] in the `upper' fluid. Gravity acts in the negative $ x_2 $ direction and so $ G_1 = 0 $ and $ G_2 = 1 $. The governing equations are subject to the no slip boundary conditions  \[
+\] in the "{}upper"{} fluid. Gravity acts in the negative $ x_2 $ direction and so $ G_1 = 0 $ and $ G_2 = 1 $. The governing equations are subject to the no slip boundary conditions  \[
 u_1 = u_2 = 0 \ \ \ \ \ \ \ \ \ \ (5)
 \] on the top ( $ x_2 = 2.0 $) and bottom ( $ x_2 = 0.0 $) solid boundaries and the symmetry boundary conditions  \[
 u_1 = 0 \ \ \ \ \ \ \ \ \ \ (6)
@@ -68,11 +68,11 @@ We denote the position vector to the interface between the two fluids by $ \math
 \tau_{ij}^{[2]} \, n_j^{[1]} =
 \tau_{ij}^{[1]} \, n_j^{[1]} + \frac{1}{Ca} \, \kappa \, n_i^{[1]}.
 \ \ \ \ \ \ \ \ \ \ (8)
-\] The stress tensor in the `lower' fluid is defined as  \[
+\] The stress tensor in the "{}lower"{} fluid is defined as  \[
 \tau_{ij}^{[1]} = -p^{[1]} \, \delta_{ij} + \left(\frac{\partial u^{[1]}_i}{\partial x_j}
 + \frac{\partial u^{[1]}_j}{\partial x_i}\right),
 \ \ \ \ \ \ \ \ \ \ (9)
-\] and that in the `upper' fluid is defined as  \[
+\] and that in the "{}upper"{} fluid is defined as  \[
 \tau_{ij}^{[2]} = -p^{[2]} \, \delta_{ij} + R_\mu \left(\frac{\partial u^{[2]}_i}{\partial x_j}
 + \frac{\partial u^{[2]}_j}{\partial x_i}\right).
 \ \ \ \ \ \ \ \ \ \ (10)
@@ -169,7 +169,7 @@ As in the \href{../../single_layer_free_surface/html/index.html\#namespace}{\tex
  \DoxyHorRuler{0}
  \DoxyHorRuler{0}
 \hypertarget{index_main}{}\doxysection{\texorpdfstring{The driver code}{The driver code}}\label{index_main}
-The driver code is very similar to the \href{../../single_layer_free_surface/html/index.html\#main}{\texttt{ previous example}}. We define a command line flag which allows us to run a `validation' version of the code (for {\ttfamily oomph-\/lib\textquotesingle{}s} self-\/testing routines) and check that the non-\/dimensional quantities provided in the {\ttfamily \doxylink{namespaceGlobal__Physical__Variables}{Global\+\_\+\+Physical\+\_\+\+Variables}} namespace are self-\/consistent.
+The driver code is very similar to the \href{../../single_layer_free_surface/html/index.html\#main}{\texttt{ previous example}}. We define a command line flag which allows us to run a "{}validation"{} version of the code (for {\ttfamily oomph-\/lib\textquotesingle{}s} self-\/testing routines) and check that the non-\/dimensional quantities provided in the {\ttfamily \doxylink{namespaceGlobal__Physical__Variables}{Global\+\_\+\+Physical\+\_\+\+Variables}} namespace are self-\/consistent.
 
 
 \begin{DoxyCodeInclude}{0}
@@ -231,7 +231,7 @@ The driver code is very similar to the \href{../../single_layer_free_surface/htm
 \DoxyCodeLine{\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a37a6f46efcb35b4bd12c73f19d741020}{Global\_Physical\_Variables::G}}[1]\ =\ -\/1.0;}
 
 \end{DoxyCodeInclude}
- Finally, we build the problem using the `pseudo-\/solid' version of {\ttfamily Refineable\+QCrouzeix\+Raviart\+Elements} and the {\ttfamily BDF$<$2$>$} timestepper, before calling {\ttfamily unsteady\+\_\+run(...)}. This function solves the system at each timestep using the {\ttfamily Problem\+::unsteady\+\_\+newton\+\_\+solve(...)} function before documenting the result.
+ Finally, we build the problem using the "{}pseudo-\/solid"{} version of {\ttfamily Refineable\+QCrouzeix\+Raviart\+Elements} and the {\ttfamily BDF$<$2$>$} timestepper, before calling {\ttfamily unsteady\+\_\+run(...)}. This function solves the system at each timestep using the {\ttfamily Problem\+::unsteady\+\_\+newton\+\_\+solve(...)} function before documenting the result.
 
 
 \begin{DoxyCodeInclude}{0}
@@ -250,7 +250,7 @@ The driver code is very similar to the \href{../../single_layer_free_surface/htm
  \DoxyHorRuler{0}
  \DoxyHorRuler{0}
 \hypertarget{index_mesh}{}\doxysection{\texorpdfstring{The mesh class}{The mesh class}}\label{index_mesh}
-In the \href{../../single_layer_free_surface/html/index.html\#main}{\texttt{ previous example}} we employed {\ttfamily oomph-\/lib\textquotesingle{}s} {\ttfamily Elastic\+Rectangular\+Quad\+Mesh}. If we wanted to solve the same single-\/layer problem but with spatial adaptivity we would simply use that mesh\textquotesingle{}s refineable counterpart, the {\ttfamily Elastic\+Refineable\+Rectangular\+Quad\+Mesh}. For this two-\/layer problem, however, it is convenient to define a new mesh class which contains an additional `boundary' which corresponds to the interface between the two fluids. We start by defining the new class (which is templated by the element type) and inheriting from {\ttfamily Elastic\+Refineable\+Rectangular\+Quad\+Mesh}.
+In the \href{../../single_layer_free_surface/html/index.html\#main}{\texttt{ previous example}} we employed {\ttfamily oomph-\/lib\textquotesingle{}s} {\ttfamily Elastic\+Rectangular\+Quad\+Mesh}. If we wanted to solve the same single-\/layer problem but with spatial adaptivity we would simply use that mesh\textquotesingle{}s refineable counterpart, the {\ttfamily Elastic\+Refineable\+Rectangular\+Quad\+Mesh}. For this two-\/layer problem, however, it is convenient to define a new mesh class which contains an additional "{}boundary"{} which corresponds to the interface between the two fluids. We start by defining the new class (which is templated by the element type) and inheriting from {\ttfamily Elastic\+Refineable\+Rectangular\+Quad\+Mesh}.
 
  
 \begin{DoxyCodeInclude}{0}
@@ -686,7 +686,7 @@ After the bulk mesh has been adapted we must create new interface elements and r
  \DoxyHorRuler{0}
  \DoxyHorRuler{0}
 \hypertarget{index_create_interface_elements}{}\doxysection{\texorpdfstring{Create interface elements}{Create interface elements}}\label{index_create_interface_elements}
-This function is used to `attach' interface elements to the upper face of those bulk elements in the lower fluid which are adjacent to the interface. Firstly, we loop over all bulk elements (in either fluid) which are adjacent to the interface.
+This function is used to "{}attach"{} interface elements to the upper face of those bulk elements in the lower fluid which are adjacent to the interface. Firstly, we loop over all bulk elements (in either fluid) which are adjacent to the interface.
 
 
 \begin{DoxyCodeInclude}{0}
@@ -949,7 +949,7 @@ The function {\ttfamily unsteady\+\_\+run(...)} is used to perform the timestepp
 \hypertarget{index_comments}{}\doxysection{\texorpdfstring{Comments}{Comments}}\label{index_comments}
 
 \begin{DoxyItemize}
-\item Since the problem discussed in this example has the fluid velocity prescribed along the entire domain boundary, the fluid pressure is only determined up to an arbitrary constant and hence we fix the pressure at a single point in the domain. However, it is worth noting that in the case of Crouzeix--Raviart elements being used in a problem with spatial adaptivity the notion of a fixed pressure is slightly subtle. In this example we fix the first pressure value of the first element in the mesh to zero, which in the case of Crouzeix--Raviart elements means that we fix the average value of the pressure to zero in this element. Were this element to be refined, however, we would then be imposing a zero pressure elsewhere in the domain, causing the entire pressure field to `jump' from one timestep to the next. Since the problem is incompressible this would not affect the computed velocity fields, but could lead to some confusion when studying the time evolution of the pressure field.
+\item Since the problem discussed in this example has the fluid velocity prescribed along the entire domain boundary, the fluid pressure is only determined up to an arbitrary constant and hence we fix the pressure at a single point in the domain. However, it is worth noting that in the case of Crouzeix--Raviart elements being used in a problem with spatial adaptivity the notion of a fixed pressure is slightly subtle. In this example we fix the first pressure value of the first element in the mesh to zero, which in the case of Crouzeix--Raviart elements means that we fix the average value of the pressure to zero in this element. Were this element to be refined, however, we would then be imposing a zero pressure elsewhere in the domain, causing the entire pressure field to "{}jump"{} from one timestep to the next. Since the problem is incompressible this would not affect the computed velocity fields, but could lead to some confusion when studying the time evolution of the pressure field.
 \end{DoxyItemize}
 
 \DoxyHorRuler{0}

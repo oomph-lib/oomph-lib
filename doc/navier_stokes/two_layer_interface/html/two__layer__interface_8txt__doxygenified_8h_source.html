@@ -142,8 +142,8 @@
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">\tau_{ij}^{[1]} \, n_j^{[1]} + \frac{1}{Ca} \, \kappa \, n_i^{[1]}.</span></div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">\f]</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">Here \f$ \tau_{ij}^{[1]} \f$ and \f$ \tau_{ij}^{[2]} \f$ are the</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">stress tensors in the `lower&#39; and `upper&#39; fluids respectively, \f$</span></div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">n_j^{[1]} \f$ is the unit normal pointing out of the `lower&#39; fluid and</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">stress tensors in the &quot;lower&quot; and &quot;upper&quot; fluids respectively, \f$</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">n_j^{[1]} \f$ is the unit normal pointing out of the &quot;lower&quot; fluid and</span></div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">\f$ Ca \f$ is the Capillary number.</span></div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment"></span> </div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">The interface conditions in this two-fluid example are implemented in</span></div>
@@ -156,9 +156,9 @@
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">interface, and the equation associated with these additional unknowns</span></div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">is the kinematic condition. In the &lt;A HREF=&quot;../../single_layer_free_surface/html/index.html#implementation&quot;&gt;single layer case&lt;/A&gt; </span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">this equation is discretised by attaching \c FaceElements to the</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">boundaries of the `bulk&#39; elements that are adjacent to the free</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="comment">boundaries of the &quot;bulk&quot; elements that are adjacent to the free</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">surface. In this two-layer example we attach the same \c FaceElements</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">to only those `bulk&#39; elements which are in the `lower&#39; fluid (and have</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment">to only those &quot;bulk&quot; elements which are in the &quot;lower&quot; fluid (and have</span></div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="comment">boundaries adjacent to the interface). These same \c FaceElements are</span></div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">also responsible for adding the surface tension contributions to the</span></div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">momentum equations that arise through the application of the dynamic</span></div>
@@ -194,7 +194,7 @@
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment">\c viscosity_ratio_pt() in each element.</span></div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"></span> </div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment">It is convenient to choose one of the fluids in this problem to be</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">the `reference fluid&#39; on which the dimensionless parameters are</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="comment">the &quot;reference fluid&quot; on which the dimensionless parameters are</span></div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">based. We choose the lower fluid (fluid 1), and hence the</span></div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment">density \f$ \rho^{[1]} \f$ and viscosity \f$ \mu^{[1]} \f$ of this</span></div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">fluid are identically equal to \f$ \rho_{ref} \f$ and \f$ \mu_{ref}</span></div>
@@ -238,7 +238,7 @@
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span><span class="comment">\frac{\partial u_i}{\partial x_i} = 0</span></div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="comment">\ \ \ \ \ \ \ \ \ \ (2)</span></div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span><span class="comment">\f]</span></div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">in the `lower&#39; fluid, and</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="comment">in the &quot;lower&quot; fluid, and</span></div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="comment">\f[</span></div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span><span class="comment">R_\rho Re\left(St\frac{\partial u_i}{\partial t} +</span></div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span><span class="comment">\ u_j\frac{\partial u_i}{\partial x_j}\right) =</span></div>
@@ -253,7 +253,7 @@
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">\frac{\partial u_i}{\partial x_i} = 0</span></div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment">\ \ \ \ \ \ \ \ \ \ (4)</span></div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">\f]</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="comment">in the `upper&#39; fluid. Gravity acts in the negative \f$ x_2 \f$</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span><span class="comment">in the &quot;upper&quot; fluid. Gravity acts in the negative \f$ x_2 \f$</span></div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="comment">direction and so \f$ G_1 = 0 \f$ and \f$ G_2 = 1 \f$. The governing</span></div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="comment">equations are subject to the no slip boundary conditions</span></div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment">\f[</span></div>
@@ -279,13 +279,13 @@
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span><span class="comment">\tau_{ij}^{[1]} \, n_j^{[1]} + \frac{1}{Ca} \, \kappa \, n_i^{[1]}.</span></div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="comment">\ \ \ \ \ \ \ \ \ \ (8)</span></div>
 <div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="comment">\f]</span></div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="comment">The stress tensor in the `lower&#39; fluid is defined as</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="comment">The stress tensor in the &quot;lower&quot; fluid is defined as</span></div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="comment">\f[</span></div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">\tau_{ij}^{[1]} = -p^{[1]} \, \delta_{ij} + \left(\frac{\partial u^{[1]}_i}{\partial x_j}</span></div>
 <div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">+ \frac{\partial u^{[1]}_j}{\partial x_i}\right),</span></div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">\ \ \ \ \ \ \ \ \ \ (9)</span></div>
 <div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">\f]</span></div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">and that in the `upper&#39; fluid is defined as</span></div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">and that in the &quot;upper&quot; fluid is defined as</span></div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">\f[</span></div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment">\tau_{ij}^{[2]} = -p^{[2]} \, \delta_{ij} + R_\mu \left(\frac{\partial u^{[2]}_i}{\partial x_j}</span></div>
 <div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="comment">+ \frac{\partial u^{[2]}_j}{\partial x_i}\right).</span></div>
@@ -381,7 +381,7 @@
 <div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="comment"></span> </div>
 <div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="comment">The driver code is very similar to the &lt;A HREF=&quot;../../single_layer_free_surface/html/index.html#main&quot;&gt;previous example&lt;/A&gt;. </span></div>
 <div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="comment">We define a command line flag which allows us to run a</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="comment">`validation&#39; version of the code (for \c oomph-lib&#39;s self-testing</span></div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="comment">&quot;validation&quot; version of the code (for \c oomph-lib&#39;s self-testing</span></div>
 <div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="comment">routines) and check that the non-dimensional quantities provided in the</span></div>
 <div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="comment">\c Global_Physical_Variables namespace are self-consistent.</span></div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="comment"></span> </div>
@@ -397,7 +397,7 @@
 <div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span><span class="comment">\skipline Maximum time</span></div>
 <div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="comment">\until G[1]</span></div>
 <div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="comment"></span> </div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="comment">Finally, we build the problem using the `pseudo-solid&#39; version of \c</span></div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span><span class="comment">Finally, we build the problem using the &quot;pseudo-solid&quot; version of \c</span></div>
 <div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span><span class="comment">RefineableQCrouzeixRaviartElements and the \c BDF&lt;2&gt; timestepper, before calling \c</span></div>
 <div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span><span class="comment">unsteady_run(...). This function solves the system at each timestep</span></div>
 <div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span><span class="comment">using the \c Problem::unsteady_newton_solve(...) function before</span></div>
@@ -417,7 +417,7 @@
 <div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="comment">that mesh&#39;s refineable counterpart, the \c</span></div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="comment">ElasticRefineableRectangularQuadMesh. For this two-layer problem,</span></div>
 <div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="comment">however, it is convenient to define a new mesh class which contains an</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="comment">additional `boundary&#39; which corresponds to the interface between the</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="comment">additional &quot;boundary&quot; which corresponds to the interface between the</span></div>
 <div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="comment">two fluids. We start by</span></div>
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="comment">defining the new class (which is templated by the element type) and</span></div>
 <div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="comment">inheriting from \c ElasticRefineableRectangularQuadMesh.</span></div>
@@ -611,7 +611,7 @@
 <div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span><span class="comment"></span> </div>
 <div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span><span class="comment">\section create_interface_elements Create interface elements</span></div>
 <div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span><span class="comment"></span> </div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span><span class="comment">This function is used to `attach&#39;</span></div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span><span class="comment">This function is used to &quot;attach&quot;</span></div>
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span><span class="comment">interface elements to the upper face of those bulk elements in the</span></div>
 <div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span><span class="comment">lower fluid which are adjacent to the interface. Firstly, we loop over</span></div>
 <div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span><span class="comment">all bulk elements (in either fluid) which are adjacent to the</span></div>
@@ -739,7 +739,7 @@
 <div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span><span class="comment">  Crouzeix--Raviart elements means that we fix the average value of</span></div>
 <div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span><span class="comment">  the pressure to zero in this element. Were this element to be</span></div>
 <div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span><span class="comment">  refined, however, we would then be imposing a zero pressure</span></div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span><span class="comment">  elsewhere in the domain, causing the entire pressure field to `jump&#39;</span></div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span><span class="comment">  elsewhere in the domain, causing the entire pressure field to &quot;jump&quot;</span></div>
 <div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span><span class="comment">  from one timestep to the next. Since the problem is incompressible</span></div>
 <div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span><span class="comment">  this would not affect the computed velocity fields, but could lead</span></div>
 <div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span><span class="comment">  to some confusion when studying the time evolution of the pressure</span></div>
@@ -811,7 +811,7 @@
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:58:16
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:23:11
         </div>
       </div>
     </footer>

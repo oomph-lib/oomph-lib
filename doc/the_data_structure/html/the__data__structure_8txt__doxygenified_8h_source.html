@@ -149,7 +149,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment"> This rest of this document provides a &quot;bottom up&quot; overview of the data </span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> structure in \c oomph-lib and discusses how the various objects interact. </span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment"> For brevity, we usually replace the list of arguments to functions </span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> by `(...)&#39; and explain the main input and </span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment"> by \c (...) and explain the main input and</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment"> output parameters in words. The full specifications of the </span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment"> interfaces may be found in the individual class documentation,</span></div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment"> accessible via the links at the top of this page.</span></div>
@@ -202,10 +202,10 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="comment"> \c Data::Is_pinned, a negative number.</span></div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="comment"></span> </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="comment"> The number of an unknown is related to the</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment"> number of the equation that `determines its value&#39;, so we use</span></div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> the terms `equation number&#39; and `number of the unknown&#39;</span></div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> interchangeably. In fact, because the term `number of the unknown&#39;</span></div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> is rather tedious, we \e only use the term `equation number&#39;. </span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span><span class="comment"> number of the equation that &quot;determines its value&quot;, so we use</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="comment"> the terms &quot;equation number&quot; and &quot;number of the unknown&quot;</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment"> interchangeably. In fact, because the term &quot;number of the unknown&quot;</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="comment"> is rather tedious, we \e only use the term &quot;equation number&quot;.</span></div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="comment">  </span></div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="comment"> Two observations motivate a straightforward extension</span></div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span><span class="comment"> of this basic data structure:</span></div>
@@ -375,7 +375,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span><span class="comment">    shape-function-based mapping between local and global coordinates).</span></div>
 <div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span><span class="comment"> -# the representation of the mathematics that describes a specific problem.</span></div>
 <div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span><span class="comment"> .</span></div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="comment"> The distinction between geometry and `maths&#39; greatly </span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span><span class="comment"> The distinction between geometry and &quot;maths&quot; greatly</span></div>
 <div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span><span class="comment"> facilitates code-reuse as a (geometric) quad-element, say, can</span></div>
 <div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="comment"> form the basis for elements that solve a variety of equations</span></div>
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span><span class="comment"> (e.g. Poisson, Advection--Diffusion, Navier--Stokes, ...).</span></div>
@@ -485,14 +485,14 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span><span class="comment">   For a \c GeneralisedElement such \c Data exists in two forms, accessed </span></div>
 <div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span><span class="comment">   via pointers:</span></div>
 <div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span><span class="comment">   - \c Data that is internal to each element is accessed via pointers</span></div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span><span class="comment">     to `Internal \c Data&#39;. For instance, in fluid (finite) elements with</span></div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span><span class="comment">     to &quot;Internal \c Data&quot;. For instance, in fluid (finite) elements with</span></div>
 <div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span><span class="comment">     discontinuous pressure interpolations, the pressure degrees of freedom </span></div>
 <div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span><span class="comment">     are local to each element and are stored in </span></div>
 <div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span><span class="comment">     the element&#39;s &#39;Internal \c Data&#39;.</span></div>
 <div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span><span class="comment">   - \c Data that is external to the element. An example is</span></div>
 <div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span><span class="comment">     a load parameter such as the external pressure that acts</span></div>
 <div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span><span class="comment">     on a shell structure. Such \c Data is accessed via pointers</span></div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="comment">     to `External \c Data&#39;.  </span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="comment">     to &quot;External \c Data&quot;.</span></div>
 <div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span><span class="comment">   - As discussed above, all \c Data contains values that are either </span></div>
 <div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span><span class="comment">     free (i.e. unknown) or pinned (i.e. prescribed by boundary </span></div>
 <div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span><span class="comment">     conditions). Free/unknown values have a non-negative global</span></div>
@@ -677,7 +677,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span><span class="comment"> &lt;A HREF=&quot;../../optimisation/html/index.html&quot;&gt;</span></div>
 <div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span><span class="comment"> separate document.&lt;/A&gt;</span></div>
 <div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span><span class="comment"></span> </div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span><span class="comment"> \subsubsection Maths_Element Level 3: `The Maths&#39;</span></div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span><span class="comment"> \subsubsection Maths_Element Level 3: &quot;The Maths&quot;</span></div>
 <div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span><span class="comment"></span> </div>
 <div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span><span class="comment"> At this level, we implement the equations that are represented by</span></div>
 <div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span><span class="comment"> the specific element. We implement the interpolation(s) for the </span></div>
@@ -768,9 +768,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span><span class="comment"> are stored at each of the element&#39;s local \c Nodes. The default </span></div>
 <div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span><span class="comment"> number of values stored at a \c Node is zero. </span></div>
 <div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span><span class="comment"> </span></div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span><span class="comment"> \subsubsection advanced_features_of_elements `Advanced&#39; features for the `Maths&#39; level:</span></div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span><span class="comment"> \subsubsection advanced_features_of_elements &quot;Advanced&quot; features for the &quot;Maths&quot; level:</span></div>
 <div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span><span class="comment"></span> </div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span><span class="comment"> It often makes sense to subdivide the `Maths&#39; level further into</span></div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span><span class="comment"> It often makes sense to subdivide the &quot;Maths&quot; level further into</span></div>
 <div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span><span class="comment"> -# A class that contains the abstract FE formulation of the mathematical</span></div>
 <div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span><span class="comment">    problem.</span></div>
 <div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span><span class="comment"> -# A class that combines the mathematical formulation with</span></div>
@@ -878,12 +878,12 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span><span class="comment"></span> </div>
 <div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span><span class="comment"> Now that the \c Mesh is assembled, we can set up the numbering scheme for </span></div>
 <div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span><span class="comment"> the unknowns that are associated with the \c Nodes and with the</span></div>
-<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span><span class="comment"> elements&#39; `internal \c Data &#39;. (For problems that </span></div>
-<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span><span class="comment"> involve `external \c Data &#39;, i.e. \c Data that is not associated with </span></div>
+<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span><span class="comment"> elements&#39; &quot;internal \c Data &quot;. (For problems that</span></div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span><span class="comment"> involve &quot;external \c Data &quot;, i.e. \c Data that is not associated with</span></div>
 <div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span><span class="comment"> \c Nodes and elements, a further step is required; see section \ref problems </span></div>
 <div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span><span class="comment"> below). </span></div>
 <div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span><span class="comment"> As discussed above, whenever a \c Data object is created (either </span></div>
-<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="comment"> as part of a \c Node in the mesh or as `internal \c Data &#39; inside an </span></div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="comment"> as part of a \c Node in the mesh or as &quot;internal \c Data &quot; inside an</span></div>
 <div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span><span class="comment"> element), its values are assumed to be free (i.e. not pinned).</span></div>
 <div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span><span class="comment"> Before we can set up the equation numbering scheme, we must</span></div>
 <div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span><span class="comment"> pin all those \c Data values that are prescribed by boundary</span></div>
@@ -912,8 +912,8 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span><span class="comment">      - If the value is free (i.e. not pinned), add the</span></div>
 <div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span><span class="comment">        pointer to the value to the \c dof_pt vector.</span></div>
 <div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span><span class="comment"> -# Loop over all elements.</span></div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span><span class="comment">    - In every element, loop over the `internal \c Data &#39;</span></div>
-<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span><span class="comment">      - For every instance of `internal \c Data &#39;, loop over its values.</span></div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span><span class="comment">    - In every element, loop over the &quot;internal \c Data &quot;</span></div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span><span class="comment">      - For every instance of &quot;internal \c Data &quot;, loop over its values.</span></div>
 <div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span><span class="comment">        - If the value is free (i.e. not pinned), add</span></div>
 <div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span><span class="comment">          pointer to the value to the \c dof_pt vector.</span></div>
 <div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span><span class="comment">        .</span></div>
@@ -937,7 +937,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span><span class="comment">   submeshes, see below).</span></div>
 <div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span><span class="comment"> - A pointer to the (discrete) \c Time (see section on \ref timestepping).</span></div>
 <div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span><span class="comment"> - A vector of pointers to (possibly multiple) \c TimeSteppers.</span></div>
-<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span><span class="comment"> - A vector that holds pointers to any `global \c Data &#39;, i.e. \c Data </span></div>
+<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span><span class="comment"> - A vector that holds pointers to any &quot;global \c Data &quot;, i.e. \c Data</span></div>
 <div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span><span class="comment">   that is not associated with elements or \c Nodes. </span></div>
 <div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span><span class="comment"> - A vector \c Dof_pt that stores the pointers to all the unknown </span></div>
 <div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span><span class="comment">   values (the degrees of freedom) in the problem. </span></div>
@@ -983,7 +983,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span><span class="comment"> [The \c Mesh::self_test()</span></div>
 <div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span><span class="comment"> function checks for duplicates in the \c Mesh::Node_pt vector.]</span></div>
 <div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span><span class="comment"> </span></div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span><span class="comment"> \b Convention: Recall that (\c Boundary)Nodes are `told&#39; about the number</span></div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span><span class="comment"> \b Convention: Recall that (\c Boundary)Nodes are &quot;told&quot; about the number</span></div>
 <div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span><span class="comment"> of the boundary they live on when the (sub-)meshes are constructed.</span></div>
 <div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span><span class="comment"> In the context of multiple meshes, this raises the question</span></div>
 <div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span><span class="comment"> if this number should continue to refer to the boundary number within</span></div>
@@ -1060,7 +1060,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span><span class="comment">    function</span></div>
 <div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span><span class="comment">    \code Problem::assign_initial_values_impulsive() \endcode</span></div>
 <div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="comment">    which creates a past history for all time-dependent</span></div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span><span class="comment">    unknowns, assuming an impulsive start. If you want a `smooth&#39;</span></div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span><span class="comment">    unknowns, assuming an impulsive start. If you want a &quot;smooth&quot;</span></div>
 <div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span><span class="comment">    start from a given previous time-history, you will have to implement</span></div>
 <div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span><span class="comment">    this yourself; in this case, consult the section </span></div>
 <div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span><span class="comment">    \ref timestepping which outlines the time-stepping procedures </span></div>
@@ -1146,17 +1146,17 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span><span class="comment"> Time-derivatives are generally evaluated by finite difference</span></div>
 <div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span><span class="comment"> expressions, e.g. by BDF schemes. Hence, within the code, functions are</span></div>
 <div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span><span class="comment"> only ever evaluated at discrete time levels. The class \c Time contains </span></div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span><span class="comment"> (a pointer to) the `current&#39; value of the continuous time and a </span></div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span><span class="comment"> (a pointer to) the &quot;current&quot; value of the continuous time and a</span></div>
 <div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span><span class="comment"> vector of current and previous timesteps so that the value of the </span></div>
 <div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span><span class="comment"> continuous time at any previous timestep can easily be reconstructed. </span></div>
 <div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span><span class="comment"> This is useful/necessary if there are any explicitly time-dependent </span></div>
 <div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span><span class="comment"> parameters in the problem. The general convention within all timestepping</span></div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span><span class="comment"> procedures is to associate the values at the `present&#39; time (i.e. the </span></div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span><span class="comment"> time for which a solution is sought)  with time level `0&#39;,</span></div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span><span class="comment"> procedures is to associate the values at the &quot;present&quot; time (i.e. the</span></div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span><span class="comment"> time for which a solution is sought)  with time level &quot;0&quot;,</span></div>
 <div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span><span class="comment"> those at the previous time level (where the solution is</span></div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="comment"> already known) with time levels `1&#39;, `2&#39; etc. The function</span></div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span><span class="comment"> already known) with time levels &quot;1&quot;, &quot;2&quot; etc. The function</span></div>
 <div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span><span class="comment"> \code Time::time(t) \endcode</span></div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="comment"> therefore returns the `current&#39; value of the continuous time if t=0,</span></div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span><span class="comment"> therefore returns the &quot;current&quot; value of the continuous time if t=0,</span></div>
 <div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span><span class="comment"> the continuous time before the previous timestep if t=1, etc.</span></div>
 <div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span><span class="comment"></span> </div>
 <div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span><span class="comment"> \subsection basic_timestepping Basic Time-stepping</span></div>
@@ -1194,7 +1194,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span><span class="comment">      either by imposing an impulsive start or by setting history</span></div>
 <div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span><span class="comment">      values according to some given time-dependence:</span></div>
 <div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span><span class="comment">      When generating the initial time history for the values</span></div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span><span class="comment">      from a given (`exact&#39;) solution, assign the current values and</span></div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span><span class="comment">      from a given (&quot;exact&quot;) solution, assign the current values and</span></div>
 <div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span><span class="comment">      the history values so that the solution is represented correctly</span></div>
 <div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span><span class="comment">      at the initial time, \c Time::time(). At the end of this stage,</span></div>
 <div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span><span class="comment">      \c Data::value(...) must return the current values and  </span></div>
@@ -1348,8 +1348,8 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01224" name="l01224"></a><span class="lineno"> 1224</span><span class="comment"> -# Label the elements whose error estimate is the above the maximum</span></div>
 <div class="line"><a id="l01225" name="l01225"></a><span class="lineno"> 1225</span><span class="comment">    (or below the minimum) permissible error.</span></div>
 <div class="line"><a id="l01226" name="l01226"></a><span class="lineno"> 1226</span><span class="comment"> -# Perform the actual mesh adaptation: elements whose error is too large</span></div>
-<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span><span class="comment">    are subdivided into `son&#39; elements; elements whose error is too </span></div>
-<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span><span class="comment">    small are merged with their `siblings&#39;, provided the `siblings&#39;</span></div>
+<div class="line"><a id="l01227" name="l01227"></a><span class="lineno"> 1227</span><span class="comment">    are subdivided into &quot;son&quot; elements; elements whose error is too</span></div>
+<div class="line"><a id="l01228" name="l01228"></a><span class="lineno"> 1228</span><span class="comment">    small are merged with their &quot;siblings&quot;, provided the &quot;siblings&quot;</span></div>
 <div class="line"><a id="l01229" name="l01229"></a><span class="lineno"> 1229</span><span class="comment">    are also scheduled for de-refinement. Usually, certain bounds are </span></div>
 <div class="line"><a id="l01230" name="l01230"></a><span class="lineno"> 1230</span><span class="comment">    imposed on the maximum and minimum refinement levels </span></div>
 <div class="line"><a id="l01231" name="l01231"></a><span class="lineno"> 1231</span><span class="comment">    to prevent excessive mesh refinement (e.g. near singularities)</span></div>
@@ -1428,7 +1428,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01304" name="l01304"></a><span class="lineno"> 1304</span><span class="comment"></span> </div>
 <div class="line"><a id="l01305" name="l01305"></a><span class="lineno"> 1305</span><span class="comment"> \subsubsection RefineableQElementsInmeshes Refineable QElements</span></div>
 <div class="line"><a id="l01306" name="l01306"></a><span class="lineno"> 1306</span><span class="comment"> </span></div>
-<div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span><span class="comment"> The abstract base class \c RefineableQElement&lt;2&gt; `upgrades&#39; </span></div>
+<div class="line"><a id="l01307" name="l01307"></a><span class="lineno"> 1307</span><span class="comment"> The abstract base class \c RefineableQElement&lt;2&gt; &quot;upgrades&quot;</span></div>
 <div class="line"><a id="l01308" name="l01308"></a><span class="lineno"> 1308</span><span class="comment"> existing elements of (geometric) type \c QElement&lt;2,NNODE_1D&gt; to versions </span></div>
 <div class="line"><a id="l01309" name="l01309"></a><span class="lineno"> 1309</span><span class="comment"> that are suitable for use in adaptive computations. &#39;Upgrading&#39;</span></div>
 <div class="line"><a id="l01310" name="l01310"></a><span class="lineno"> 1310</span><span class="comment"> is achieved via inheritance so that, e.g., refineable </span></div>
@@ -1519,9 +1519,9 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01395" name="l01395"></a><span class="lineno"> 1395</span><span class="comment"> N/S/W/E neighbours and their relative orientation. Here is an </span></div>
 <div class="line"><a id="l01396" name="l01396"></a><span class="lineno"> 1396</span><span class="comment"> illustration:</span></div>
 <div class="line"><a id="l01397" name="l01397"></a><span class="lineno"> 1397</span><span class="comment"> </span></div>
-<div class="line"><a id="l01398" name="l01398"></a><span class="lineno"> 1398</span><span class="comment"> \image html QuarterCircleMesh.gif &quot;Mesh consisting of three RefineableQElement&lt;2&gt;s/ QuadTrees. Element/QuadTree numbers are blue, and the QuadTree&#39;s `northern&#39; direction is indicated by the red arrows. The QuadTrees are combined to a QuadTreeForest which establishes their adjacency (QuadTree 2 is QuadTree 0&#39;s northern neighbour etc.) and their relative orientation (QuadTree 1&#39;s North coincides with QuadTree 2&#39;s West, etc.) Note that the RefineableQElement&lt;2&gt;&#39;s local coordinates  s_0 and s_1  are aligned with the QuadTree &#39;s W--&gt;E and S--&gt;N directions, respectively.&quot; </span></div>
+<div class="line"><a id="l01398" name="l01398"></a><span class="lineno"> 1398</span><span class="comment"> \image html QuarterCircleMesh.gif &quot;Mesh consisting of three RefineableQElement&lt;2&gt;s/ QuadTrees. Element/QuadTree numbers are blue, and the QuadTree&#39;s northern direction is indicated by the red arrows. The QuadTrees are combined to a QuadTreeForest which establishes their adjacency (QuadTree 2 is QuadTree 0&#39;s northern neighbour etc.) and their relative orientation (QuadTree 1&#39;s North coincides with QuadTree 2&#39;s West, etc.) Note that the RefineableQElement&lt;2&gt;&#39;s local coordinates  s_0 and s_1  are aligned with the QuadTree &#39;s W--&gt;E and S--&gt;N directions, respectively.&quot;</span></div>
 <div class="line"><a id="l01399" name="l01399"></a><span class="lineno"> 1399</span><span class="comment"></span> </div>
-<div class="line"><a id="l01400" name="l01400"></a><span class="lineno"> 1400</span><span class="comment"> \image latex QuarterCircleMesh.eps &quot;Mesh consisting of three RefineableQElements&lt;2&gt;/ QuadTrees. Element/QuadTree numbers are blue, and the QuadTree&#39;s `northern&#39; direction is indicated by the red arrows. The QuadTrees are combined into a QuadTreeForest, which establishes their adjacency (QuadTree 2 is QuadTree 0&#39;s northern neighbour etc.) and their relative orientation (QuadTree 1&#39;s North coincides with QuadTree 2&#39;s West, etc.) Note that the RefineableQElement&lt;2&gt;&#39;s local coordinates  s_0 and s_1  are aligned with the QuadTree &#39;s W--&gt;E and S--&gt;N directions, respectively.&quot; </span></div>
+<div class="line"><a id="l01400" name="l01400"></a><span class="lineno"> 1400</span><span class="comment"> \image latex QuarterCircleMesh.eps &quot;Mesh consisting of three RefineableQElements&lt;2&gt;/ QuadTrees. Element/QuadTree numbers are blue, and the QuadTree&#39;s northern direction is indicated by the red arrows. The QuadTrees are combined into a QuadTreeForest, which establishes their adjacency (QuadTree 2 is QuadTree 0&#39;s northern neighbour etc.) and their relative orientation (QuadTree 1&#39;s North coincides with QuadTree 2&#39;s West, etc.) Note that the RefineableQElement&lt;2&gt;&#39;s local coordinates  s_0 and s_1  are aligned with the QuadTree &#39;s W--&gt;E and S--&gt;N directions, respectively.&quot;</span></div>
 <div class="line"><a id="l01401" name="l01401"></a><span class="lineno"> 1401</span><span class="comment"></span> </div>
 <div class="line"><a id="l01402" name="l01402"></a><span class="lineno"> 1402</span><span class="comment"> The virtual member function </span></div>
 <div class="line"><a id="l01403" name="l01403"></a><span class="lineno"> 1403</span><span class="comment"> \code RefineableQuadMesh::setup_quadtree_forest() \endcode</span></div>
@@ -1705,7 +1705,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01581" name="l01581"></a><span class="lineno"> 1581</span><span class="comment"> the father element, but this cannot be done until after the hanging</span></div>
 <div class="line"><a id="l01582" name="l01582"></a><span class="lineno"> 1582</span><span class="comment"> node procedures have been completed, see below.</span></div>
 <div class="line"><a id="l01583" name="l01583"></a><span class="lineno"> 1583</span><span class="comment"> - The newly-created elements now exist (and are accessible via</span></div>
-<div class="line"><a id="l01584" name="l01584"></a><span class="lineno"> 1584</span><span class="comment">   the leaves of the \c QuadTreeForest) but they have not been `built&#39;</span></div>
+<div class="line"><a id="l01584" name="l01584"></a><span class="lineno"> 1584</span><span class="comment">   the leaves of the \c QuadTreeForest) but they have not been &quot;built&quot;</span></div>
 <div class="line"><a id="l01585" name="l01585"></a><span class="lineno"> 1585</span><span class="comment">   i.e. they do not have pointers to \c Nodes etc. We now </span></div>
 <div class="line"><a id="l01586" name="l01586"></a><span class="lineno"> 1586</span><span class="comment">   loop over the \e &quot;leaf nodes&quot; in the \c QuadTreeForest and execute</span></div>
 <div class="line"><a id="l01587" name="l01587"></a><span class="lineno"> 1587</span><span class="comment">   the virtual function</span></div>
@@ -1818,7 +1818,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01694" name="l01694"></a><span class="lineno"> 1694</span><span class="comment"> for meshes in polygonal domains. In such meshes the generation of</span></div>
 <div class="line"><a id="l01695" name="l01695"></a><span class="lineno"> 1695</span><span class="comment"> the new nodal positions and the transfer of the solution from the</span></div>
 <div class="line"><a id="l01696" name="l01696"></a><span class="lineno"> 1696</span><span class="comment"> old to the new mesh can be performed by simple interpolation, using</span></div>
-<div class="line"><a id="l01697" name="l01697"></a><span class="lineno"> 1697</span><span class="comment"> the `father&#39; element&#39;s geometric mapping and shape functions. </span></div>
+<div class="line"><a id="l01697" name="l01697"></a><span class="lineno"> 1697</span><span class="comment"> the &quot;father&quot; element&#39;s geometric mapping and shape functions.</span></div>
 <div class="line"><a id="l01698" name="l01698"></a><span class="lineno"> 1698</span><span class="comment"> However, in problems with curvilinear mesh boundaries we must</span></div>
 <div class="line"><a id="l01699" name="l01699"></a><span class="lineno"> 1699</span><span class="comment"> ensure that the refined meshes provide a progressively more </span></div>
 <div class="line"><a id="l01700" name="l01700"></a><span class="lineno"> 1700</span><span class="comment"> accurate representation of the curvilinear domain boundary.</span></div>
@@ -1858,7 +1858,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01734" name="l01734"></a><span class="lineno"> 1734</span><span class="comment"> The common feature of these two examples is that, in both cases, the</span></div>
 <div class="line"><a id="l01735" name="l01735"></a><span class="lineno"> 1735</span><span class="comment"> boundary is represented by a parametrised position vector.</span></div>
 <div class="line"><a id="l01736" name="l01736"></a><span class="lineno"> 1736</span><span class="comment"> The \c GeomObject base class provides an abstract interface for such</span></div>
-<div class="line"><a id="l01737" name="l01737"></a><span class="lineno"> 1737</span><span class="comment"> situations. In its most basic form, a `geometric object&#39;</span></div>
+<div class="line"><a id="l01737" name="l01737"></a><span class="lineno"> 1737</span><span class="comment"> situations. In its most basic form, a &quot;geometric object&quot;</span></div>
 <div class="line"><a id="l01738" name="l01738"></a><span class="lineno"> 1738</span><span class="comment"> simply provides a parametrisation of its shape by</span></div>
 <div class="line"><a id="l01739" name="l01739"></a><span class="lineno"> 1739</span><span class="comment"> implementing the \c GeomObject&#39;s pure virtual member function</span></div>
 <div class="line"><a id="l01740" name="l01740"></a><span class="lineno"> 1740</span><span class="comment"> \code</span></div>
@@ -1958,7 +1958,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l01834" name="l01834"></a><span class="lineno"> 1834</span><span class="comment"> \code MacroElement::macro_map(S,r) \endcode</span></div>
 <div class="line"><a id="l01835" name="l01835"></a><span class="lineno"> 1835</span><span class="comment"> The mapping needs to be chosen such that for \f$ S_1\in [-1..1]\f$ </span></div>
 <div class="line"><a id="l01836" name="l01836"></a><span class="lineno"> 1836</span><span class="comment"> the position vector \f$ {\bf r}(S_0=-1,S_1) \f$  sweeps</span></div>
-<div class="line"><a id="l01837" name="l01837"></a><span class="lineno"> 1837</span><span class="comment"> along the `southern&#39; edge of the \c MacroElement, etc.; see Fig. (e).</span></div>
+<div class="line"><a id="l01837" name="l01837"></a><span class="lineno"> 1837</span><span class="comment"> along the &quot;southern&quot; edge of the \c MacroElement, etc.; see Fig. (e).</span></div>
 <div class="line"><a id="l01838" name="l01838"></a><span class="lineno"> 1838</span><span class="comment"> The form of the macro-element mapping is obviously not unique and it</span></div>
 <div class="line"><a id="l01839" name="l01839"></a><span class="lineno"> 1839</span><span class="comment"> depends on the \c MacroElement&#39;s topology. The class </span></div>
 <div class="line"><a id="l01840" name="l01840"></a><span class="lineno"> 1840</span><span class="comment"> \c QMacroElement&lt;2&gt; provides a mapping that is suitable for 2D quadrilateral </span></div>
@@ -2077,7 +2077,7 @@ $(document).ready(function() { init_codefold(0); });
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:56:43
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:20:16
         </div>
       </div>
     </footer>

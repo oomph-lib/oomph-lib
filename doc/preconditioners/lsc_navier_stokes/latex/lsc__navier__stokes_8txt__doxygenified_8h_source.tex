@@ -246,78 +246,77 @@
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00243}00243\ \textcolor{comment}{\ \ \ <A\ HREF="{}../../../../demo\_drivers/linear\_solvers/time\_driven\_cavity.bash"{}>}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00244}00244\ \textcolor{comment}{\ \ \ time\_driven\_cavity.bash</a>\ to\ perform\ the\ parameter\ studies.}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00245}00245\ \textcolor{comment}{\ \ \ \(\backslash\)n\(\backslash\)n}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00246}00246\ \textcolor{comment}{</A>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00247}00247\ \textcolor{comment}{.}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00246}00246\ \textcolor{comment}{.}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00247}00247\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00248}00248\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00249}00249\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00250}00250\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00251}00251\ \textcolor{comment}{For\ your\ reference,\ here\ are\ a\ few\ timings\ (total\ time\ in\ seconds\ for}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00252}00252\ \textcolor{comment}{the\ Newton\ solver)\ obtained\ from\ runs\ at\ a\ Reynolds\ number\ of}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00253}00253\ \textcolor{comment}{\(\backslash\)f\$\ Re=100\ \(\backslash\)f\$\ on\ various\ uniformly\ refined\ meshes.\ The\ first\ column\ in\ }}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00254}00254\ \textcolor{comment}{the\ tables\ shows\ the\ total\ number\ of\ degrees\ of\ freedom;\ the}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00255}00255\ \textcolor{comment}{subsequent\ columns\ show\ the\ solve\ times\ for\ different}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00256}00256\ \textcolor{comment}{solver/preconditioner\ combinations.\ For\ instance,\ }}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00257}00257\ \textcolor{comment}{GMRES\ [SuperLU,AMG]\ means\ that\ the\ linear\ systems\ were\ solved}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00258}00258\ \textcolor{comment}{using\ the\ LSC\ preconditioner\ with\ an\ exact\ solve\ for\ the\ momentum}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00259}00259\ \textcolor{comment}{block\ and\ an\ approximate\ AMG\ solve\ (a\ single\ multigrid\ cycle)}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00260}00260\ \textcolor{comment}{for\ the\ pressure\ Schur\ complement\ block.\ All\ runs\ were\ performed\ }}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00261}00261\ \textcolor{comment}{with\ full\ optimisation\ (-\/O6)\ on\ an\ Intel\ Xeon\ 3.6GHz\ processor.}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00262}00262\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00263}00263\ \textcolor{comment}{<b><center>Taylor\ Hood</center></b>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00264}00264\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00265}00265\ \textcolor{comment}{<table\ border=1>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00266}00266\ \textcolor{comment}{<tr><th>\#\ of\ dofs</th><th>SuperLU</th><th>GMRES\ [SuperLU,SuperLU]</th><th>GMRES\ [SuperLU,AMG]</th><th>GMRES\ [AMG,SuperLU]</th><th>GMRES\ [AMG,AMG]</th></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00267}00267\ \textcolor{comment}{<tr><td>842</td><td>\ 0.38\ </td><td>\ 0.51\ </td><td>\ 0.52\ </td><td>\ 0.93\ </td><td>\ 0.91</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00268}00268\ \textcolor{comment}{<tr><td>3482</td><td>\ 2.32\ </td><td>\ 2.56\ </td><td>\ 2.28\ </td><td>\ 3.15\ </td><td>\ 3.04</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00269}00269\ \textcolor{comment}{<tr><td>7922</td><td>\ 9.24\ </td><td>\ 6.34\ </td><td>\ 6.3\ </td><td>\ 7.54\ </td><td>\ 7.41</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00270}00270\ \textcolor{comment}{<tr><td>14162</td><td>\ 15.71\ </td><td>\ 18.06\ </td><td>\ 17.84\ </td><td>\ 13.8\ </td><td>\ 13.46</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00271}00271\ \textcolor{comment}{<tr><td>22202</td><td>\ 36.88\ </td><td>\ 28.46\ </td><td>\ 27.21\ </td><td>\ 23.26\ </td><td>\ 23.29</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00272}00272\ \textcolor{comment}{<tr><td>32042</td><td>\ 62.29\ </td><td>\ 37.27\ </td><td>\ 36.26\ </td><td>\ 29.38\ </td><td>\ 25.84</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00273}00273\ \textcolor{comment}{<tr><td>43682</td><td>\ 108.97\ </td><td>\ 66.26\ </td><td>\ 57.7\ </td><td>\ 41.71\ </td><td>\ 37.6</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00274}00274\ \textcolor{comment}{</table>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00250}00250\ \textcolor{comment}{For\ your\ reference,\ here\ are\ a\ few\ timings\ (total\ time\ in\ seconds\ for}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00251}00251\ \textcolor{comment}{the\ Newton\ solver)\ obtained\ from\ runs\ at\ a\ Reynolds\ number\ of}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00252}00252\ \textcolor{comment}{\(\backslash\)f\$\ Re=100\ \(\backslash\)f\$\ on\ various\ uniformly\ refined\ meshes.\ The\ first\ column\ in\ }}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00253}00253\ \textcolor{comment}{the\ tables\ shows\ the\ total\ number\ of\ degrees\ of\ freedom;\ the}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00254}00254\ \textcolor{comment}{subsequent\ columns\ show\ the\ solve\ times\ for\ different}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00255}00255\ \textcolor{comment}{solver/preconditioner\ combinations.\ For\ instance,\ }}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00256}00256\ \textcolor{comment}{GMRES\ [SuperLU,AMG]\ means\ that\ the\ linear\ systems\ were\ solved}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00257}00257\ \textcolor{comment}{using\ the\ LSC\ preconditioner\ with\ an\ exact\ solve\ for\ the\ momentum}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00258}00258\ \textcolor{comment}{block\ and\ an\ approximate\ AMG\ solve\ (a\ single\ multigrid\ cycle)}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00259}00259\ \textcolor{comment}{for\ the\ pressure\ Schur\ complement\ block.\ All\ runs\ were\ performed\ }}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00260}00260\ \textcolor{comment}{with\ full\ optimisation\ (-\/O6)\ on\ an\ Intel\ Xeon\ 3.6GHz\ processor.}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00261}00261\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00262}00262\ \textcolor{comment}{<b><center>Taylor\ Hood</center></b>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00263}00263\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00264}00264\ \textcolor{comment}{<table\ border=1>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00265}00265\ \textcolor{comment}{<tr><th>\#\ of\ dofs</th><th>SuperLU</th><th>GMRES\ [SuperLU,SuperLU]</th><th>GMRES\ [SuperLU,AMG]</th><th>GMRES\ [AMG,SuperLU]</th><th>GMRES\ [AMG,AMG]</th></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00266}00266\ \textcolor{comment}{<tr><td>842</td><td>\ 0.38\ </td><td>\ 0.51\ </td><td>\ 0.52\ </td><td>\ 0.93\ </td><td>\ 0.91</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00267}00267\ \textcolor{comment}{<tr><td>3482</td><td>\ 2.32\ </td><td>\ 2.56\ </td><td>\ 2.28\ </td><td>\ 3.15\ </td><td>\ 3.04</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00268}00268\ \textcolor{comment}{<tr><td>7922</td><td>\ 9.24\ </td><td>\ 6.34\ </td><td>\ 6.3\ </td><td>\ 7.54\ </td><td>\ 7.41</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00269}00269\ \textcolor{comment}{<tr><td>14162</td><td>\ 15.71\ </td><td>\ 18.06\ </td><td>\ 17.84\ </td><td>\ 13.8\ </td><td>\ 13.46</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00270}00270\ \textcolor{comment}{<tr><td>22202</td><td>\ 36.88\ </td><td>\ 28.46\ </td><td>\ 27.21\ </td><td>\ 23.26\ </td><td>\ 23.29</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00271}00271\ \textcolor{comment}{<tr><td>32042</td><td>\ 62.29\ </td><td>\ 37.27\ </td><td>\ 36.26\ </td><td>\ 29.38\ </td><td>\ 25.84</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00272}00272\ \textcolor{comment}{<tr><td>43682</td><td>\ 108.97\ </td><td>\ 66.26\ </td><td>\ 57.7\ </td><td>\ 41.71\ </td><td>\ 37.6</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00273}00273\ \textcolor{comment}{</table>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00274}00274\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00275}00275\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00276}00276\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00277}00277\ \textcolor{comment}{<b><center>Crouzeix\ Raviart</center></b>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00276}00276\ \textcolor{comment}{<b><center>Crouzeix\ Raviart</center></b>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00277}00277\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00278}00278\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00279}00279\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00280}00280\ \textcolor{comment}{<table\ border=1>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00281}00281\ \textcolor{comment}{<tr><th>\#\ of\ dofs</th><th>SuperLU</th><th>GMRES\ [SuperLU,SuperLU]</th><th>GMRES\ [SuperLU,AMG]</th><th>GMRES\ [AMG,SuperLU]</th><th>GMRES\ [AMG,AMG]</th></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00282}00282\ \textcolor{comment}{<tr><td>1021\ </td><td>\ 0.29\ </td><td>\ 0.51\ </td><td>\ 0.72\ </td><td>\ 0.72\ </td><td>\ 0.99</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00283}00283\ \textcolor{comment}{<tr><td>4241\ </td><td>\ 1.82\ </td><td>\ 2.79\ </td><td>\ 4.83\ </td><td>\ 3.62\ </td><td>\ 7.03</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00284}00284\ \textcolor{comment}{<tr><td>9661\ </td><td>\ 7.06\ </td><td>\ 8.06\ </td><td>\ 20.43\ </td><td>\ 9.64\ </td><td>\ 27.33</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00285}00285\ \textcolor{comment}{<tr><td>17281\ </td><td>\ 20.79\ </td><td>\ 19.62\ </td><td>\ 67.62\ </td><td>\ 20.15\ </td><td>\ 87.39</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00286}00286\ \textcolor{comment}{<tr><td>27101\ </td><td>\ 55.43\ </td><td>\ 44.34\ </td><td>\ 169.8\ </td><td>\ 46.04\ </td><td>\ 227.11</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00287}00287\ \textcolor{comment}{<tr><td>39121\ </td><td>\ 93.75\ </td><td>\ 64.02\ </td><td>\ 277.29\ </td><td>\ 39.73\ </td><td>\ 314.25</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00288}00288\ \textcolor{comment}{<tr><td>53341\ </td><td>\ 108.96\ </td><td>\ 78.27\ </td><td>\ 521.00\ </td><td>60.02\ </td><td>\ 596.27</td></tr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00289}00289\ \textcolor{comment}{</table>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00279}00279\ \textcolor{comment}{<table\ border=1>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00280}00280\ \textcolor{comment}{<tr><th>\#\ of\ dofs</th><th>SuperLU</th><th>GMRES\ [SuperLU,SuperLU]</th><th>GMRES\ [SuperLU,AMG]</th><th>GMRES\ [AMG,SuperLU]</th><th>GMRES\ [AMG,AMG]</th></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00281}00281\ \textcolor{comment}{<tr><td>1021\ </td><td>\ 0.29\ </td><td>\ 0.51\ </td><td>\ 0.72\ </td><td>\ 0.72\ </td><td>\ 0.99</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00282}00282\ \textcolor{comment}{<tr><td>4241\ </td><td>\ 1.82\ </td><td>\ 2.79\ </td><td>\ 4.83\ </td><td>\ 3.62\ </td><td>\ 7.03</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00283}00283\ \textcolor{comment}{<tr><td>9661\ </td><td>\ 7.06\ </td><td>\ 8.06\ </td><td>\ 20.43\ </td><td>\ 9.64\ </td><td>\ 27.33</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00284}00284\ \textcolor{comment}{<tr><td>17281\ </td><td>\ 20.79\ </td><td>\ 19.62\ </td><td>\ 67.62\ </td><td>\ 20.15\ </td><td>\ 87.39</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00285}00285\ \textcolor{comment}{<tr><td>27101\ </td><td>\ 55.43\ </td><td>\ 44.34\ </td><td>\ 169.8\ </td><td>\ 46.04\ </td><td>\ 227.11</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00286}00286\ \textcolor{comment}{<tr><td>39121\ </td><td>\ 93.75\ </td><td>\ 64.02\ </td><td>\ 277.29\ </td><td>\ 39.73\ </td><td>\ 314.25</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00287}00287\ \textcolor{comment}{<tr><td>53341\ </td><td>\ 108.96\ </td><td>\ 78.27\ </td><td>\ 521.00\ </td><td>60.02\ </td><td>\ 596.27</td></tr>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00288}00288\ \textcolor{comment}{</table>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00289}00289\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00290}00290\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00291}00291\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00292}00292\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00293}00293\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00293}00293\ \textcolor{comment}{<HR>}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00294}00294\ \textcolor{comment}{<HR>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00295}00295\ \textcolor{comment}{<HR>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00295}00295\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00296}00296\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00297}00297\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00298}00298\ \textcolor{comment}{\(\backslash\)section\ sources\ Source\ files\ for\ this\ tutorial}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00299}00299\ \textcolor{comment}{-\/\ The\ source\ files\ for\ this\ tutorial\ are\ located\ in\ the\ directory:\(\backslash\)n\(\backslash\)n}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00300}00300\ \textcolor{comment}{<CENTER>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00301}00301\ \textcolor{comment}{<A\ HREF="{}../../../../demo\_drivers/linear\_solvers/"{}>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00302}00302\ \textcolor{comment}{demo\_drivers/linear\_solvers/}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00303}00303\ \textcolor{comment}{</A>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00304}00304\ \textcolor{comment}{</CENTER>\(\backslash\)n}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00305}00305\ \textcolor{comment}{-\/\ The\ driver\ code\ is:\ \(\backslash\)n\(\backslash\)n}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00306}00306\ \textcolor{comment}{<CENTER>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00307}00307\ \textcolor{comment}{<A\ HREF="{}../../../../demo\_drivers/linear\_solvers/driven\_cavity.cc"{}>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00308}00308\ \textcolor{comment}{demo\_drivers/linear\_solvers/driven\_cavity.cc}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00309}00309\ \textcolor{comment}{</A>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00310}00310\ \textcolor{comment}{</CENTER>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00297}00297\ \textcolor{comment}{\(\backslash\)section\ sources\ Source\ files\ for\ this\ tutorial}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00298}00298\ \textcolor{comment}{-\/\ The\ source\ files\ for\ this\ tutorial\ are\ located\ in\ the\ directory:\(\backslash\)n\(\backslash\)n}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00299}00299\ \textcolor{comment}{<CENTER>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00300}00300\ \textcolor{comment}{<A\ HREF="{}../../../../demo\_drivers/linear\_solvers/"{}>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00301}00301\ \textcolor{comment}{demo\_drivers/linear\_solvers/}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00302}00302\ \textcolor{comment}{</A>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00303}00303\ \textcolor{comment}{</CENTER>\(\backslash\)n}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00304}00304\ \textcolor{comment}{-\/\ The\ driver\ code\ is:\ \(\backslash\)n\(\backslash\)n}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00305}00305\ \textcolor{comment}{<CENTER>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00306}00306\ \textcolor{comment}{<A\ HREF="{}../../../../demo\_drivers/linear\_solvers/driven\_cavity.cc"{}>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00307}00307\ \textcolor{comment}{demo\_drivers/linear\_solvers/driven\_cavity.cc}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00308}00308\ \textcolor{comment}{</A>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00309}00309\ \textcolor{comment}{</CENTER>}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00310}00310\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00311}00311\ \textcolor{comment}{}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00312}00312\ \textcolor{comment}{}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00312}00312\ \textcolor{comment}{<hr>}}
 \DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00313}00313\ \textcolor{comment}{<hr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00314}00314\ \textcolor{comment}{<hr>}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00315}00315\ \textcolor{comment}{\(\backslash\)section\ pdf\ PDF\ file}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00316}00316\ \textcolor{comment}{A\ <a\ href="{}../latex/refman.pdf"{}>pdf\ version</a>\ of\ this\ document\ is\ available.}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00317}00317\ \textcolor{comment}{\(\backslash\)*/}}
-\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00318}00318\ }
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00314}00314\ \textcolor{comment}{\(\backslash\)section\ pdf\ PDF\ file}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00315}00315\ \textcolor{comment}{A\ <a\ href="{}../latex/refman.pdf"{}>pdf\ version</a>\ of\ this\ document\ is\ available.}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00316}00316\ \textcolor{comment}{\(\backslash\)*/}}
+\DoxyCodeLine{\Hypertarget{lsc__navier__stokes_8txt__doxygenified_8h_source_l00317}00317\ }
 
 \end{DoxyCode}

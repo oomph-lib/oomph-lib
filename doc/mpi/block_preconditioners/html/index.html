@@ -376,13 +376,13 @@ r_{5}  \\
 $" src="form_36.png" width="45" height="13"/> for <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>. The preconditioning operation can also be written as  <img class="formulaInl" alt="$
 {\bf y} = {\bf P}^{-1} {\bf z}
 $" src="form_38.png" width="55" height="14"/> where the operator <img class="formulaInl" alt="${\bf P}^{-1}$" src="form_39.png" width="24" height="11"/> represents the application of the preconditioner to a vector <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/>. Formally, the operator <img class="formulaInl" alt="${\bf P}^{-1}$" src="form_39.png" width="24" height="11"/> represents the inverse of the matrix <img class="formulaInl" alt="${\bf P}$" src="form_34.png" width="10" height="10"/> but its application may, of course, be performed <br  />
- approximately by another <code>subsidiary'' preconditioner/inexact solver e.g. by performing a small number of multigrid cycles, say. (Note that we say</code>formally'' because the preconditioner does not actually have to be associated with a specific matrix &ndash; it simply has to act as a linear operator that `&lsquo;turns <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> into <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>&rsquo;').</p>
+ approximately by another "subsidiary" preconditioner/inexact solver e.g. by performing a small number of multigrid cycles, say. (Note that we say "formally" because the preconditioner does not actually have to be associated with a specific matrix &ndash; it simply has to act as a linear operator that "turns \f${\bf z}\f$ into \f${\bf y}\f$").</p>
 <p>A specific block preconditioner must be derived from the <code>BlockPreconditioner</code> base class and must implement two pure virtual member functions of the underlying <code>Preconditioner</code> class:</p><ul>
 <li><code>void</code> <code>Preconditioner::setup()</code>: This function is called once during the solution of a given linear system by any of <code>oomph-lib</code> 's Krylov subspace solvers. It typically extracts a certain number of blocks from the matrix <img class="formulaInl" alt="${\bf J}$" src="form_2.png" width="8" height="10"/>, possibly manipulates its local copies of these blocks, and performs any preliminary computations required to allow the rapid subsequent application of <img class="formulaInl" alt="${\bf P}^{-1}$" src="form_39.png" width="24" height="11"/>.</li>
 <li><code>void</code> <code>Preconditioner::preconditioner_solve</code>( <img class="formulaInl" alt="$\bf{z}$" src="form_41.png" width="8" height="6"/>, <img class="formulaInl" alt="$\bf{y}$" src="form_42.png" width="9" height="9"/>): This function applies <img class="formulaInl" alt="${\bf P}^{-1}$" src="form_39.png" width="24" height="11"/> to the input argument <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> and computes <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>, typically using some data that has been pre-computed in the <code>setup()</code> function.</li>
 </ul>
 <p>To allow a block preconditioner to classify all dofs, the preconditioner must be given access to all elements that contribute to the linear system to be solved. This is done by specifying pointers to these elements via one or more <code>Mesh</code> objects (which simply act as containers for the element pointers), using the functions <code>set_nmesh(...)</code> (which specifies how many meshes the preconditioner works with) and <code>set_mesh(...)</code>.</p>
-<p>We will discuss the implementation of the required functions (and associated capabilities of the block preconditioning framework) in a number of increasingly complex block preconditioners for the solution of the <img class="formulaInl" alt="$5 \times 5$" src="form_32.png" width="28" height="9"/> linear system defined by equations (2) and (3). We stress that the purpose of this exercise is not the development of particularly clever preconditioners but simply an excuse to demonstrate the use of the available `&lsquo;machinery&rsquo;'. Specifically we will demonstrate how to:</p>
+<p>We will discuss the implementation of the required functions (and associated capabilities of the block preconditioning framework) in a number of increasingly complex block preconditioners for the solution of the <img class="formulaInl" alt="$5 \times 5$" src="form_32.png" width="28" height="9"/> linear system defined by equations (2) and (3). We stress that the purpose of this exercise is not the development of particularly clever preconditioners but simply an excuse to demonstrate the use of the available "machinery". Specifically we will demonstrate how to:</p>
 <ul>
 <li>extract selected blocks from the system matrix (usually the Jacobian matrix assembled by the Newton solver).</li>
 <li>perform matrix vector products with selected off-diagonal blocks.</li>
@@ -429,17 +429,18 @@ J_{11} &amp; &amp; &amp; &amp; \\
 (5)
 \]" src="form_45.png" width="195" height="71"/>
 </p>
-<p> where we have assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into <code>block vectors'' in the same way as the vectors \f$\delta {\bf x}\f$ and \f${\bf r}\f$ in "the original linear system" (2) are re-ordered into the</code>block vectors'' in (3).</p>
-<p>The implementation of the preconditioning operations in (5) can naturally be subdivided into two distinct <code>setup()</code> and <code>preconditioner_solve(...)</code> phases. Assuming that the linear systems in (5) are solved exactly by a direct solver (an `&lsquo;exact preconditioner&rsquo;') that can pre-compute and store the LU decomposition of the diagonal matrix blocks, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> -specific implementation]:</p><ul>
+<p> where we have assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into "block vectors" in the same way as the vectors <img class="formulaInl" alt="$\delta {\bf x}$" src="form_46.png" width="14" height="10"/> and <img class="formulaInl" alt="${\bf r}$" src="form_47.png" width="8" height="6"/> in "the original linear system" (2) are re-ordered into the "block vectors" in (3).</p>
+<p>The implementation of the preconditioning operations in (5) can naturally be subdivided into two distinct <code>setup()</code> and <code>preconditioner_solve(...)</code> phases. Assuming that the linear systems in (5) are solved exactly by a direct solver (an "exact preconditioner") that can pre-compute and store the LU decomposition of the diagonal matrix blocks, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> -specific implementation]:</p><ul>
 <li>Set up any data structures/lookup tables that are required to extract matrix blocks from the original matrix <img class="formulaInl" alt="${\bf J}$" src="form_2.png" width="8" height="10"/> [by calling the <code>BlockPreconditioner::block_setup()</code> function].</li>
-<li>Extract the five diagonal blocks <img class="formulaInl" alt="${\bf J}_{ii}$" src="form_46.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_47.png" width="56" height="11"/>) [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
+<li>Extract the five diagonal blocks <img class="formulaInl" alt="${\bf J}_{ii}$" src="form_48.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
 <li>Compute and store the LU decomposition of the diagonal blocks to allow the rapid solution of the systems <img class="formulaInl" alt="${\bf J}_{ii} \ {\bf y}_i = 
-{\bf z}_i$" src="form_48.png" width="59" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_47.png" width="56" height="11"/>) during the <code>preconditioner_solve(...)</code> phase by back-substitution. [This is done by calling the <code>setup(...)</code> function of the subsidiary preconditioner/inexact solver. Following this, the diagonal matrix blocks are longer required and can be deleted.]</li>
+{\bf z}_i$" src="form_50.png" width="59" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) during the <code>preconditioner_solve(...)</code> phase by back-substitution. [This is done by calling the <code>setup(...)</code> function of the subsidiary preconditioner/inexact solver. Following this, the diagonal matrix blocks are longer required and can be deleted.]</li>
 </ul>
-<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_49.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
-<li>Extract the five <code>block vectors'' \f${\bf z}_i\f$ (for \f$i=1,...,5\f$) from the vector \f${\bf z}\f$ [using the \c BlockPreconditioner::get\_block\_vectors(...) function].</code></li>
-<li><code>Solve the linear systems \f${\bf J}_{ii} \ {\bf y}_i = {\bf z}_i\f$ for the vectors \f${\bf y}_i\f$ (for \f$i=1,...,5\f$) using the precomputed LU decomposition of the diagonal blocks \f${\bf J}_{ii}\f$ (for \f$i=1,...,5\f$) created during the \c setup() phase.</code></li>
-<li><code>Combine the five</code>block vectors'' <img class="formulaInl" alt="${\bf y}_i$" src="form_50.png" width="13" height="9"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_47.png" width="56" height="11"/>) to the full-length vector <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> [using the <code>BlockPreconditioner::return_block_vectors(...)</code> function].</li>
+<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_51.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
+<li>Extract the five "block vectors" <img class="formulaInl" alt="${\bf z}_i$" src="form_52.png" width="11" height="9"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) from the vector <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> [using the <code>BlockPreconditioner::get_block_vectors(...)</code> function].</li>
+<li>Solve the linear systems <img class="formulaInl" alt="${\bf J}_{ii} \ {\bf y}_i = 
+{\bf z}_i$" src="form_50.png" width="59" height="13"/> for the vectors <img class="formulaInl" alt="${\bf y}_i$" src="form_53.png" width="13" height="9"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) using the precomputed LU decomposition of the diagonal blocks <img class="formulaInl" alt="${\bf J}_{ii}$" src="form_48.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) created during the <code>setup()</code> phase.</li>
+<li>Combine the five "block vectors" <img class="formulaInl" alt="${\bf y}_i$" src="form_53.png" width="13" height="9"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) to the full-length vector <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> [using the <code>BlockPreconditioner::return_block_vectors(...)</code> function].</li>
 </ul>
 <h3><a class="anchor" id="diag_implementation"></a>
 Implementation as a BlockPreconditioner</h3>
@@ -655,7 +656,7 @@ J_{11} &amp; J_{12} &amp; J_{13} &amp; J_{14} &amp; J_{15} \\
 \right).
 \hspace{3cm}
 (6)
-\]" src="form_51.png" width="325" height="76"/>
+\]" src="form_54.png" width="325" height="76"/>
 </p>
 <p> The application of this preconditioner (i.e. the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf
   y} ={\bf z}$" src="form_44.png" width="41" height="13"/> for <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>) again requires the solution of five much smaller linear systems  </p><p class="formulaDsp">
@@ -670,17 +671,17 @@ J_{11} &amp; J_{12} &amp; J_{13} &amp; J_{14} &amp; J_{15} \\
 \end{array}
 \hspace{3cm}
 (7)
-\]" src="form_52.png" width="426" height="73"/>
+\]" src="form_55.png" width="426" height="73"/>
 </p>
-<p> where we have again assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into <code>block vectors'' in the same way as the vectors \f$\delta {\bf x}\f$ and \f${\bf r}\f$ in "the original linear system" (2) are re-ordered into the</code>block vectors'' in (3).</p>
+<p> where we have again assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into "block vectors" in the same way as the vectors <img class="formulaInl" alt="$\delta {\bf x}$" src="form_46.png" width="14" height="10"/> and <img class="formulaInl" alt="${\bf r}$" src="form_47.png" width="8" height="6"/> in "the original linear system" (2) are re-ordered into the "block vectors" in (3).</p>
 <p>The main difference to the block diagonal preconditioner considered before is that the right hand sides of the linear systems have to be modified. We start by solving the final equation for <img class="formulaInl" alt="$ {\bf y}_5
-$" src="form_53.png" width="14" height="9"/>. We then multiply this vector by the off-diagonal block <img class="formulaInl" alt="$ {\bf J}_{45}
-$" src="form_54.png" width="19" height="13"/>, subtract the result from <img class="formulaInl" alt="$ {\bf z}_4 $" src="form_55.png" width="13" height="9"/> and use the result of this operation as the right-hand-side for the linear system that determines <img class="formulaInl" alt="$ {\bf y}_4$" src="form_56.png" width="14" height="9"/>, etc.</p>
-<p>The implementation of the preconditioning operations in (7) can again be subdivided into two distinct <code>setup()</code> and <code>preconditioner_solve(...)</code> phases. Assuming that the linear systems in (7) are solved exactly by a direct solver (an `&lsquo;exact preconditioner&rsquo;') that can pre-compute and store the LU decomposition of the diagonal matrix blocks, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> specific implementation]:</p><ul>
+$" src="form_56.png" width="14" height="9"/>. We then multiply this vector by the off-diagonal block <img class="formulaInl" alt="$ {\bf J}_{45}
+$" src="form_57.png" width="19" height="13"/>, subtract the result from <img class="formulaInl" alt="$ {\bf z}_4 $" src="form_58.png" width="13" height="9"/> and use the result of this operation as the right-hand-side for the linear system that determines <img class="formulaInl" alt="$ {\bf y}_4$" src="form_59.png" width="14" height="9"/>, etc.</p>
+<p>The implementation of the preconditioning operations in (7) can again be subdivided into two distinct <code>setup()</code> and <code>preconditioner_solve(...)</code> phases. Assuming that the linear systems in (7) are solved exactly by a direct solver (an "exact preconditioner") that can pre-compute and store the LU decomposition of the diagonal matrix blocks, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> specific implementation]:</p><ul>
 <li>Set up any data structures/lookup tables that are required to extract matrix blocks from the original matrix <img class="formulaInl" alt="${\bf J}$" src="form_2.png" width="8" height="10"/> [by calling the <code>BlockPreconditioner::block_setup()</code> function].</li>
-<li>Extract the five diagonal blocks <img class="formulaInl" alt="${\bf J}_{ii}$" src="form_46.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_47.png" width="56" height="11"/>) [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
+<li>Extract the five diagonal blocks <img class="formulaInl" alt="${\bf J}_{ii}$" src="form_48.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
 <li>Compute and store the LU decomposition of the diagonal blocks to allow the rapid solution of the systems <img class="formulaInl" alt="${\bf J}_{ii} \ {\bf y}_i = 
-\widetilde{\bf z}_i$" src="form_57.png" width="59" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_47.png" width="56" height="11"/>) during the <code>preconditioner_solve(...)</code> phase by back-substitution. [This is done by calling the <code>setup(...)</code> function of the subsidiary preconditioner/inexact solver. Following this, the diagonal matrix blocks are longer required and can be deleted.]</li>
+\widetilde{\bf z}_i$" src="form_60.png" width="59" height="13"/> (for <img class="formulaInl" alt="$i=1,...,5$" src="form_49.png" width="56" height="11"/>) during the <code>preconditioner_solve(...)</code> phase by back-substitution. [This is done by calling the <code>setup(...)</code> function of the subsidiary preconditioner/inexact solver. Following this, the diagonal matrix blocks are longer required and can be deleted.]</li>
 <li>Extract the relevant off-diagonal blocks from <img class="formulaInl" alt="${\bf J}$" src="form_2.png" width="8" height="10"/> and create <code>MatrixVectorProduct</code> operators. [The matrix vector products are set up using the <code>setup_matrix_vector_product(...)</code> function. As with the subsidiary preconditioners, the <code>MatrixVectorProduct</code> operators retain their own copy of any required data, so the off-diagonal matrix blocks can be deleted (or be allowed to go out of scope) following the setup.]</li>
 </ul>
 <h3><a class="anchor" id="upper_triangular_implementation"></a>
@@ -950,10 +951,10 @@ B_{11}  &amp; \\
 \end{array}
 \right)
 \hspace{3cm}
-\]" src="form_58.png" width="295" height="76"/>
+\]" src="form_61.png" width="295" height="76"/>
 </p>
-<p> where <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> are the blocks formed from the corresponding "dof blocks" (the <img class="formulaInl" alt="$
-J_{ij} $" src="form_61.png" width="15" height="14"/> matrices). The application of this preconditioner (i.e. the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf
+<p> where <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> are the blocks formed from the corresponding "dof blocks" (the <img class="formulaInl" alt="$
+J_{ij} $" src="form_64.png" width="15" height="14"/> matrices). The application of this preconditioner (i.e. the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf
   y} ={\bf z}$" src="form_44.png" width="41" height="13"/> for <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>) requires the solution of the two smaller linear systems  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 \hspace{3cm}
@@ -977,7 +978,7 @@ z_2 \\
 B_{11} \ Y_1 = Z_1
 \hspace{3cm}
 (8)
-\]" src="form_62.png" width="439" height="31"/>
+\]" src="form_65.png" width="439" height="31"/>
 </p>
 <p> and  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -1005,18 +1006,19 @@ z_5 \\
 B_{22} \ Y_2 = Z_2.
 \hspace{3cm}
 (9)
-\]" src="form_63.png" width="481" height="46"/>
+\]" src="form_66.png" width="481" height="46"/>
 </p>
-<p>A key feature of the block preconditioning framework is the ability to combine dof types in this manner so that the preconditioner can operate directly with blocks <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> and the corresponding block vectors <img class="formulaInl" alt="$ Y_1, Y_2, Z_1 $" src="form_64.png" width="51" height="13"/> and <img class="formulaInl" alt="$ Z_2 $" src="form_65.png" width="14" height="13"/>.</p>
-<p>Assuming again that the linear systems in (8) and (9) are solved exactly by a direct solver (an `&lsquo;exact preconditioner&rsquo;') that can pre-compute and store the LU decomposition of the diagonal matrix blocks, <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/>, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> specific implementation]:</p><ul>
-<li>Set up any data structures/lookup tables that are required to extract the matrix blocks <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> and the associated block vectors [by calling the <code>BlockPreconditioner::block_setup(...)</code> function &ndash; this time with arguments that specify the mapping between "dof types" and "block types"].</li>
-<li>Extract the two diagonal blocks, <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22}$" src="form_66.png" width="19" height="13"/> [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
+<p>A key feature of the block preconditioning framework is the ability to combine dof types in this manner so that the preconditioner can operate directly with blocks <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> and the corresponding block vectors <img class="formulaInl" alt="$ Y_1, Y_2, Z_1 $" src="form_67.png" width="51" height="13"/> and <img class="formulaInl" alt="$ Z_2 $" src="form_68.png" width="14" height="13"/>.</p>
+<p>Assuming again that the linear systems in (8) and (9) are solved exactly by a direct solver (an "exact preconditioner") that can pre-compute and store the LU decomposition of the diagonal matrix blocks, <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/>, the <code>setup()</code> phase involves the following operations [text in square brackets refers to their <code>oomph-lib</code> specific implementation]:</p><ul>
+<li>Set up any data structures/lookup tables that are required to extract the matrix blocks <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> and the associated block vectors [by calling the <code>BlockPreconditioner::block_setup(...)</code> function &ndash; this time with arguments that specify the mapping between "dof types" and "block types"].</li>
+<li>Extract the two diagonal blocks, <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22}$" src="form_69.png" width="19" height="13"/> [using the <code>BlockPreconditioner::get_block(...)</code> function].</li>
 <li>Compute and store the LU decomposition of the diagonal blocks to allow the rapid solution of the systems during the <code>preconditioner_solve(...)</code> phase by back-substitution. [This is done by calling the <code>setup(...)</code> function of the subsidiary preconditioner/inexact solver. Following this, the diagonal matrix blocks are longer required and can be deleted.]</li>
 </ul>
-<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_49.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
-<li>Extract the two <code>block vectors'' \f${\bf Z}_i\f$ (for \f$i=1,2\f$) from the vector \f${\bf z}\f$ [using the \c BlockPreconditioner::get\_block\_vectors(...) function].</code></li>
-<li><code>Solve the linear systems \f${\bf B}_{ii} \ {\bf Y}_i = {\bf Z}_i\f$ for the vectors \f${\bf Y}_i\f$ (for \f$i=1,2\f$) using the precomputed LU decomposition of the diagonal blocks \f${\bf B}_{ii}\f$ (for \f$i=1,2\f$) created during the \c setup() phase.</code></li>
-<li><code>Combine the two</code>block vectors'' <img class="formulaInl" alt="${\bf Y}_i$" src="form_67.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,2$" src="form_68.png" width="56" height="11"/>) to the full-length vector <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> [using the <code>BlockPreconditioner::return_block_vectors(...)</code> function].</li>
+<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_51.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
+<li>Extract the two "block vectors" <img class="formulaInl" alt="${\bf Z}_i$" src="form_70.png" width="13" height="13"/> (for <img class="formulaInl" alt="$i=1,2$" src="form_71.png" width="40" height="11"/>) from the vector <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> [using the <code>BlockPreconditioner::get_block_vectors(...)</code> function].</li>
+<li>Solve the linear systems <img class="formulaInl" alt="${\bf B}_{ii} \ {\bf Y}_i = 
+{\bf Z}_i$" src="form_72.png" width="68" height="13"/> for the vectors <img class="formulaInl" alt="${\bf Y}_i$" src="form_73.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,2$" src="form_71.png" width="40" height="11"/>) using the precomputed LU decomposition of the diagonal blocks <img class="formulaInl" alt="${\bf B}_{ii}$" src="form_74.png" width="19" height="13"/> (for <img class="formulaInl" alt="$i=1,2$" src="form_71.png" width="40" height="11"/>) created during the <code>setup()</code> phase.</li>
+<li>Combine the two "block vectors" <img class="formulaInl" alt="${\bf Y}_i$" src="form_73.png" width="15" height="13"/> (for <img class="formulaInl" alt="$i=1,...,2$" src="form_75.png" width="56" height="11"/>) to the full-length vector <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> [using the <code>BlockPreconditioner::return_block_vectors(...)</code> function].</li>
 </ul>
 <h3><a class="anchor" id="two_plus_three_implementation"></a>
 Implementation as a BlockPreconditioner</h3>
@@ -1145,7 +1147,7 @@ The setup() function</h3>
 <div class="fragment"><div class="line">  <span class="comment">// Show that it worked ok:</span></div>
 <div class="line">  oomph_info &lt;&lt; <span class="stringliteral">&quot;Preconditioner has &quot;</span> </div>
 <div class="line">             &lt;&lt; this-&gt;nblock_types() &lt;&lt; <span class="stringliteral">&quot; block types\n&quot;</span>;</div>
-</div><!-- fragment --><p> Next we create the two subsidiary preconditioners and call their <code>setup(...)</code> functions, passing the two diagonal blocks <img class="formulaInl" alt="${\bf B}_{11} $" src="form_69.png" width="21" height="13"/> and <img class="formulaInl" alt="${\bf B}_{22} $" src="form_70.png" width="21" height="13"/> to them.</p>
+</div><!-- fragment --><p> Next we create the two subsidiary preconditioners and call their <code>setup(...)</code> functions, passing the two diagonal blocks <img class="formulaInl" alt="${\bf B}_{11} $" src="form_76.png" width="21" height="13"/> and <img class="formulaInl" alt="${\bf B}_{22} $" src="form_77.png" width="21" height="13"/> to them.</p>
 <div class="fragment"><div class="line">  <span class="comment">// Create the subsidiary preconditioners</span></div>
 <div class="line">  First_subsidiary_preconditioner_pt=</div>
 <div class="line">   ExactPreconditionerFactory::create_exact_preconditioner();</div>
@@ -1232,7 +1234,7 @@ Combining multiple dof types into compound blocks. Part 2: How to deal with off-
 <p>NEW FEATURES: How to set up matrix vector products when multiple dof types have been combined into compound blocks</p>
 <h3><a class="anchor" id="two_plus_three_upper_triangular_theory"></a>
 Theory</h3>
-<p>The extension of the preconditioner introduced in the previous section to block-triangular form is straightforward: We use the same dof-to-block mapping as before but now retain the off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> so that the preconditioner has the structure:  </p><p class="formulaDsp">
+<p>The extension of the preconditioner introduced in the previous section to block-triangular form is straightforward: We use the same dof-to-block mapping as before but now retain the off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> so that the preconditioner has the structure:  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 \hspace{3cm}
 {\bf P} = 
@@ -1256,9 +1258,9 @@ B_{11}  &amp; B_{12}\\
 \right).
 \hspace{3cm}
 (10)
-\]" src="form_72.png" width="431" height="76"/>
+\]" src="form_79.png" width="431" height="76"/>
 </p>
-<p>In the FSI context where <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> represent the solid and fluid sub-blocks, respectively, the inclusion of the off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> incorporates the effect of fluid dofs (via pressure and shear stress) onto the solid equations. Since this captures "more of the physics" the preconditioner can be expected to be better than its block diagonal counterpart.</p>
+<p>In the FSI context where <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> represent the solid and fluid sub-blocks, respectively, the inclusion of the off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> incorporates the effect of fluid dofs (via pressure and shear stress) onto the solid equations. Since this captures "more of the physics" the preconditioner can be expected to be better than its block diagonal counterpart.</p>
 <p>The application of the preconditioner (i.e. the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf
   y} ={\bf z}$" src="form_44.png" width="41" height="13"/> for <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>) requires the solution of the two smaller linear systems  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -1294,7 +1296,7 @@ y_5 \\
 B_{11} Y_1 =  Z_1 - B_{12} Y_2
 \hspace{3cm}
 (11)
-\]" src="form_73.png" width="539" height="46"/>
+\]" src="form_80.png" width="539" height="46"/>
 </p>
 <p> and  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -1323,11 +1325,11 @@ z_5 \\
 B_{22} Y_2 =  Z_2.
 \hspace{3cm}
 (12)
-\]" src="form_74.png" width="374" height="46"/>
+\]" src="form_81.png" width="374" height="46"/>
 </p>
 <h3><a class="anchor" id="two_plus_three_upper_triangular_implementation"></a>
 Implementation as a BlockPreconditioner</h3>
-<p>The implementation is very similar to that in the previous example &ndash; we simply provide additional storage for the (single) matrix vector product operator required for the multiplication with <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> when updating the right-hand-side in equation (11).</p>
+<p>The implementation is very similar to that in the previous example &ndash; we simply provide additional storage for the (single) matrix vector product operator required for the multiplication with <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> when updating the right-hand-side in equation (11).</p>
 <div class="fragment"><div class="line"><span class="comment">//=================start_of_two_plus_three_upper_triangular_class==============</span><span class="comment"></span></div>
 <div class="line"><span class="comment">/// Upper triangular two plus three triangular preconditioner for a </span></div>
 <div class="line"><span class="comment">/// system with  5 dof types.</span></div>
@@ -1457,7 +1459,7 @@ The setup() function</h3>
 <div class="line">  dof_to_block_map[3]=1;</div>
 <div class="line">  dof_to_block_map[4]=1;</div>
 <div class="line">  this-&gt;block_setup(dof_to_block_map);</div>
-</div><!-- fragment --><p> We create the two subsidiary preconditioners and pass the two diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> to their <code>setup()</code> functions. As before, the deep copies of these matrices are then allowed to go out of scope, freeing up the memory, since the subsidiary preconditioners retain whatever information they require.</p>
+</div><!-- fragment --><p> We create the two subsidiary preconditioners and pass the two diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> to their <code>setup()</code> functions. As before, the deep copies of these matrices are then allowed to go out of scope, freeing up the memory, since the subsidiary preconditioners retain whatever information they require.</p>
 <div class="fragment"><div class="line">  <span class="comment">// Create the subsidiary preconditioners</span></div>
 <div class="line">  First_subsidiary_preconditioner_pt=</div>
 <div class="line">   ExactPreconditionerFactory::create_exact_preconditioner();</div>
@@ -1484,7 +1486,7 @@ The setup() function</h3>
 <div class="line">   Second_subsidiary_preconditioner_pt-&gt;setup(&amp;block);</div>
 <div class="line"> </div>
 <div class="line">  } <span class="comment">// end setup of last subsidiary preconditioner</span></div>
-</div><!-- fragment --><p> Finally we create and set up the off-diagonal vector product. Note that the block column index refers to the block enumeration, so the block column index of <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> is 1 (in a C++ zero-based enumeration!).</p>
+</div><!-- fragment --><p> Finally we create and set up the off-diagonal vector product. Note that the block column index refers to the block enumeration, so the block column index of <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> is 1 (in a C++ zero-based enumeration!).</p>
 <div class="fragment"><div class="line">  <span class="comment">// next setup the off diagonal mat vec operators</span></div>
 <div class="line">  {</div>
 <div class="line">   <span class="comment">// Get the block</span></div>
@@ -1600,9 +1602,9 @@ B_{11}  &amp; B_{12}\\
 \right).
 \hspace{3cm}
 (13)
-\]" src="form_75.png" width="431" height="76"/>
+\]" src="form_82.png" width="431" height="76"/>
 </p>
-<p> We will continue to use a dof-to-block mapping to view this as the 2x2 block matrix shown on the right. This makes it easy to extract the compound off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> from the system matrix when setting up the matrix-vector product (as before). The setup of the subsidiary block preconditioners used to (approximately) solve the linear systems involving <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22}$" src="form_66.png" width="19" height="13"/> is handled differently:</p><ul>
+<p> We will continue to use a dof-to-block mapping to view this as the 2x2 block matrix shown on the right. This makes it easy to extract the compound off-diagonal block <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> from the system matrix when setting up the matrix-vector product (as before). The setup of the subsidiary block preconditioners used to (approximately) solve the linear systems involving <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22}$" src="form_69.png" width="19" height="13"/> is handled differently:</p><ul>
 <li>When calling the subsidiary block preconditioner's <code>setup(...)</code> function we pass a pointer to the entire system matrix, i.e. the matrix containing, formally, all the dof-level blocks in equation (3).</li>
 </ul>
 <ul>
@@ -1687,9 +1689,9 @@ z_5 \\
 \right)
 }_{{\bf Z}_2},
 \end{array}
-\]" src="form_76.png" width="354" height="144"/>
+\]" src="form_83.png" width="354" height="144"/>
 </p>
-<p> the subsidiary preconditioners that operate on the linear systems involving <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> therefore retain access to the relevant dof-level blocks. Hence, if we employ the block triangular preconditioner discussed above to (approximately) solve the two linear systems in equation (14), the complete preconditioning operation is described by the following equations:  </p><p class="formulaDsp">
+<p> the subsidiary preconditioners that operate on the linear systems involving <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> therefore retain access to the relevant dof-level blocks. Hence, if we employ the block triangular preconditioner discussed above to (approximately) solve the two linear systems in equation (14), the complete preconditioning operation is described by the following equations:  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 \begin{array}{c}
 \left(
@@ -1754,22 +1756,22 @@ z_5 \\
 \end{array}
 \right).
 \end{array}
-\]" src="form_77.png" width="350" height="134"/>
+\]" src="form_84.png" width="350" height="134"/>
 </p>
-<p> Note that when we wrote the block triangular preconditioner we did not have to be aware of the fact that it may subsequently be used as a subsidiary block preconditioner. The internal data structures implemented in the <code>BlockPreconditioner</code> base class ensure that when we call <code>get_block(0,0,block_matrix)</code> in the subsidiary block preconditioner acting on <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/>, <code>block_matrix</code> will receive a deep copy of <img class="formulaInl" alt="$ J_{33} $" src="form_78.png" width="16" height="13"/>, extracted from the full system matrix. Similarly, a call to <code>get_block_vectors(r,block_r)</code> will extract the three block vectors <img class="formulaInl" alt="$ {\bf r}_3, {\bf r}_4 $" src="form_79.png" width="29" height="9"/> and <img class="formulaInl" alt="${\bf r}_5 $" src="form_80.png" width="11" height="9"/> from the full-length vector <img class="formulaInl" alt="$ {\bf r} $" src="form_81.png" width="8" height="6"/>, while <code>return_block_vectors(block_z,z)</code> will return the three solution vectors <img class="formulaInl" alt="$ {\bf z_3}, {\bf z_4} $" src="form_82.png" width="31" height="9"/> and <img class="formulaInl" alt="$ {\bf z_5} $" src="form_83.png" width="13" height="9"/> to the appropriate entries in the full-length vector <img class="formulaInl" alt="$ {\bf z}. $" src="form_84.png" width="10" height="6"/></p>
+<p> Note that when we wrote the block triangular preconditioner we did not have to be aware of the fact that it may subsequently be used as a subsidiary block preconditioner. The internal data structures implemented in the <code>BlockPreconditioner</code> base class ensure that when we call <code>get_block(0,0,block_matrix)</code> in the subsidiary block preconditioner acting on <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/>, <code>block_matrix</code> will receive a deep copy of <img class="formulaInl" alt="$ J_{33} $" src="form_85.png" width="16" height="13"/>, extracted from the full system matrix. Similarly, a call to <code>get_block_vectors(r,block_r)</code> will extract the three block vectors <img class="formulaInl" alt="$ {\bf r}_3, {\bf r}_4 $" src="form_86.png" width="29" height="9"/> and <img class="formulaInl" alt="${\bf r}_5 $" src="form_87.png" width="11" height="9"/> from the full-length vector <img class="formulaInl" alt="$ {\bf r} $" src="form_88.png" width="8" height="6"/>, while <code>return_block_vectors(block_z,z)</code> will return the three solution vectors <img class="formulaInl" alt="$ {\bf z_3}, {\bf z_4} $" src="form_89.png" width="31" height="9"/> and <img class="formulaInl" alt="$ {\bf z_5} $" src="form_90.png" width="13" height="9"/> to the appropriate entries in the full-length vector <img class="formulaInl" alt="$ {\bf z}. $" src="form_91.png" width="10" height="6"/></p>
 <p>The implementation of the preconditioning operations can again be subdivided into two distinct <code>setup()</code> and <code>preconditioner_solve(...)</code> phases.</p><ul>
 <li>Set up the data structures/lookup tables that map dof types 0 and 1 to block 0 and dof types 2, 3 and 4 to block 1 [by calling the <code>BlockPreconditioner::block_setup(...)</code> function with arguments that specify the mapping between "dof types" and "block types" as before].</li>
 <li>Create two instances of the block triangular preconditioner (or any other block preconditioner) and turn them into the subsidiary preconditioners for the current (master) preconditioner, specifying which dof types in the master preconditioner the subsidiary block preconditioners are to work with.</li>
-<li>Extract the compound off-diagonal block <img class="formulaInl" alt="$ B_{12}$" src="form_85.png" width="19" height="13"/> and create a <code>MatrixVectorProduct</code> operator.</li>
+<li>Extract the compound off-diagonal block <img class="formulaInl" alt="$ B_{12}$" src="form_92.png" width="19" height="13"/> and create a <code>MatrixVectorProduct</code> operator.</li>
 </ul>
-<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_49.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
+<p>Once the <code>setup()</code> phase has been completed, the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf y} = {\bf z}$" src="form_51.png" width="41" height="13"/> by the <code>preconditioner_solve(...)</code> function involves the following steps:</p><ul>
 <li>Solve the linear systems <img class="formulaInl" alt="$ {\bf B}_{22} \ {\bf Y}_2 = 
-{\bf Z}_2$" src="form_86.png" width="73" height="13"/> using the subsidiary block preconditioner that works with <img class="formulaInl" alt="$ {\bf B}_{22} $" src="form_87.png" width="21" height="13"/>. [The subsidiary block preconditioner's <code>preconditioner_solve(...)</code> function is given access to the full-size vectors <img class="formulaInl" alt="$ {\bf z} $" src="form_88.png" width="8" height="6"/> and <img class="formulaInl" alt="$ {\bf y} $" src="form_89.png" width="9" height="9"/> and extracts/returns <img class="formulaInl" alt="$ {\bf Z}_2 $" src="form_90.png" width="14" height="13"/> and <img class="formulaInl" alt="$ {\bf Y}_2$" src="form_91.png" width="16" height="13"/> directly from/into these.]</li>
-<li>Extract the solution vector <img class="formulaInl" alt="$ {\bf Y}_2 $" src="form_92.png" width="16" height="13"/> from the just undated full-length vector <img class="formulaInl" alt="$ {\bf y} $" src="form_89.png" width="9" height="9"/>, perform the matrix vector product with <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> and store the result in a temporary vector <img class="formulaInl" alt="$ {\bf t} $" src="form_93.png" width="6" height="9"/>.</li>
-<li>Extract the block vector <img class="formulaInl" alt="$ {\bf Z}_1$" src="form_94.png" width="13" height="13"/> from the full-length vector <img class="formulaInl" alt="$ {\bf z} $" src="form_88.png" width="8" height="6"/>, subtract <img class="formulaInl" alt="$ {\bf t} $" src="form_93.png" width="6" height="9"/> from it, and return the result, <img class="formulaInl" alt="$ \widehat{\bf Z}_1 = 
-{\bf Z}_1 - B_{12} {\bf Z}_2 $" src="form_95.png" width="94" height="16"/> into the appropriate entries into the full-length vector <img class="formulaInl" alt="$ {\bf z} $" src="form_88.png" width="8" height="6"/>.</li>
+{\bf Z}_2$" src="form_93.png" width="73" height="13"/> using the subsidiary block preconditioner that works with <img class="formulaInl" alt="$ {\bf B}_{22} $" src="form_94.png" width="21" height="13"/>. [The subsidiary block preconditioner's <code>preconditioner_solve(...)</code> function is given access to the full-size vectors <img class="formulaInl" alt="$ {\bf z} $" src="form_95.png" width="8" height="6"/> and <img class="formulaInl" alt="$ {\bf y} $" src="form_96.png" width="9" height="9"/> and extracts/returns <img class="formulaInl" alt="$ {\bf Z}_2 $" src="form_97.png" width="14" height="13"/> and <img class="formulaInl" alt="$ {\bf Y}_2$" src="form_98.png" width="16" height="13"/> directly from/into these.]</li>
+<li>Extract the solution vector <img class="formulaInl" alt="$ {\bf Y}_2 $" src="form_99.png" width="16" height="13"/> from the just undated full-length vector <img class="formulaInl" alt="$ {\bf y} $" src="form_96.png" width="9" height="9"/>, perform the matrix vector product with <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> and store the result in a temporary vector <img class="formulaInl" alt="$ {\bf t} $" src="form_100.png" width="6" height="9"/>.</li>
+<li>Extract the block vector <img class="formulaInl" alt="$ {\bf Z}_1$" src="form_101.png" width="13" height="13"/> from the full-length vector <img class="formulaInl" alt="$ {\bf z} $" src="form_95.png" width="8" height="6"/>, subtract <img class="formulaInl" alt="$ {\bf t} $" src="form_100.png" width="6" height="9"/> from it, and return the result, <img class="formulaInl" alt="$ \widehat{\bf Z}_1 = 
+{\bf Z}_1 - B_{12} {\bf Z}_2 $" src="form_102.png" width="94" height="16"/> into the appropriate entries into the full-length vector <img class="formulaInl" alt="$ {\bf z} $" src="form_95.png" width="8" height="6"/>.</li>
 <li>Solve the linear systems <img class="formulaInl" alt="$ {\bf B}_{11} \ {\bf Y}_1 = 
-\widehat{\bf Z}_1 = {\bf Z}_1 - B_{12} {\bf Z}_2 $" src="form_96.png" width="153" height="16"/> using the subsidiary block preconditioner that works with <img class="formulaInl" alt="$ {\bf B}_{11} $" src="form_97.png" width="21" height="13"/>. [The subsidiary block preconditioner's <code>preconditioner_solve(...)</code> function is given access to the full-size vectors <img class="formulaInl" alt="$ {\bf z} $" src="form_88.png" width="8" height="6"/> and <img class="formulaInl" alt="$ {\bf y} $" src="form_89.png" width="9" height="9"/> and extracts/returns <img class="formulaInl" alt="$ \widehat{\bf Z}_1 $" src="form_98.png" width="13" height="16"/> and <img class="formulaInl" alt="$ {\bf Y}_1$" src="form_99.png" width="16" height="13"/> directly from/into these; recall that the relevant entries in <img class="formulaInl" alt="$ {\bf z}$" src="form_100.png" width="8" height="6"/> have been over-written in the previous step so that <img class="formulaInl" alt="$ \widehat{\bf Z}_1 $" src="form_98.png" width="13" height="16"/> contains the updated right hand side.]</li>
+\widehat{\bf Z}_1 = {\bf Z}_1 - B_{12} {\bf Z}_2 $" src="form_103.png" width="153" height="16"/> using the subsidiary block preconditioner that works with <img class="formulaInl" alt="$ {\bf B}_{11} $" src="form_104.png" width="21" height="13"/>. [The subsidiary block preconditioner's <code>preconditioner_solve(...)</code> function is given access to the full-size vectors <img class="formulaInl" alt="$ {\bf z} $" src="form_95.png" width="8" height="6"/> and <img class="formulaInl" alt="$ {\bf y} $" src="form_96.png" width="9" height="9"/> and extracts/returns <img class="formulaInl" alt="$ \widehat{\bf Z}_1 $" src="form_105.png" width="13" height="16"/> and <img class="formulaInl" alt="$ {\bf Y}_1$" src="form_106.png" width="16" height="13"/> directly from/into these; recall that the relevant entries in <img class="formulaInl" alt="$ {\bf z}$" src="form_107.png" width="8" height="6"/> have been over-written in the previous step so that <img class="formulaInl" alt="$ \widehat{\bf Z}_1 $" src="form_105.png" width="13" height="16"/> contains the updated right hand side.]</li>
 </ul>
 <h3><a class="anchor" id="two_plus_three_upper_triangular_with_sub_implementation"></a>
 Implementation as a BlockPreconditioner</h3>
@@ -1979,7 +1981,7 @@ The setup() function</h3>
 <div class="line"> }</div>
 </div><!-- fragment --> <h3><a class="anchor" id="two_plus_three_upper_triangular_with_sub_solve"></a>
 The preconditioner_solve() function</h3>
-<p>As discussed in the theory section, we start by (approximately) solving the system <img class="formulaInl" alt="$ B_{22} Y_2 = Z_2 $" src="form_101.png" width="63" height="13"/>, using the second subsidiary block preconditioner which automatically extracts <img class="formulaInl" alt="$ Z_2 $" src="form_65.png" width="14" height="13"/> from the full length vector <code>z</code> and returns the result <img class="formulaInl" alt="$ Y_2 $" src="form_102.png" width="13" height="13"/> into the appropriate entries of the full length vector <code>y</code>.</p>
+<p>As discussed in the theory section, we start by (approximately) solving the system <img class="formulaInl" alt="$ B_{22} Y_2 = Z_2 $" src="form_108.png" width="63" height="13"/>, using the second subsidiary block preconditioner which automatically extracts <img class="formulaInl" alt="$ Z_2 $" src="form_68.png" width="14" height="13"/> from the full length vector <code>z</code> and returns the result <img class="formulaInl" alt="$ Y_2 $" src="form_109.png" width="13" height="13"/> into the appropriate entries of the full length vector <code>y</code>.</p>
 <div class="fragment"><div class="line"> <span class="comment">//=============================================================================</span><span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Preconditioner solve </span></div>
 <div class="line"><span class="comment"></span> <span class="comment">//=============================================================================</span></div>
@@ -1996,19 +1998,19 @@ The preconditioner_solve() function</h3>
 <div class="line">  <span class="comment">// the result is automatically put back into the appropriate places </span></div>
 <div class="line">  <span class="comment">// of the &quot;big&quot; (5x1) vector y:</span></div>
 <div class="line">  Second_subsidiary_preconditioner_pt-&gt;preconditioner_solve(z,y);</div>
-</div><!-- fragment --><p> We now extract the block vector <img class="formulaInl" alt="$ Y_2 $" src="form_102.png" width="13" height="13"/> from the full-length vector <code>y</code>, </p><div class="fragment"><div class="line">    </div>
+</div><!-- fragment --><p> We now extract the block vector <img class="formulaInl" alt="$ Y_2 $" src="form_109.png" width="13" height="13"/> from the full-length vector <code>y</code>, </p><div class="fragment"><div class="line">    </div>
 <div class="line">  <span class="comment">// Now extract the &quot;bottom&quot; (3x1) block vector from the full-size (5x1)</span></div>
 <div class="line">  <span class="comment">// solution vector that we&#39;ve just computed -- note that index 1</span></div>
 <div class="line">  <span class="comment">// refers to the block enumeration in the current preconditioner</span></div>
 <div class="line">  <span class="comment">// (which has two blocks!)</span></div>
 <div class="line">  DoubleVector block_y;</div>
 <div class="line">  this-&gt;get_block_vector(1,y,block_y);</div>
-</div><!-- fragment --><p> multiply it by <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/>, using the <code>MatrixVectorProduct</code> operator, </p><div class="fragment"><div class="line"> </div>
+</div><!-- fragment --><p> multiply it by <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/>, using the <code>MatrixVectorProduct</code> operator, </p><div class="fragment"><div class="line"> </div>
 <div class="line">  <span class="comment">// Evaluate matrix vector product of just-extracted (3x1) solution </span></div>
 <div class="line">  <span class="comment">// vector with off-diagonal block and store in temporary vector</span></div>
 <div class="line">  DoubleVector temp;</div>
 <div class="line">  Off_diagonal_matrix_vector_product_pt-&gt;multiply(block_y,temp);</div>
-</div><!-- fragment --><p> and subtract the result from <img class="formulaInl" alt="$ Z_1 $" src="form_103.png" width="13" height="13"/> (which we extract from the full length vector <code>z</code> ):</p>
+</div><!-- fragment --><p> and subtract the result from <img class="formulaInl" alt="$ Z_1 $" src="form_110.png" width="13" height="13"/> (which we extract from the full length vector <code>z</code> ):</p>
 <div class="fragment"><div class="line">  <span class="comment">// Extract &quot;upper&quot; (2x1) block vector from full-size (5x1) rhs </span></div>
 <div class="line">  <span class="comment">// vector (as passed into this function)...</span></div>
 <div class="line">  DoubleVector block_z;</div>
@@ -2017,7 +2019,7 @@ The preconditioner_solve() function</h3>
 <div class="line">  <span class="comment">// ...and subtract matrix vector product computed above</span></div>
 <div class="line">  block_z -= temp;   </div>
 </div><!-- fragment --><p> <code>block_z</code> now contains the updated right hand side, <img class="formulaInl" alt="$ \widehat{{\bf
-Z}_1}$" src="form_104.png" width="14" height="16"/>, for the linear system to be (approximately) solved by the first subsidiary block preconditioner. We therefore return <img class="formulaInl" alt="$ \widehat{{\bf Z}_1}$" src="form_105.png" width="14" height="16"/> to the appropriate entries into a full length vector of the same size as right hand side vector <code>z:</code> </p>
+Z}_1}$" src="form_111.png" width="14" height="16"/>, for the linear system to be (approximately) solved by the first subsidiary block preconditioner. We therefore return <img class="formulaInl" alt="$ \widehat{{\bf Z}_1}$" src="form_112.png" width="14" height="16"/> to the appropriate entries into a full length vector of the same size as right hand side vector <code>z:</code> </p>
 <div class="fragment"><div class="line"> </div>
 <div class="line">  <span class="comment">// Block solve for first diagonal block. Since the associated subsidiary </span></div>
 <div class="line">  <span class="comment">// preconditioner is a block preconditioner itself, it will extract </span></div>
@@ -2091,9 +2093,9 @@ J_{21} &amp; J_{22} &amp; J_{13} &amp; J_{14} &amp; J_{15} \\
 \right).
 \hspace{3cm}
 (15)
-\]" src="form_106.png" width="368" height="76"/>
+\]" src="form_113.png" width="368" height="76"/>
 </p>
-<p> However, here we want to modify the off-diagonal blocks by "replacing" each block <img class="formulaInl" alt="$J_{ij}$" src="form_107.png" width="15" height="14"/> (for <img class="formulaInl" alt="$ i \ne j $" src="form_108.png" width="28" height="13"/>) by a "replacement matrix" <img class="formulaInl" alt="$R_{ij}$" src="form_109.png" width="18" height="14"/> so that the preconditioner becomes  </p><p class="formulaDsp">
+<p> However, here we want to modify the off-diagonal blocks by "replacing" each block <img class="formulaInl" alt="$J_{ij}$" src="form_114.png" width="15" height="14"/> (for <img class="formulaInl" alt="$ i \ne j $" src="form_115.png" width="28" height="13"/>) by a "replacement matrix" <img class="formulaInl" alt="$R_{ij}$" src="form_116.png" width="18" height="14"/> so that the preconditioner becomes  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 {\bf P} = 
 \left(
@@ -2115,7 +2117,7 @@ B_{11}  &amp; B_{12}\\
 \right).
 \hspace{3cm}
 (16)
-\]" src="form_110.png" width="444" height="76"/>
+\]" src="form_117.png" width="444" height="76"/>
 </p>
 <p> The application of this preconditioner (i.e. the solution of the linear system <img class="formulaInl" alt="${\bf P} {\bf
   y} ={\bf z}$" src="form_44.png" width="41" height="13"/> for <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/>) still requires the solution of the two smaller linear systems  </p><p class="formulaDsp">
@@ -2182,9 +2184,9 @@ z_5 \\
 \end{array}
 \right)
 \end{array}
-\]" src="form_111.png" width="363" height="136"/>
+\]" src="form_118.png" width="363" height="136"/>
 </p>
-<p> where we have again assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into <code>block vectors'' in the same way as the vectors \f$\delta {\bf x}\f$ and \f${\bf r}\f$ in "the original linear system" (3) are re-ordered into the</code>block vectors'' in (17). We wish to continue to solve the linear systems involving the compound matrices <img class="formulaInl" alt="$ B_{11}  $" src="form_112.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> (which involve "replaced" blocks) by two subsidiary block preconditioners (which operate on 3x3 and 2x2 dof blocks, respectively).</p>
+<p> where we have again assumed that the two vectors <img class="formulaInl" alt="${\bf y}$" src="form_37.png" width="9" height="9"/> and <img class="formulaInl" alt="${\bf z}$" src="form_40.png" width="8" height="6"/> are re-ordered into "block vectors" in the same way as the vectors <img class="formulaInl" alt="$\delta {\bf x}$" src="form_46.png" width="14" height="10"/> and <img class="formulaInl" alt="${\bf r}$" src="form_47.png" width="8" height="6"/> in "the original linear system" (3) are re-ordered into the "block vectors" in (17). We wish to continue to solve the linear systems involving the compound matrices <img class="formulaInl" alt="$ B_{11}  $" src="form_119.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> (which involve "replaced" blocks) by two subsidiary block preconditioners (which operate on 3x3 and 2x2 dof blocks, respectively).</p>
 <p>In the specific example below we replace all of the diagonal matrices by suitably sized zero matrices, so that the actual preconditioning operation is defined by the following linear systems  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 \begin{array}{c}
@@ -2246,7 +2248,7 @@ z_5 \\
 \end{array}
 \right)
 \end{array}
-\]" src="form_113.png" width="298" height="121"/>
+\]" src="form_120.png" width="298" height="121"/>
 </p>
 <p> which, in effect, turns the preconditioner into the block-diagonal preconditioner considered at the very beginning of this tutorial.</p>
 <h3><a class="anchor" id="two_plus_three_upper_triangular_with_replace_implementation"></a>
@@ -2527,7 +2529,7 @@ Coarsening/combining dof types</h2>
 <p>NEW FEATURES: How to coarsen/combine dof types for use by subsidiary block preconditioners.</p>
 <h3><a class="anchor" id="coarse_two_plus_two_plus_one_theory"></a>
 Theory</h3>
-<p>In the examples presented so far we have demonstrated how to combine various dof-blocks into compound blocks in order to facilitate the application of certain preconditioning operations. For instance, in many of the previous examples we performed a matrix vector product using the compound matrix <img class="formulaInl" alt="$ B_{12} $" src="form_71.png" width="19" height="13"/> that was (formally) formed by the concatenation of the 2x3 "top right" off-diagonal dof blocks in the full-sized system.</p>
+<p>In the examples presented so far we have demonstrated how to combine various dof-blocks into compound blocks in order to facilitate the application of certain preconditioning operations. For instance, in many of the previous examples we performed a matrix vector product using the compound matrix <img class="formulaInl" alt="$ B_{12} $" src="form_78.png" width="19" height="13"/> that was (formally) formed by the concatenation of the 2x3 "top right" off-diagonal dof blocks in the full-sized system.</p>
 <p>We also showed how subsidiary block preconditioners which operate on a specific number of dof blocks can be instructed to operate on selected dof types from the full-sized system. Our standard example for this was a 2D Navier-Stokes preconditioner which operates on three dof types (two fluid velocities and one pressure) and is used as a subsidiary block preconditioner in an FSI problem that also involves additional dofs associated with the solid mechanics (e.g. the two solid displacement components). This was done by informing the subsidiary preconditioner which of the dof types in the full-sized system to regard as "its own" when calling its <code>turn_into_subsidiary_block_preconditioner(...)</code> function. This implies that the subsidiary block preconditioner remains unaware of any compound blocks that may have been formed in its master preconditioner. The functionality presented so far only allows us to associate dof-blocks in the master preconditioner with dof blocks in the subsidiary block preconditioner. It is therefore not possible (without further functionality which we explain in this example) to use a subsidiary block preconditioner if the dof-types in the master preconditioner are "too fine-grained". This arises, for instance, in Navier-Stokes problems where the master preconditioner sub-divides the two components of the fluid velocity into degrees of freedom on the domain boundary and those in the interior. It is then necessary to make the subsidiary preconditioner act on the combined dof types, a process that we describe as "coarsening".</p>
 <p>We illustrate the procedure by returning, yet again, to our 5x5 block linear system that we wish to precondition with  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -2552,9 +2554,9 @@ B_{11}  &amp; B_{12}\\
 \right).
 \hspace{3cm}
 (18)
-\]" src="form_114.png" width="468" height="76"/>
+\]" src="form_121.png" width="468" height="76"/>
 </p>
-<p> However, now we wish to solve the two linear systems involving the compound matrices <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> with a 2x2 upper triangular subsidiary block preconditioner. To make this possible, we "coarsen" the dof types such that the subsidiary block preconditioner acting on <img class="formulaInl" alt="$ B_{22}$" src="form_66.png" width="19" height="13"/> treats the global dof types 3 and 4 as a single dof type so that the block structure can be viewed as  </p><p class="formulaDsp">
+<p> However, now we wish to solve the two linear systems involving the compound matrices <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> with a 2x2 upper triangular subsidiary block preconditioner. To make this possible, we "coarsen" the dof types such that the subsidiary block preconditioner acting on <img class="formulaInl" alt="$ B_{22}$" src="form_69.png" width="19" height="13"/> treats the global dof types 3 and 4 as a single dof type so that the block structure can be viewed as  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 {\bf P} = 
 \left(
@@ -2587,9 +2589,9 @@ B_{11}  &amp; B_{12}\\
 \right).
 \hspace{3cm}
 (19)
-\]" src="form_115.png" width="459" height="80"/>
+\]" src="form_122.png" width="459" height="80"/>
 </p>
-<p>If we now use a 2x2 upper triangular block preconditioner to (approximately) solve the linear systems involving the diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/> the preconditioner is given (mathematically) by  </p><p class="formulaDsp">
+<p>If we now use a 2x2 upper triangular block preconditioner to (approximately) solve the linear systems involving the diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/> the preconditioner is given (mathematically) by  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 {\bf P} = 
 \left(
@@ -2601,9 +2603,9 @@ J_{11} &amp; J_{12} &amp; J_{13} &amp; J_{14} &amp; J_{15} \\
  &amp; &amp; &amp; &amp; J_{55} \\
 \end{array}
 \right).
-\]" src="form_116.png" width="204" height="76"/>
+\]" src="form_123.png" width="204" height="76"/>
 </p>
-<p>[Note that, In the actual implementation discussed below, we also set the off diagonal dof-blocks to zero, using the replacement methodology discussed in the previous example. The preconditioner therefore becomes mathematically equivalent to the <img class="formulaInl" alt="$ 5x5  $" src="form_117.png" width="19" height="9"/> block diagonal preconditioner discussed at the very beginning of this tutorial.]</p>
+<p>[Note that, In the actual implementation discussed below, we also set the off diagonal dof-blocks to zero, using the replacement methodology discussed in the previous example. The preconditioner therefore becomes mathematically equivalent to the <img class="formulaInl" alt="$ 5x5  $" src="form_124.png" width="19" height="9"/> block diagonal preconditioner discussed at the very beginning of this tutorial.]</p>
 <h3><a class="anchor" id="coarse_two_plus_two_plus_one_implementation"></a>
 Implementation as a BlockPreconditioner</h3>
 <p>The implementation of the preconditioner is completely equivalent to the preconditioner considered in the previous examples:</p>
@@ -2740,7 +2742,7 @@ The setup() function</h3>
 <div class="line">  dof_to_block_map[4] = 1;</div>
 <div class="line">  this-&gt;block_setup(dof_to_block_map);</div>
 </div><!-- fragment --><p> [We omit the code listing the replacement of the off-diagonal dof blocks with zero matrices since it is identical to what we already discussed in the previous example.]</p>
-<p>Next we create the two subsidiary preconditioners that (approximately) solve the linear systems involving the diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_59.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_60.png" width="19" height="13"/>. The first subsidiary preconditioner is a standard upper triangular block preconditioner which acts on the compound block formed by dof types 0 and 1:</p>
+<p>Next we create the two subsidiary preconditioners that (approximately) solve the linear systems involving the diagonal blocks <img class="formulaInl" alt="$ B_{11} $" src="form_62.png" width="19" height="13"/> and <img class="formulaInl" alt="$ B_{22} $" src="form_63.png" width="19" height="13"/>. The first subsidiary preconditioner is a standard upper triangular block preconditioner which acts on the compound block formed by dof types 0 and 1:</p>
 <div class="fragment"><div class="line">  <span class="comment">// Create the subsidiary preconditioners</span></div>
 <div class="line">  <span class="comment">//--------------------------------------</span></div>
 <div class="line">  {</div>
@@ -2884,10 +2886,10 @@ C_{sf}&amp;S
 \bf r_s
 \end{array}
 \right] ,
-\]" src="form_118.png" width="186" height="31"/>
+\]" src="form_125.png" width="186" height="31"/>
 </p>
-<p>where <img class="formulaInl" alt="$\bf f$" src="form_119.png" width="8" height="10"/> and <img class="formulaInl" alt="$\bf s$" src="form_120.png" width="6" height="6"/> denote the fluid and solid dofs, <img class="formulaInl" alt="$F$" src="form_121.png" width="10" height="10"/> is the Navier-Stokes Jacobian (representing the derivatives of the discretised fluid equations with respect to the fluid dofs), <img class="formulaInl" alt="$S$" src="form_122.png" width="9" height="10"/> is the solid Jacobian, and the blocks <img class="formulaInl" alt="$C_{fs}$" src="form_123.png" width="19" height="14"/> and <img class="formulaInl" alt="$C_{sf}$" src="form_124.png" width="19" height="14"/> arise from the interaction between fluid and solid equations.</p>
-<p>The Navier Stokes Jacobian <img class="formulaInl" alt="$F$" src="form_121.png" width="10" height="10"/> has its own block structure. Decomposing the fluid dofs into velocity and pressure dofs so that</p>
+<p>where <img class="formulaInl" alt="$\bf f$" src="form_126.png" width="8" height="10"/> and <img class="formulaInl" alt="$\bf s$" src="form_127.png" width="6" height="6"/> denote the fluid and solid dofs, <img class="formulaInl" alt="$F$" src="form_128.png" width="10" height="10"/> is the Navier-Stokes Jacobian (representing the derivatives of the discretised fluid equations with respect to the fluid dofs), <img class="formulaInl" alt="$S$" src="form_129.png" width="9" height="10"/> is the solid Jacobian, and the blocks <img class="formulaInl" alt="$C_{fs}$" src="form_130.png" width="19" height="14"/> and <img class="formulaInl" alt="$C_{sf}$" src="form_131.png" width="19" height="14"/> arise from the interaction between fluid and solid equations.</p>
+<p>The Navier Stokes Jacobian <img class="formulaInl" alt="$F$" src="form_128.png" width="10" height="10"/> has its own block structure. Decomposing the fluid dofs into velocity and pressure dofs so that</p>
 <p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 {\bf f}=
@@ -2897,9 +2899,9 @@ C_{sf}&amp;S
 \bf p
 \end{array}
 \right],
-\]" src="form_125.png" width="61" height="31"/>
+\]" src="form_132.png" width="61" height="31"/>
 </p>
-<p>we obtain the well known saddle-point structure of <img class="formulaInl" alt="$F$" src="form_121.png" width="10" height="10"/></p>
+<p>we obtain the well known saddle-point structure of <img class="formulaInl" alt="$F$" src="form_128.png" width="10" height="10"/></p>
 <p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 F=
@@ -2909,9 +2911,9 @@ A&amp;B^T\\
 B&amp; 
 \end{array}
 \right],
-\]" src="form_126.png" width="99" height="31"/>
+\]" src="form_133.png" width="99" height="31"/>
 </p>
-<p>where <img class="formulaInl" alt="$A$" src="form_127.png" width="10" height="10"/> is the momentum block, <img class="formulaInl" alt="$B^T$" src="form_128.png" width="18" height="11"/> the discrete gradient operator, and <img class="formulaInl" alt="$B$" src="form_129.png" width="10" height="10"/> the discrete divergence operator (see <a href="../../../preconditioners/lsc_navier_stokes/html/index.html">Navier Stokes Preconditioner Tutorial</a>).</p>
+<p>where <img class="formulaInl" alt="$A$" src="form_134.png" width="10" height="10"/> is the momentum block, <img class="formulaInl" alt="$B^T$" src="form_135.png" width="18" height="11"/> the discrete gradient operator, and <img class="formulaInl" alt="$B$" src="form_136.png" width="10" height="10"/> the discrete divergence operator (see <a href="../../../preconditioners/lsc_navier_stokes/html/index.html">Navier Stokes Preconditioner Tutorial</a>).</p>
 <p>This FSI preconditioner takes the form of a block triangular preconditioner. Here we only consider the lower block triangular version  </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 P_{FSI}=
@@ -2921,9 +2923,9 @@ F&amp; \\
 C_{sf}&amp;S
 \end{array}
 \right]
-\]" src="form_130.png" width="109" height="31"/>
+\]" src="form_137.png" width="109" height="31"/>
 </p>
-<p> obtained by omitting the <img class="formulaInl" alt="$C_{fs}$" src="form_123.png" width="19" height="14"/> block from the Jacobian.</p>
+<p> obtained by omitting the <img class="formulaInl" alt="$C_{fs}$" src="form_130.png" width="19" height="14"/> block from the Jacobian.</p>
 <p>The application of the preconditioner requires the solution of the linear system</p>
 <p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -2946,9 +2948,9 @@ C_{sf}&amp;S
 \bf y_s
 \end{array}
 \right].
-\]" src="form_131.png" width="164" height="31"/>
+\]" src="form_138.png" width="164" height="31"/>
 </p>
-<p>However, for preconditioning purposes this system does not have to be solved exactly. We therefore replace the solution of the linear systems involving the diagonal blocks (representing the single-physics fluid and solid Jacobians <img class="formulaInl" alt="$F$" src="form_121.png" width="10" height="10"/> and <img class="formulaInl" alt="$S$" src="form_122.png" width="9" height="10"/>) by existing preconditioners (interpreted as inexact solvers). Formally, we write this as</p>
+<p>However, for preconditioning purposes this system does not have to be solved exactly. We therefore replace the solution of the linear systems involving the diagonal blocks (representing the single-physics fluid and solid Jacobians <img class="formulaInl" alt="$F$" src="form_128.png" width="10" height="10"/> and <img class="formulaInl" alt="$S$" src="form_129.png" width="9" height="10"/>) by existing preconditioners (interpreted as inexact solvers). Formally, we write this as</p>
 <p class="formulaDsp">
 <img class="formulaDsp" alt="\[
 \left[
@@ -2970,15 +2972,15 @@ C_{sf}&amp;\tilde S
 \bf y_s
 \end{array}
 \right] . \ \ \ \ \ \ \ \ \ \ \ \  (20)
-\]" src="form_132.png" width="235" height="33"/>
+\]" src="form_139.png" width="235" height="33"/>
 </p>
-<p>where <img class="formulaInl" alt="$ \tilde F $" src="form_133.png" width="10" height="13"/> is the fluid preconditioner and <img class="formulaInl" alt="$ \tilde{S} $" src="form_134.png" width="9" height="13"/> the solid preconditioner, both used as subsidiary preconditioners.</p>
+<p>where <img class="formulaInl" alt="$ \tilde F $" src="form_140.png" width="10" height="13"/> is the fluid preconditioner and <img class="formulaInl" alt="$ \tilde{S} $" src="form_141.png" width="9" height="13"/> the solid preconditioner, both used as subsidiary preconditioners.</p>
 <p>The application of the preconditioner can be accomplished in four distinct steps:</p>
 <ol type="1">
-<li>Apply the fluid preconditioner <img class="formulaInl" alt="$ \tilde F $" src="form_133.png" width="10" height="13"/> to the fluid dofs of the RHS vector <img class="formulaInl" alt="$ \bf y_f $" src="form_135.png" width="14" height="9"/> and store the result in the fluid solution <img class="formulaInl" alt="$ {\bf z_f}=\tilde F^{-1}{\bf y_f} $" src="form_136.png" width="65" height="15"/> .</li>
-<li>Multiply the fluid-solid coupling matrix <img class="formulaInl" alt="$ C_{sf} $" src="form_137.png" width="19" height="14"/> with the fluid solution <img class="formulaInl" alt="$ \bf z_f $" src="form_138.png" width="13" height="9"/> and store the result in the temporary vector <img class="formulaInl" alt="$ {\bf w}=C_{sf}\bf z_f $" src="form_139.png" width="59" height="14"/> .</li>
-<li>Subtract <img class="formulaInl" alt="$ \bf w $" src="form_140.png" width="11" height="6"/> from the solid dofs of the RHS vector <img class="formulaInl" alt="$ \bf y_s $" src="form_141.png" width="13" height="9"/> and store the result in the temporary <img class="formulaInl" alt="$ \bf w $" src="form_140.png" width="11" height="6"/> to complete the action of the <img class="formulaInl" alt="$ C_{sf} $" src="form_137.png" width="19" height="14"/> matrix vector product, <img class="formulaInl" alt="$ {\bf w}={\bf y_s}-{\bf w} $" src="form_142.png" width="66" height="9"/> .</li>
-<li>Apply the solid preconditioner <img class="formulaInl" alt="$\tilde S$" src="form_143.png" width="9" height="13"/> to the temporary <img class="formulaInl" alt="$ \bf w $" src="form_140.png" width="11" height="6"/> to compute the solid solution <img class="formulaInl" alt="$ {\bf z_s}=\tilde S^{-1}{\bf w} $" src="form_144.png" width="61" height="15"/> .</li>
+<li>Apply the fluid preconditioner <img class="formulaInl" alt="$ \tilde F $" src="form_140.png" width="10" height="13"/> to the fluid dofs of the RHS vector <img class="formulaInl" alt="$ \bf y_f $" src="form_142.png" width="14" height="9"/> and store the result in the fluid solution <img class="formulaInl" alt="$ {\bf z_f}=\tilde F^{-1}{\bf y_f} $" src="form_143.png" width="65" height="15"/> .</li>
+<li>Multiply the fluid-solid coupling matrix <img class="formulaInl" alt="$ C_{sf} $" src="form_144.png" width="19" height="14"/> with the fluid solution <img class="formulaInl" alt="$ \bf z_f $" src="form_145.png" width="13" height="9"/> and store the result in the temporary vector <img class="formulaInl" alt="$ {\bf w}=C_{sf}\bf z_f $" src="form_146.png" width="59" height="14"/> .</li>
+<li>Subtract <img class="formulaInl" alt="$ \bf w $" src="form_147.png" width="11" height="6"/> from the solid dofs of the RHS vector <img class="formulaInl" alt="$ \bf y_s $" src="form_148.png" width="13" height="9"/> and store the result in the temporary <img class="formulaInl" alt="$ \bf w $" src="form_147.png" width="11" height="6"/> to complete the action of the <img class="formulaInl" alt="$ C_{sf} $" src="form_144.png" width="19" height="14"/> matrix vector product, <img class="formulaInl" alt="$ {\bf w}={\bf y_s}-{\bf w} $" src="form_149.png" width="66" height="9"/> .</li>
+<li>Apply the solid preconditioner <img class="formulaInl" alt="$\tilde S$" src="form_150.png" width="9" height="13"/> to the temporary <img class="formulaInl" alt="$ \bf w $" src="form_147.png" width="11" height="6"/> to compute the solid solution <img class="formulaInl" alt="$ {\bf z_s}=\tilde S^{-1}{\bf w} $" src="form_151.png" width="61" height="15"/> .</li>
 </ol>
 <p>This is, of course, extremely similar to the methodology explained in the section <a class="el" href="index.html#two_plus_three_upper_triangular_with_sub">Using subsidiary block preconditioners</a>, the main difference being that the fluid and solid dofs are classified by two different elements. In the two-dimensional <a href="../../../interaction/fsi_channel_with_leaflet/html/index.html">FSI channel with leaflet problem</a> these are:</p><ul>
 <li>The fluid elements are of type <code>RefineableQTaylorHoodElement&lt;2&gt;</code>. These elements have three types of dof; <img class="formulaInl" alt="$x$" src="form_12.png" width="8" height="6"/>-velocity dofs are labelled <code>0</code>, <img class="formulaInl" alt="$y$" src="form_23.png" width="8" height="9"/>-velocity dofs are labelled <code>1</code> and the pressure dofs are labelled <code>2</code>.<br  />
@@ -3124,7 +3126,7 @@ Preconditioner Setup</h3>
 <div class="line"> <span class="comment">// Call the BlockPreconditioner method block_setup(...) to assemble the data</span></div>
 <div class="line"> <span class="comment">// structures required for block preconditioning.</span></div>
 <div class="line"> this-&gt;block_setup(dof_to_block_map);</div>
-</div><!-- fragment --><p> Next we set up the subsidiary operators required by the preconditioner. We start with the solid subsidiary preconditioner ( <img class="formulaInl" alt="$\tilde S$" src="form_143.png" width="9" height="13"/>). We extract the solid matrix block <img class="formulaInl" alt="$S$" src="form_122.png" width="9" height="10"/> from the Jacobian using the <code>BlockPreconditioner</code> method <code>get_block(...)</code> and then set up the solid subsidiary preconditioner:</p>
+</div><!-- fragment --><p> Next we set up the subsidiary operators required by the preconditioner. We start with the solid subsidiary preconditioner ( <img class="formulaInl" alt="$\tilde S$" src="form_150.png" width="9" height="13"/>). We extract the solid matrix block <img class="formulaInl" alt="$S$" src="form_129.png" width="9" height="10"/> from the Jacobian using the <code>BlockPreconditioner</code> method <code>get_block(...)</code> and then set up the solid subsidiary preconditioner:</p>
  <div class="fragment"><div class="line"> <span class="comment">// First the solid preconditioner</span></div>
 <div class="line"> <span class="comment">//===============================</span></div>
 <div class="line"> </div>
@@ -3137,7 +3139,7 @@ Preconditioner Setup</h3>
 <div class="line"> Solid_preconditioner_pt-&gt;setup(solid_matrix_pt);</div>
 <div class="line"> <span class="keyword">delete</span> solid_matrix_pt; solid_matrix_pt = 0;</div>
 </div><!-- fragment --><p> Note that, compared to the previous examples, we have used an alternative, pointer-based version of the <code>get_block(...)</code> function. However, as before, the block matrix can be deleted once the subsidiary preconditioner has been set up since the latter retains whatever data it requires.</p>
-<p>The fluid subsidiary preconditioner ( <img class="formulaInl" alt="$\tilde F$" src="form_145.png" width="10" height="13"/>) a block preconditioner itself. Its setup is therefore performed in two steps:</p>
+<p>The fluid subsidiary preconditioner ( <img class="formulaInl" alt="$\tilde F$" src="form_152.png" width="10" height="13"/>) a block preconditioner itself. Its setup is therefore performed in two steps:</p>
 <ol type="1">
 <li>First we turn the <code>NavierStokesSchurComplementPreconditioner</code> into a subsidiary block preconditioner. We assemble a list a fluid dof types in the current (master) preconditioner, and pass this list to the Navier-Stokes preconditioner to indicate that dof type <code>i</code> in the master FSI preconditioner is dof type <code>i</code> in the subsidiary fluid preconditioner (for <code>i</code> <code>=</code> <code>0</code>, <code>1</code>, <code>2</code>) (Note that the fact that this mapping is the identity mapping is a result of choosing the fluid mesh to be mesh <code>0</code>; in general the index of <code>ns_dof_list</code> corresponds to the dof type number in the Navier Stokes subsidiary preconditioner and the value corresponds to the index in this master preconditioner).  <div class="fragment"><div class="line"> <span class="comment">// Next the fluid preconditioner</span></div>
 <div class="line"> <span class="comment">//==============================</span></div>
@@ -3183,9 +3185,9 @@ Preconditioner Setup</h3>
 <h2><a class="anchor" id="solve"></a>
 Preconditioner Solve</h2>
 <p>The <code>preconditioner_solve(...)</code> method applies <br  />
- the preconditioner to the input vector <img class="formulaInl" alt="$\bf y$" src="form_146.png" width="9" height="9"/> and returns the result in <img class="formulaInl" alt="$\bf z$" src="form_6.png" width="8" height="6"/>.</p>
+ the preconditioner to the input vector <img class="formulaInl" alt="$\bf y$" src="form_153.png" width="9" height="9"/> and returns the result in <img class="formulaInl" alt="$\bf z$" src="form_6.png" width="8" height="6"/>.</p>
 <p>We start by applying the Navier-Stokes preconditioner <img class="formulaInl" alt="$\tilde
-F$" src="form_147.png" width="10" height="13"/> to the fluid elements <code>y_f</code> of <code>y</code>. Since <img class="formulaInl" alt="$\tilde F$" src="form_145.png" width="10" height="13"/> is a subsidiary block preconditioner we apply it to the full-length <code>y</code> and <code>z</code> vectors which contain both the fluid and solid unknowns. The block preconditioning infrastructure utilised within the <code>NavierStokesSchurComplementPreconditioner</code> will ensure that the preconditioner only operates on fluid dofs.</p>
+F$" src="form_154.png" width="10" height="13"/> to the fluid elements <code>y_f</code> of <code>y</code>. Since <img class="formulaInl" alt="$\tilde F$" src="form_152.png" width="10" height="13"/> is a subsidiary block preconditioner we apply it to the full-length <code>y</code> and <code>z</code> vectors which contain both the fluid and solid unknowns. The block preconditioning infrastructure utilised within the <code>NavierStokesSchurComplementPreconditioner</code> will ensure that the preconditioner only operates on fluid dofs.</p>
  <div class="fragment"><div class="line"><span class="comment">//=start_of_preconditioner_solve================================================</span></div>
 <div class="line"><span class="comment">/// Apply preconditioner.</span></div>
 <div class="line"><span class="comment">//==============================================================================</span></div>
@@ -3201,7 +3203,7 @@ F$" src="form_147.png" width="10" height="13"/> to the fluid elements <code>y_f<
 <div class="line"> <span class="comment">// hence we pass it the global residual and solution vectors (y and z)</span></div>
 <div class="line"> Navier_stokes_preconditioner_pt-&gt;preconditioner_solve(y,z);</div>
 </div><!-- fragment --><p> The fluid elements <code>z_f</code> of the vector <code>z</code> will now have been updated to contain the action of the SchurComplement preconditioner on the fluid elements <code>y_f</code> of the vector <code>y</code>.</p>
-<p>To apply the fluid-solid coupling matrix vector product <img class="formulaInl" alt="$C_{sf}$" src="form_124.png" width="19" height="14"/>, we copy the fluid elements from <code>z</code> into another vector <code>z_f</code>. We then apply the matrix-vector product operator to <code>z_f</code> and store the result in a vector <code>w</code>. Finally, we subtract <code>w</code> from the solid residuals <code>y_s</code> and store the result in <code>w</code> to complete the application of the matrix-vector product.</p>
+<p>To apply the fluid-solid coupling matrix vector product <img class="formulaInl" alt="$C_{sf}$" src="form_131.png" width="19" height="14"/>, we copy the fluid elements from <code>z</code> into another vector <code>z_f</code>. We then apply the matrix-vector product operator to <code>z_f</code> and store the result in a vector <code>w</code>. Finally, we subtract <code>w</code> from the solid residuals <code>y_s</code> and store the result in <code>w</code> to complete the application of the matrix-vector product.</p>
  <div class="fragment"><div class="line"> <span class="comment">// Fluid Onto Solid Matrix Vector Product Operator</span></div>
 <div class="line"> <span class="comment">//================================================</span></div>
 <div class="line"> </div>
@@ -3222,7 +3224,7 @@ F$" src="form_147.png" width="10" height="13"/> to the fluid elements <code>y_f<
 <div class="line"> <span class="comment">// Subtract the action of the fluid onto solid matrix vector product from y_s</span></div>
 <div class="line"> y_s -= w;</div>
 <div class="line"> w = y_s; </div>
-</div><!-- fragment --><p>Finally, we apply the solid subsidiary preconditioner <img class="formulaInl" alt="$\tilde S$" src="form_143.png" width="9" height="13"/> to <code>w</code> and return the result to <code>z</code>. We note that because the solid subsidiary preconditioner is not a block preconditioner, the preconditioner solve method must be called with the solid block vectors. The result is then copied to the full-length vector <code>z</code> which contains the fluid and solid dofs.</p>
+</div><!-- fragment --><p>Finally, we apply the solid subsidiary preconditioner <img class="formulaInl" alt="$\tilde S$" src="form_150.png" width="9" height="13"/> to <code>w</code> and return the result to <code>z</code>. We note that because the solid subsidiary preconditioner is not a block preconditioner, the preconditioner solve method must be called with the solid block vectors. The result is then copied to the full-length vector <code>z</code> which contains the fluid and solid dofs.</p>
  <div class="fragment"><div class="line"> <span class="comment">// Solid Subsidiary Preconditioner</span></div>
 <div class="line"> <span class="comment">//================================</span></div>
 <div class="line"> </div>
@@ -3289,7 +3291,7 @@ PDF file</h1>
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:57:35
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:22:11
         </div>
       </div>
     </footer>

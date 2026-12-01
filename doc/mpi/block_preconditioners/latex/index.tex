@@ -269,7 +269,7 @@ r_{5}  \\
 $ for ${\bf y}$. The preconditioning operation can also be written as  $
 {\bf y} = {\bf P}^{-1} {\bf z}
 $ where the operator ${\bf P}^{-1}$ represents the application of the preconditioner to a vector ${\bf z}$. Formally, the operator ${\bf P}^{-1}$ represents the inverse of the matrix ${\bf P}$ but its application may, of course, be performed ~\newline
- approximately by another {\ttfamily subsidiary\textquotesingle{}\textquotesingle{} preconditioner/inexact solver e.\+g. by performing a small number of multigrid cycles, say. (Note that we say}formally\textquotesingle{}\textquotesingle{} because the preconditioner does not actually have to be associated with a specific matrix -- it simply has to act as a linear operator that \`{}`turns ${\bf z}$ into ${\bf y}$'\textquotesingle{}).
+ approximately by another "{}subsidiary"{} preconditioner/inexact solver e.\+g. by performing a small number of multigrid cycles, say. (Note that we say "{}formally"{} because the preconditioner does not actually have to be associated with a specific matrix -- it simply has to act as a linear operator that "{}turns \textbackslash{}f\$\{\textbackslash{}bf z\}\textbackslash{}f\$ into \textbackslash{}f\$\{\textbackslash{}bf y\}\textbackslash{}f\$"{}).
 
 A specific block preconditioner must be derived from the {\ttfamily Block\+Preconditioner} base class and must implement two pure virtual member functions of the underlying {\ttfamily Preconditioner} class\+:
 \begin{DoxyItemize}
@@ -279,7 +279,7 @@ A specific block preconditioner must be derived from the {\ttfamily Block\+Preco
 
 To allow a block preconditioner to classify all dofs, the preconditioner must be given access to all elements that contribute to the linear system to be solved. This is done by specifying pointers to these elements via one or more {\ttfamily Mesh} objects (which simply act as containers for the element pointers), using the functions {\ttfamily set\+\_\+nmesh(...)} (which specifies how many meshes the preconditioner works with) and {\ttfamily set\+\_\+mesh(...)}.
 
-We will discuss the implementation of the required functions (and associated capabilities of the block preconditioning framework) in a number of increasingly complex block preconditioners for the solution of the $5 \times 5$ linear system defined by equations (2) and (3). We stress that the purpose of this exercise is not the development of particularly clever preconditioners but simply an excuse to demonstrate the use of the available \`{}`machinery'\textquotesingle{}. Specifically we will demonstrate how to\+:
+We will discuss the implementation of the required functions (and associated capabilities of the block preconditioning framework) in a number of increasingly complex block preconditioners for the solution of the $5 \times 5$ linear system defined by equations (2) and (3). We stress that the purpose of this exercise is not the development of particularly clever preconditioners but simply an excuse to demonstrate the use of the available "{}machinery"{}. Specifically we will demonstrate how to\+:
 
 
 \begin{DoxyItemize}
@@ -320,9 +320,9 @@ J_{11} & & & & \\
 \end{array}
 \hspace{3cm}
 (5)
-\] where we have assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into {\ttfamily block vectors\textquotesingle{}\textquotesingle{} in the same way as the vectors \textbackslash{}f\$\textbackslash{}delta \{\textbackslash{}bf x\}\textbackslash{}f\$ and \textbackslash{}f\$\{\textbackslash{}bf r\}\textbackslash{}f\$ in "{}the original linear system"{} (2) are re-\/ordered into the}block vectors\textquotesingle{}\textquotesingle{} in (3).
+\] where we have assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into "{}block vectors"{} in the same way as the vectors $\delta {\bf x}$ and ${\bf r}$ in "{}the original linear system"{} (2) are re-\/ordered into the "{}block vectors"{} in (3).
 
-The implementation of the preconditioning operations in (5) can naturally be subdivided into two distinct {\ttfamily setup()} and {\ttfamily preconditioner\+\_\+solve(...)} phases. Assuming that the linear systems in (5) are solved exactly by a direct solver (an \`{}`exact preconditioner'\textquotesingle{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} -\/specific implementation\mbox{]}\+:
+The implementation of the preconditioning operations in (5) can naturally be subdivided into two distinct {\ttfamily setup()} and {\ttfamily preconditioner\+\_\+solve(...)} phases. Assuming that the linear systems in (5) are solved exactly by a direct solver (an "{}exact preconditioner"{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} -\/specific implementation\mbox{]}\+:
 \begin{DoxyItemize}
 \item Set up any data structures/lookup tables that are required to extract matrix blocks from the original matrix ${\bf J}$ \mbox{[}by calling the {\ttfamily Block\+Preconditioner\+::block\+\_\+setup()} function\mbox{]}.
 \item Extract the five diagonal blocks ${\bf J}_{ii}$ (for $i=1,...,5$) \mbox{[}using the {\ttfamily Block\+Preconditioner\+::get\+\_\+block(...)} function\mbox{]}.
@@ -332,9 +332,10 @@ The implementation of the preconditioning operations in (5) can naturally be sub
 
 Once the {\ttfamily setup()} phase has been completed, the solution of the linear system ${\bf P} {\bf y} = {\bf z}$ by the {\ttfamily preconditioner\+\_\+solve(...)} function involves the following steps\+:
 \begin{DoxyItemize}
-\item Extract the five {\ttfamily block vectors\textquotesingle{}\textquotesingle{} \textbackslash{}f\$\{\textbackslash{}bf z\}\+\_\+i\textbackslash{}f\$ (for \textbackslash{}f\$i=1,...,5\textbackslash{}f\$) from the vector \textbackslash{}f\$\{\textbackslash{}bf z\}\textbackslash{}f\$ \mbox{[}using the \textbackslash{}c Block\+Preconditioner\+::get\textbackslash{}\+\_\+block\textbackslash{}\+\_\+vectors(...) function\mbox{]}.}
-\item {\ttfamily Solve the linear systems \textbackslash{}f\$\{\textbackslash{}bf J\}\+\_\+\{ii\} \textbackslash{} \{\textbackslash{}bf y\}\+\_\+i = \{\textbackslash{}bf z\}\+\_\+i\textbackslash{}f\$ for the vectors \textbackslash{}f\$\{\textbackslash{}bf y\}\+\_\+i\textbackslash{}f\$ (for \textbackslash{}f\$i=1,...,5\textbackslash{}f\$) using the precomputed LU decomposition of the diagonal blocks \textbackslash{}f\$\{\textbackslash{}bf J\}\+\_\+\{ii\}\textbackslash{}f\$ (for \textbackslash{}f\$i=1,...,5\textbackslash{}f\$) created during the \textbackslash{}c setup() phase.}
-\item {\ttfamily Combine the five}block vectors\textquotesingle{}\textquotesingle{} ${\bf y}_i$ (for $i=1,...,5$) to the full-\/length vector ${\bf y}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::return\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
+\item Extract the five "{}block vectors"{} ${\bf z}_i$ (for $i=1,...,5$) from the vector ${\bf z}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::get\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
+\item Solve the linear systems ${\bf J}_{ii} \ {\bf y}_i = 
+{\bf z}_i$ for the vectors ${\bf y}_i$ (for $i=1,...,5$) using the precomputed LU decomposition of the diagonal blocks ${\bf J}_{ii}$ (for $i=1,...,5$) created during the {\ttfamily setup()} phase.
+\item Combine the five "{}block vectors"{} ${\bf y}_i$ (for $i=1,...,5$) to the full-\/length vector ${\bf y}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::return\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
 \end{DoxyItemize}\hypertarget{index_diag_implementation}{}\doxysubsubsection{\texorpdfstring{Implementation as a Block\+Preconditioner}{Implementation as a BlockPreconditioner}}\label{index_diag_implementation}
 Here is a sample implementation of the diagonal block preconditioner as a class {\ttfamily Diagonal}, derived from the {\ttfamily Block\+Preconditioner} base class. The class provides storage for the subsidiary preconditioners that solve the linear systems associated with the diagonal blocks, implements the {\ttfamily setup()} and {\ttfamily preconditioner\+\_\+solve(...)} functions, and provides a helper function {\ttfamily clean\+\_\+up\+\_\+my\+\_\+memory()} which does what it says. We also provide an access function which allows the user to specify the pointer to the {\ttfamily Mesh} that contains the {\ttfamily Multi\+Poisson\+Elements} which classify the dofs.
 
@@ -602,13 +603,13 @@ J_{11} & J_{12} & J_{13} & J_{14} & J_{15} \\
 \end{array}
 \hspace{3cm}
 (7)
-\] where we have again assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into {\ttfamily block vectors\textquotesingle{}\textquotesingle{} in the same way as the vectors \textbackslash{}f\$\textbackslash{}delta \{\textbackslash{}bf x\}\textbackslash{}f\$ and \textbackslash{}f\$\{\textbackslash{}bf r\}\textbackslash{}f\$ in "{}the original linear system"{} (2) are re-\/ordered into the}block vectors\textquotesingle{}\textquotesingle{} in (3).
+\] where we have again assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into "{}block vectors"{} in the same way as the vectors $\delta {\bf x}$ and ${\bf r}$ in "{}the original linear system"{} (2) are re-\/ordered into the "{}block vectors"{} in (3).
 
 The main difference to the block diagonal preconditioner considered before is that the right hand sides of the linear systems have to be modified. We start by solving the final equation for $ {\bf y}_5
 $. We then multiply this vector by the off-\/diagonal block $ {\bf J}_{45}
 $, subtract the result from $ {\bf z}_4 $ and use the result of this operation as the right-\/hand-\/side for the linear system that determines $ {\bf y}_4$, etc.
 
-The implementation of the preconditioning operations in (7) can again be subdivided into two distinct {\ttfamily setup()} and {\ttfamily preconditioner\+\_\+solve(...)} phases. Assuming that the linear systems in (7) are solved exactly by a direct solver (an \`{}`exact preconditioner'\textquotesingle{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} specific implementation\mbox{]}\+:
+The implementation of the preconditioning operations in (7) can again be subdivided into two distinct {\ttfamily setup()} and {\ttfamily preconditioner\+\_\+solve(...)} phases. Assuming that the linear systems in (7) are solved exactly by a direct solver (an "{}exact preconditioner"{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} specific implementation\mbox{]}\+:
 \begin{DoxyItemize}
 \item Set up any data structures/lookup tables that are required to extract matrix blocks from the original matrix ${\bf J}$ \mbox{[}by calling the {\ttfamily Block\+Preconditioner\+::block\+\_\+setup()} function\mbox{]}.
 \item Extract the five diagonal blocks ${\bf J}_{ii}$ (for $i=1,...,5$) \mbox{[}using the {\ttfamily Block\+Preconditioner\+::get\+\_\+block(...)} function\mbox{]}.
@@ -977,7 +978,7 @@ B_{22} \ Y_2 = Z_2.
 
 A key feature of the block preconditioning framework is the ability to combine dof types in this manner so that the preconditioner can operate directly with blocks $ B_{11} $ and $ B_{22} $ and the corresponding block vectors $ Y_1, Y_2, Z_1 $ and $ Z_2 $.
 
-Assuming again that the linear systems in (8) and (9) are solved exactly by a direct solver (an \`{}`exact preconditioner'\textquotesingle{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, $ B_{11} $ and $ B_{22} $, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} specific implementation\mbox{]}\+:
+Assuming again that the linear systems in (8) and (9) are solved exactly by a direct solver (an "{}exact preconditioner"{}) that can pre-\/compute and store the LU decomposition of the diagonal matrix blocks, $ B_{11} $ and $ B_{22} $, the {\ttfamily setup()} phase involves the following operations \mbox{[}text in square brackets refers to their {\ttfamily oomph-\/lib} specific implementation\mbox{]}\+:
 \begin{DoxyItemize}
 \item Set up any data structures/lookup tables that are required to extract the matrix blocks $ B_{11} $ and $ B_{22} $ and the associated block vectors \mbox{[}by calling the {\ttfamily Block\+Preconditioner\+::block\+\_\+setup(...)} function -- this time with arguments that specify the mapping between "{}dof types"{} and "{}block types"{}\mbox{]}.
 \item Extract the two diagonal blocks, $ B_{11} $ and $ B_{22}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::get\+\_\+block(...)} function\mbox{]}.
@@ -986,9 +987,10 @@ Assuming again that the linear systems in (8) and (9) are solved exactly by a di
 
 Once the {\ttfamily setup()} phase has been completed, the solution of the linear system ${\bf P} {\bf y} = {\bf z}$ by the {\ttfamily preconditioner\+\_\+solve(...)} function involves the following steps\+:
 \begin{DoxyItemize}
-\item Extract the two {\ttfamily block vectors\textquotesingle{}\textquotesingle{} \textbackslash{}f\$\{\textbackslash{}bf Z\}\+\_\+i\textbackslash{}f\$ (for \textbackslash{}f\$i=1,2\textbackslash{}f\$) from the vector \textbackslash{}f\$\{\textbackslash{}bf z\}\textbackslash{}f\$ \mbox{[}using the \textbackslash{}c Block\+Preconditioner\+::get\textbackslash{}\+\_\+block\textbackslash{}\+\_\+vectors(...) function\mbox{]}.}
-\item {\ttfamily Solve the linear systems \textbackslash{}f\$\{\textbackslash{}bf B\}\+\_\+\{ii\} \textbackslash{} \{\textbackslash{}bf Y\}\+\_\+i = \{\textbackslash{}bf Z\}\+\_\+i\textbackslash{}f\$ for the vectors \textbackslash{}f\$\{\textbackslash{}bf Y\}\+\_\+i\textbackslash{}f\$ (for \textbackslash{}f\$i=1,2\textbackslash{}f\$) using the precomputed LU decomposition of the diagonal blocks \textbackslash{}f\$\{\textbackslash{}bf B\}\+\_\+\{ii\}\textbackslash{}f\$ (for \textbackslash{}f\$i=1,2\textbackslash{}f\$) created during the \textbackslash{}c setup() phase.}
-\item {\ttfamily Combine the two}block vectors\textquotesingle{}\textquotesingle{} ${\bf Y}_i$ (for $i=1,...,2$) to the full-\/length vector ${\bf y}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::return\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
+\item Extract the two "{}block vectors"{} ${\bf Z}_i$ (for $i=1,2$) from the vector ${\bf z}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::get\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
+\item Solve the linear systems ${\bf B}_{ii} \ {\bf Y}_i = 
+{\bf Z}_i$ for the vectors ${\bf Y}_i$ (for $i=1,2$) using the precomputed LU decomposition of the diagonal blocks ${\bf B}_{ii}$ (for $i=1,2$) created during the {\ttfamily setup()} phase.
+\item Combine the two "{}block vectors"{} ${\bf Y}_i$ (for $i=1,...,2$) to the full-\/length vector ${\bf y}$ \mbox{[}using the {\ttfamily Block\+Preconditioner\+::return\+\_\+block\+\_\+vectors(...)} function\mbox{]}.
 \end{DoxyItemize}\hypertarget{index_two_plus_three_implementation}{}\doxysubsubsection{\texorpdfstring{Implementation as a Block\+Preconditioner}{Implementation as a BlockPreconditioner}}\label{index_two_plus_three_implementation}
 The implementation of the preconditioner closely follows that of the block diagonal preconditioner discussed above, the main difference being that the current preconditioner only ever operates with exactly two blocks. Therefore we store pointers to the two subsidiary preconditioners (rather than a vector of pointers that can store an arbitrary number of these).
 
@@ -2285,7 +2287,7 @@ z_5 \\
 \end{array}
 \right)
 \end{array}
-\] where we have again assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into {\ttfamily block vectors\textquotesingle{}\textquotesingle{} in the same way as the vectors \textbackslash{}f\$\textbackslash{}delta \{\textbackslash{}bf x\}\textbackslash{}f\$ and \textbackslash{}f\$\{\textbackslash{}bf r\}\textbackslash{}f\$ in "{}the original linear system"{} (3) are re-\/ordered into the}block vectors\textquotesingle{}\textquotesingle{} in (17). We wish to continue to solve the linear systems involving the compound matrices $ B_{11}  $ and $ B_{22} $ (which involve "{}replaced"{} blocks) by two subsidiary block preconditioners (which operate on 3x3 and 2x2 dof blocks, respectively).
+\] where we have again assumed that the two vectors ${\bf y}$ and ${\bf z}$ are re-\/ordered into "{}block vectors"{} in the same way as the vectors $\delta {\bf x}$ and ${\bf r}$ in "{}the original linear system"{} (3) are re-\/ordered into the "{}block vectors"{} in (17). We wish to continue to solve the linear systems involving the compound matrices $ B_{11}  $ and $ B_{22} $ (which involve "{}replaced"{} blocks) by two subsidiary block preconditioners (which operate on 3x3 and 2x2 dof blocks, respectively).
 
 In the specific example below we replace all of the diagonal matrices by suitably sized zero matrices, so that the actual preconditioning operation is defined by the following linear systems  \[
 \begin{array}{c}

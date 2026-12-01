@@ -138,8 +138,8 @@ To avoid this problem, we adopt the following strategy:
    Here is a plot of the problem following the adaptation of the
    solid mesh :
    \n\n
-\image html fsi_with_adaptive_wall_adapted_solid.gif "Sketch of the problem following the adaptation of the solid mesh -- the `dangling' FSISolidTractionElements are represented by dotted lines. " 
-\image latex fsi_with_adaptive_wall_adapted_solid.eps "Sketch of the problem following the adaptation of the solid mesh -- the `dangling' FSISolidTractionElements are represented by dotted lines. " width=0.75\textwidth
+\image html fsi_with_adaptive_wall_adapted_solid.gif "Sketch of the problem following the adaptation of the solid mesh -- the dangling FSISolidTractionElements are represented by dotted lines. " 
+\image latex fsi_with_adaptive_wall_adapted_solid.eps "Sketch of the problem following the adaptation of the solid mesh -- the dangling FSISolidTractionElements are represented by dotted lines. " width=0.75\textwidth
    \n\n
 -# Hence, in \c Problem::actions_after_adapt() we 
    delete the existing  \c FSISolidTractionElements and immediately 
@@ -357,8 +357,8 @@ outlined in black and the solid elements outlined in white.
 Zooming in near the "flag" shows how both fluid and solid meshes
 are refined and distributed independently:
 
-\image html turek_partition_zoom.gif "Distribution of the Turek \& Hron benchmark problem over four processors; zoomed in view near the `flag'. " 
-\image latex turek_partition_zoom.eps "Distribution of the Turek \& Hron benchmark problem over four processors; zoomed in view near the `flag'. " width=0.75\textwidth
+\image html turek_partition_zoom.gif "Distribution of the Turek \& Hron benchmark problem over four processors; zoomed in view near the flag. " 
+\image latex turek_partition_zoom.eps "Distribution of the Turek \& Hron benchmark problem over four processors; zoomed in view near the flag. " width=0.75\textwidth
 
 <HR>
 <HR>

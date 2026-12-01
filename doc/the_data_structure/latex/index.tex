@@ -13,7 +13,7 @@
 
 \end{DoxyItemize}
 
-This rest of this document provides a "{}bottom up"{} overview of the data structure in {\ttfamily oomph-\/lib} and discusses how the various objects interact. For brevity, we usually replace the list of arguments to functions by `(...)' and explain the main input and output parameters in words. The full specifications of the interfaces may be found in the individual class documentation, accessible via the links at the top of this page.\hypertarget{index_technical_terms}{}\doxysubsection{\texorpdfstring{Technical terms}{Technical terms}}\label{index_technical_terms}
+This rest of this document provides a "{}bottom up"{} overview of the data structure in {\ttfamily oomph-\/lib} and discusses how the various objects interact. For brevity, we usually replace the list of arguments to functions by {\ttfamily }(...) and explain the main input and output parameters in words. The full specifications of the interfaces may be found in the individual class documentation, accessible via the links at the top of this page.\hypertarget{index_technical_terms}{}\doxysubsection{\texorpdfstring{Technical terms}{Technical terms}}\label{index_technical_terms}
 Throughout this document, certain commonly used terms have a specific technical meaning\+:
 \begin{DoxyItemize}
 \item {\bfseries{Value\+:}} A {\itshape value} is a (double precision) number (e.\+g. a "{}nodal     value"{}). A value can either be an {\itshape unknown} in the problem or be determined by a boundary condition.
@@ -30,7 +30,7 @@ Consider the solution of a scalar PDE (e.\+g. a Poisson equation) with certain b
 
 {\ttfamily Data} stores a value --- a double precision number. Typically, the values of the unknowns are determined by the solution of a system of algebraic equations. The solution of this system usually requires a (linear) numbering of the unknowns and associated equations. Hence, {\ttfamily Data} also stores a (long) integer that represents the number of the unknown in the global numbering scheme. {\bfseries{Convention\+:}} If the {\ttfamily Data} value is pinned, we set the equation number to the static member data {\ttfamily Data\+::\+Is\+\_\+pinned}, a negative number.
 
-The number of an unknown is related to the number of the equation that `determines its value', so we use the terms `equation number' and `number of the unknown' interchangeably. In fact, because the term `number of the unknown' is rather tedious, we {\itshape only} use the term `equation number'.
+The number of an unknown is related to the number of the equation that "{}determines its value"{}, so we use the terms "{}equation number"{} and "{}number of the unknown"{} interchangeably. In fact, because the term "{}number of the unknown"{} is rather tedious, we {\itshape only} use the term "{}equation number"{}.
 
 Two observations motivate a straightforward extension of this basic data structure\+:
 
@@ -134,7 +134,7 @@ Most (finite-\/)elements in {\ttfamily oomph-\/lib} have a four-\/level inherita
 \item the functionality that is shared by all finite elements.
 \item the implementation of the finite element geometry (i.\+e. the shape-\/function-\/based mapping between local and global coordinates).
 \item the representation of the mathematics that describes a specific problem.
-\end{DoxyEnumerate}The distinction between geometry and `maths' greatly facilitates code-\/reuse as a (geometric) quad-\/element, say, can form the basis for elements that solve a variety of equations (e.\+g. Poisson, Advection--Diffusion, Navier--Stokes, ...). We shall now discuss the four levels of the element hierarchy in more detail.\hypertarget{index_Generalised_Element}{}\doxysubsubsection{\texorpdfstring{Level 0\+: Generalised\+Element}{Level 0: GeneralisedElement}}\label{index_Generalised_Element}
+\end{DoxyEnumerate}The distinction between geometry and "{}maths"{} greatly facilitates code-\/reuse as a (geometric) quad-\/element, say, can form the basis for elements that solve a variety of equations (e.\+g. Poisson, Advection--Diffusion, Navier--Stokes, ...). We shall now discuss the four levels of the element hierarchy in more detail.\hypertarget{index_Generalised_Element}{}\doxysubsubsection{\texorpdfstring{Level 0\+: Generalised\+Element}{Level 0: GeneralisedElement}}\label{index_Generalised_Element}
 The class {\ttfamily Generalised\+Element} forms the base class for all elements in {\ttfamily oomph-\/lib}. It incorporates the basic functionality that all {\bfseries{elements}} must have. The interfaces at this level are so general that a {\ttfamily Generalised\+Element} can represent discrete algebraic constraints (or even finite-\/difference stencils).
 
 The main role of elements is to provide contributions to a global residual vector and to the global Jacobian matrix. The two virtual functions 
@@ -227,9 +227,8 @@ The default implementation of {\ttfamily fill\+\_\+in\+\_\+contribution\+\_\+to\
 \begin{DoxyItemize}
 \item When computing element residuals and Jacobian matrices, we need to know which {\ttfamily Data} affects the residuals (and hence the Jacobian matrix). For a {\ttfamily Generalised\+Element} such {\ttfamily Data} exists in two forms, accessed via pointers\+:
 \begin{DoxyItemize}
-\item {\ttfamily Data} that is internal to each element is accessed via pointers to `Internal {\ttfamily Data'}. For instance, in fluid (finite) elements with discontinuous pressure interpolations, the pressure degrees of freedom are local to each element and are stored in the element\textquotesingle{}s \textquotesingle{}Internal {\ttfamily Data\textquotesingle{}}.
-\item {\ttfamily Data} that is external to the element. An example is a load parameter such as the external pressure that acts on a shell structure. Such {\ttfamily Data} is accessed via pointers to `External {\ttfamily Data'}. ~\newline
-
+\item {\ttfamily Data} that is internal to each element is accessed via pointers to "{}\+Internal \textbackslash{}c Data"{}. For instance, in fluid (finite) elements with discontinuous pressure interpolations, the pressure degrees of freedom are local to each element and are stored in the element\textquotesingle{}s \textquotesingle{}Internal {\ttfamily Data\textquotesingle{}}.
+\item {\ttfamily Data} that is external to the element. An example is a load parameter such as the external pressure that acts on a shell structure. Such {\ttfamily Data} is accessed via pointers to "{}\+External \textbackslash{}c Data"{}.
 \item As discussed above, all {\ttfamily Data} contains values that are either free (i.\+e. unknown) or pinned (i.\+e. prescribed by boundary conditions). Free/unknown values have a non-\/negative global (equation) number. When assembling an element\textquotesingle{}s local contribution to the global residual vector and the Jacobian matrix, we refer to the unknowns by their local (equation) numbers. In order to add the elemental contribution to the appropriate global degree of freedom, every element has a lookup table that establishes the relation between local and global equation numbers. This lookup table is automatically generated by the element\textquotesingle{}s member function 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{GeneralisedElement::assign\_local\_eqn\_numbers()\ }
@@ -349,7 +348,7 @@ The most important member functions implemented at this level include
 \item Functions that evaluate the shape functions (and their derivatives) at given values of the local coordinates.
 \item Functions that specify the position of each {\ttfamily Node} inside its {\ttfamily Finite\+Element}, in terms of the {\ttfamily Finite\+Element\textquotesingle{}s} local coordinates and, conversely, functions that determine whether a {\ttfamily Node} is located at a particular local coordinate.
 \item Output functions that allow the element shapes to be plotted.
-\end{DoxyItemize}Finally, we specify a pointer to a spatial integration scheme (usually a Gauss rule). The order of the integration scheme is based on the order of the interpolation in the isoparametric mapping. If this is inappropriate for an element that is derived from a given geometric element, the default assignment can be over-\/written at a higher level. This is discussed in more detail in a \href{../../optimisation/html/index.html}{\texttt{ separate document.}}\hypertarget{index_Maths_Element}{}\doxysubsubsection{\texorpdfstring{Level 3\+: ‘\+The Maths’}{Level 3: ‘The Maths’}}\label{index_Maths_Element}
+\end{DoxyItemize}Finally, we specify a pointer to a spatial integration scheme (usually a Gauss rule). The order of the integration scheme is based on the order of the interpolation in the isoparametric mapping. If this is inappropriate for an element that is derived from a given geometric element, the default assignment can be over-\/written at a higher level. This is discussed in more detail in a \href{../../optimisation/html/index.html}{\texttt{ separate document.}}\hypertarget{index_Maths_Element}{}\doxysubsubsection{\texorpdfstring{Level 3\+: "{}\+The Maths"{}}{Level 3: "The Maths"}}\label{index_Maths_Element}
 At this level, we implement the equations that are represented by the specific element. We implement the interpolation(s) for the unknown function(s), employing either the geometric shape functions that already exist on level 2, or employing additional shape functions defined at this level. This allows us to write further member functions such as {\ttfamily interpolated\+\_\+u(...)}, say, which compute the i-\/th velocity component at the local coordinate {\ttfamily s} like this 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\textcolor{comment}{//\ Create\ fluid\ element}}
@@ -429,8 +428,8 @@ Finally, the virtual function
 \DoxyCodeLine{FiniteElement::required\_nvalue(...)\ \ }
 
 \end{DoxyCode}
- should be implemented to specify the number of values that are stored at each of the element\textquotesingle{}s local {\ttfamily Nodes}. The default number of values stored at a {\ttfamily Node} is zero.\hypertarget{index_advanced_features_of_elements}{}\doxysubsubsection{\texorpdfstring{‘\+Advanced’ features for the ‘\+Maths’ level\+:}{‘Advanced’ features for the ‘Maths’ level:}}\label{index_advanced_features_of_elements}
-It often makes sense to subdivide the `Maths' level further into
+ should be implemented to specify the number of values that are stored at each of the element\textquotesingle{}s local {\ttfamily Nodes}. The default number of values stored at a {\ttfamily Node} is zero.\hypertarget{index_advanced_features_of_elements}{}\doxysubsubsection{\texorpdfstring{"{}\+Advanced"{} features for the "{}\+Maths"{} level\+:}{"Advanced" features for the "Maths" level:}}\label{index_advanced_features_of_elements}
+It often makes sense to subdivide the "{}\+Maths"{} level further into
 \begin{DoxyEnumerate}
 \item A class that contains the abstract FE formulation of the mathematical problem.
 \item A class that combines the mathematical formulation with a specific geometrical element.
@@ -479,7 +478,7 @@ Mesh generation (usually performed in the {\ttfamily Mesh} \textquotesingle{}s c
 \item Create the next element and loop over its {\ttfamily Nodes}. Some {\ttfamily Nodes} will already exist (because they have been created by the first element). For such {\ttfamily Nodes}, we merely add the pointer to the existing {\ttfamily Nodes} to the element\textquotesingle{}s {\ttfamily Node\+\_\+pt} vector. If a {\ttfamily Node} does not exist yet, we create it, as discussed above.
 \item Keep going until all the elements and {\ttfamily Nodes} have been built.
 \end{DoxyEnumerate}\hypertarget{index_Node_DOF_numbering}{}\doxysubsubsection{\texorpdfstring{Equation/\+DOF numbering at the mesh level}{Equation/DOF numbering at the mesh level}}\label{index_Node_DOF_numbering}
-Now that the {\ttfamily Mesh} is assembled, we can set up the numbering scheme for the unknowns that are associated with the {\ttfamily Nodes} and with the elements\textquotesingle{} `internal {\ttfamily Data} '. (For problems that involve `external {\ttfamily Data} ', i.\+e. {\ttfamily Data} that is not associated with {\ttfamily Nodes} and elements, a further step is required; see section \doxysectlink{index_problems}{Problems}{2} below). As discussed above, whenever a {\ttfamily Data} object is created (either as part of a {\ttfamily Node} in the mesh or as `internal {\ttfamily Data} ' inside an element), its values are assumed to be free (i.\+e. not pinned). Before we can set up the equation numbering scheme, we must pin all those {\ttfamily Data} values that are prescribed by boundary conditions. This is generally done at the {\ttfamily Problem} level (see below) and for the subsequent discussion, we assume that this step has already taken place.
+Now that the {\ttfamily Mesh} is assembled, we can set up the numbering scheme for the unknowns that are associated with the {\ttfamily Nodes} and with the elements\textquotesingle{} "{}internal \textbackslash{}c Data "{}. (For problems that involve "{}external \textbackslash{}c Data "{}, i.\+e. {\ttfamily Data} that is not associated with {\ttfamily Nodes} and elements, a further step is required; see section \doxysectlink{index_problems}{Problems}{2} below). As discussed above, whenever a {\ttfamily Data} object is created (either as part of a {\ttfamily Node} in the mesh or as "{}internal \textbackslash{}c Data "{} inside an element), its values are assumed to be free (i.\+e. not pinned). Before we can set up the equation numbering scheme, we must pin all those {\ttfamily Data} values that are prescribed by boundary conditions. This is generally done at the {\ttfamily Problem} level (see below) and for the subsequent discussion, we assume that this step has already taken place.
 
 The equation numbering scheme must achieve two things\+:
 \begin{DoxyItemize}
@@ -504,9 +503,9 @@ These tasks are performed in two steps. The function
 \end{DoxyItemize}
 \item Loop over all elements.
 \begin{DoxyItemize}
-\item In every element, loop over the `internal {\ttfamily Data} '
+\item In every element, loop over the "{}internal \textbackslash{}c Data "{}
 \begin{DoxyItemize}
-\item For every instance of `internal {\ttfamily Data} ', loop over its values.
+\item For every instance of "{}internal \textbackslash{}c Data "{}, loop over its values.
 \begin{DoxyItemize}
 \item If the value is free (i.\+e. not pinned), add pointer to the value to the {\ttfamily dof\+\_\+pt} vector.
 \end{DoxyItemize}
@@ -528,7 +527,7 @@ Finally, we reach the highest level of the {\ttfamily oomph-\/lib} hierarchy, th
 \item A pointer to the global {\ttfamily Mesh} (which can represent a number of submeshes, see below).
 \item A pointer to the (discrete) {\ttfamily Time} (see section on \doxysectlink{index_timestepping}{Time-\/stepping}{1}).
 \item A vector of pointers to (possibly multiple) {\ttfamily Time\+Steppers}.
-\item A vector that holds pointers to any `global {\ttfamily Data} ', i.\+e. {\ttfamily Data} that is not associated with elements or {\ttfamily Nodes}.
+\item A vector that holds pointers to any "{}global \textbackslash{}c Data "{}, i.\+e. {\ttfamily Data} that is not associated with elements or {\ttfamily Nodes}.
 \item A vector {\ttfamily Dof\+\_\+pt} that stores the pointers to all the unknown values (the degrees of freedom) in the problem.
 \end{DoxyItemize}
 
@@ -549,7 +548,7 @@ The mesh generation process previously described was for meshes that contain onl
 
 {\bfseries{Important\+:}} Many operations (such as the shifting of history values in time-\/stepping) must be performed exactly once for each {\ttfamily Node} (or {\ttfamily Data}). Therefore, the vector of (pointers to) nodes in the global {\ttfamily Mesh} must not contain any duplicate entries. When copying (pointer to) {\ttfamily Nodes} from the submeshes into the global {\ttfamily Mesh}, the function {\ttfamily Problem\+::build\+\_\+global\+\_\+mesh()} ignores any {\ttfamily Nodes} that have already been copied from a previous submesh. \mbox{[}The {\ttfamily Mesh\+::self\+\_\+test()} function checks for duplicates in the {\ttfamily Mesh\+::\+Node\+\_\+pt} vector.\mbox{]}
 
-{\bfseries{Convention\+:}} Recall that ({\ttfamily Boundary})Nodes are `told' about the number of the boundary they live on when the (sub-\/)meshes are constructed. In the context of multiple meshes, this raises the question if this number should continue to refer to the boundary number within the submesh or be updated to a boundary number within the global {\ttfamily Mesh}. We adopt the convention that boundary numbers remain those that were originally assigned when the submeshes were constructed.
+{\bfseries{Convention\+:}} Recall that ({\ttfamily Boundary})Nodes are "{}told"{} about the number of the boundary they live on when the (sub-\/)meshes are constructed. In the context of multiple meshes, this raises the question if this number should continue to refer to the boundary number within the submesh or be updated to a boundary number within the global {\ttfamily Mesh}. We adopt the convention that boundary numbers remain those that were originally assigned when the submeshes were constructed.
 
 {\bfseries{Multiple}} {\bfseries{meshes}} {\bfseries{and}} {\bfseries{adaptivity\+:}} Mesh adaptation is performed separately for each submesh. Following the adaptation of one or more submeshes (in the process of which various {\ttfamily Nodes/elements} will have been created/deleted), we must also update the global {\ttfamily Mesh}. This is done by calling 
 \begin{DoxyCode}{0}
@@ -602,7 +601,7 @@ Here\textquotesingle{}s an overview of how {\ttfamily Problems} are set up and s
 \DoxyCodeLine{Problem::assign\_initial\_values\_impulsive()\ }
 
 \end{DoxyCode}
- which creates a past history for all time-\/dependent unknowns, assuming an impulsive start. If you want a `smooth' start from a given previous time-\/history, you will have to implement this yourself; in this case, consult the section \doxysectlink{index_timestepping}{Time-\/stepping}{1} which outlines the time-\/stepping procedures in {\ttfamily oomph-\/lib}.
+ which creates a past history for all time-\/dependent unknowns, assuming an impulsive start. If you want a "{}smooth"{} start from a given previous time-\/history, you will have to implement this yourself; in this case, consult the section \doxysectlink{index_timestepping}{Time-\/stepping}{1} which outlines the time-\/stepping procedures in {\ttfamily oomph-\/lib}.
 \item Now we can solve the {\ttfamily Problem} by calling 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{Problem::newton\_solve()\ }
@@ -649,12 +648,12 @@ When you formulate your own {\ttfamily Problem}, you will have to decide what (i
 
 In many cases, only the {\ttfamily Problem\+::actions\+\_\+before\+\_\+newton\+\_\+convergence\+\_\+check()} function is required. On entry to the Newton solver, the initial residuals are computed and checked, so the function is executed {\bfseries{before}} any Newton steps are taken. After each Newton step, the residuals vector is recomputed and checked, so the function is also called after every Newton step (or before the next Newton step). Nonetheless, we provide all five functions for the greatest possible flexibility.\hypertarget{index_timestepping}{}\doxysection{\texorpdfstring{Time-\/stepping}{Time-stepping}}\label{index_timestepping}
 \hypertarget{index_time}{}\doxysubsection{\texorpdfstring{Time}{Time}}\label{index_time}
-Time-\/derivatives are generally evaluated by finite difference expressions, e.\+g. by BDF schemes. Hence, within the code, functions are only ever evaluated at discrete time levels. The class {\ttfamily Time} contains (a pointer to) the `current' value of the continuous time and a vector of current and previous timesteps so that the value of the continuous time at any previous timestep can easily be reconstructed. This is useful/necessary if there are any explicitly time-\/dependent parameters in the problem. The general convention within all timestepping procedures is to associate the values at the `present' time (i.\+e. the time for which a solution is sought) with time level `0', those at the previous time level (where the solution is already known) with time levels `1', `2' etc. The function 
+Time-\/derivatives are generally evaluated by finite difference expressions, e.\+g. by BDF schemes. Hence, within the code, functions are only ever evaluated at discrete time levels. The class {\ttfamily Time} contains (a pointer to) the "{}current"{} value of the continuous time and a vector of current and previous timesteps so that the value of the continuous time at any previous timestep can easily be reconstructed. This is useful/necessary if there are any explicitly time-\/dependent parameters in the problem. The general convention within all timestepping procedures is to associate the values at the "{}present"{} time (i.\+e. the time for which a solution is sought) with time level "{}0"{}, those at the previous time level (where the solution is already known) with time levels "{}1"{}, "{}2"{} etc. The function 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{Time::time(\mbox{\hyperlink{cfortran_8h_af6f0bd3dc13317f895c91323c25c2b8f}{t}})\ }
 
 \end{DoxyCode}
- therefore returns the `current' value of the continuous time if t=0, the continuous time before the previous timestep if t=1, etc.\hypertarget{index_basic_timestepping}{}\doxysubsection{\texorpdfstring{Basic Time-\/stepping}{Basic Time-stepping}}\label{index_basic_timestepping}
+ therefore returns the "{}current"{} value of the continuous time if t=0, the continuous time before the previous timestep if t=1, etc.\hypertarget{index_basic_timestepping}{}\doxysubsection{\texorpdfstring{Basic Time-\/stepping}{Basic Time-stepping}}\label{index_basic_timestepping}
 The base class {\ttfamily Time\+Stepper} provides the basic functionality required to evaluate time derivatives, and to keep track of the time histories of the unknowns. Primarily, a {\ttfamily Time\+Stepper} stores the coefficients (weights) that allow the evaluation of time-\/derivatives (up to a certain order) in terms of the history values stored in {\ttfamily Data}. Synchronisation of multiple {\ttfamily Time\+Stepper} s is ensured by providing them with pointers to the {\ttfamily Problem\textquotesingle{}s} (single) {\ttfamily Time} object.
 
 Here\textquotesingle{}s an illustration of the time-\/stepping procedure for an implicit scheme.
@@ -665,7 +664,7 @@ Here\textquotesingle{}s an illustration of the time-\/stepping procedure for an 
 \item Set up the {\ttfamily Problem} as discussed in section \doxysectlink{index_problems}{Problems}{2}
 \item Initialise the history of the previous timesteps by calling {\ttfamily Problem\+::initialise\+\_\+dt(...)}.
 \item Provide initial values for all unknowns. {\bfseries{Note\+:}} In many cases, the initial values may be the result of a steady calculation. The function {\ttfamily Problem\+::steady\+\_\+newton\+\_\+solve()} should be used to calculate these values. The function sets the weights of the time-\/stepping scheme such that the time derivatives are zero and a steady problem is solved, even when the {\ttfamily Problem\textquotesingle{}s} {\ttfamily Time\+Stepper} is not the dummy timestepper, {\ttfamily Steady}.
-\item Provide time histories for the values (pinned {\itshape and} free!), either by imposing an impulsive start or by setting history values according to some given time-\/dependence\+: When generating the initial time history for the values from a given (`exact') solution, assign the current values and the history values so that the solution is represented correctly at the initial time, {\ttfamily Time\+::time()}. At the end of this stage, {\ttfamily Data\+::value(...)} must return the current values and ~\newline
+\item Provide time histories for the values (pinned {\itshape and} free!), either by imposing an impulsive start or by setting history values according to some given time-\/dependence\+: When generating the initial time history for the values from a given ("{}exact"{}) solution, assign the current values and the history values so that the solution is represented correctly at the initial time, {\ttfamily Time\+::time()}. At the end of this stage, {\ttfamily Data\+::value(...)} must return the current values and ~\newline
  {\ttfamily Time\+Stepper\+::time\+\_\+derivative(...)} must return their time-\/derivatives at the initial time.
 \end{DoxyEnumerate}
 \item {\bfseries{Stage}} {\bfseries{2}}\+: {\bfseries{Perform}} {\bfseries{one}} {\bfseries{timestep\+:}} ~\newline
@@ -802,7 +801,7 @@ The ability to adaptively refine/unrefine the {\ttfamily Problem\textquotesingle
 \begin{DoxyEnumerate}
 \item Compute an estimate of the error in the computed solution for all elements in the mesh.
 \item Label the elements whose error estimate is the above the maximum (or below the minimum) permissible error.
-\item Perform the actual mesh adaptation\+: elements whose error is too large are subdivided into `son' elements; elements whose error is too small are merged with their `siblings', provided the `siblings' are also scheduled for de-\/refinement. Usually, certain bounds are imposed on the maximum and minimum refinement levels to prevent excessive mesh refinement (e.\+g. near singularities) or de-\/refinement. (While the use of very large elements might be permissible in regions in which the solution varies little, such elements will provide a poor representation of the domain shape and thus lead to unsatisfactory post-\/processing.)
+\item Perform the actual mesh adaptation\+: elements whose error is too large are subdivided into "{}son"{} elements; elements whose error is too small are merged with their "{}siblings"{}, provided the "{}siblings"{} are also scheduled for de-\/refinement. Usually, certain bounds are imposed on the maximum and minimum refinement levels to prevent excessive mesh refinement (e.\+g. near singularities) or de-\/refinement. (While the use of very large elements might be permissible in regions in which the solution varies little, such elements will provide a poor representation of the domain shape and thus lead to unsatisfactory post-\/processing.)
 \item Represent the previously computed solution on the newly created {\ttfamily Nodes} / elements.
 \item Once all the {\ttfamily Problem\textquotesingle{}s} submeshes have been adapted, update the {\ttfamily Problem} itself by updating the global {\ttfamily Mesh}, re-\/generating the equation numbering scheme, etc.
 \item Solve the adapted {\ttfamily Problem}.
@@ -850,7 +849,7 @@ The ability to perform the adaptation at the {\ttfamily Problem} level relies on
 
 The details of the mesh adaptation process depend on the mesh topology; currently the virtual functions in {\ttfamily Refineable\+Mesh\+Base} are implemented in a general form for quad and brick elements. We shall discuss the mesh adaptation process in detail for meshes of a particular type\+: The {\ttfamily Refineable\+Quad\+Mesh} class implements the mesh adaptation procedures for two-\/dimensional, block-\/structured meshes which consist of the refineable variant of 2D {\ttfamily QElements}. The description provides a template for the development of mesh refinement procedures for meshes with different element topologies (e.\+g. triangular elements, or 3D {\ttfamily QElements}).\hypertarget{index_RefineableQuadMesh_section}{}\doxysubsection{\texorpdfstring{Mesh adaptation for 2\+D quadrilateral meshes}{Mesh adaptation for 2D quadrilateral meshes}}\label{index_RefineableQuadMesh_section}
 \hypertarget{index_RefineableQElementsInmeshes}{}\doxysubsubsection{\texorpdfstring{Refineable QElements}{Refineable QElements}}\label{index_RefineableQElementsInmeshes}
-The abstract base class {\ttfamily Refineable\+QElement$<$2$>$} `upgrades' existing elements of (geometric) type {\ttfamily QElement$<$2,\+NNODE\+\_\+1\+D$>$} to versions that are suitable for use in adaptive computations. \textquotesingle{}Upgrading\textquotesingle{} is achieved via inheritance so that, e.\+g., refineable Poisson elements are defined as\+: 
+The abstract base class {\ttfamily Refineable\+QElement$<$2$>$} "{}upgrades"{} existing elements of (geometric) type {\ttfamily QElement$<$2,\+NNODE\+\_\+1\+D$>$} to versions that are suitable for use in adaptive computations. \textquotesingle{}Upgrading\textquotesingle{} is achieved via inheritance so that, e.\+g., refineable Poisson elements are defined as\+: 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keywordtype}{unsigned}\ DIM,\ \textcolor{keywordtype}{unsigned}\ NNODE\_1D>}
 \DoxyCodeLine{\textcolor{keyword}{class\ }RefineableQPoissonElement\ :\ \textcolor{keyword}{public}\ QPoissonElement<DIM,NNODE\_1D>,}
@@ -876,7 +875,7 @@ Following the generic setup of the mesh (creating elements, {\ttfamily Nodes}, e
 
 \begin{DoxyImage}
 \includegraphics[width=\textwidth,height=\textheight/2,keepaspectratio=true]{QuarterCircleMesh}
-\doxyfigcaption{Mesh consisting of three Refineable\+QElements\texorpdfstring{$<$}{<}2\texorpdfstring{$>$}{>}/ Quad\+Trees. Element/\+Quad\+Tree numbers are blue, and the Quad\+Tree\textquotesingle{}s \`{}northern\textquotesingle{} direction is indicated by the red arrows. The Quad\+Trees are combined into a Quad\+Tree\+Forest, which establishes their adjacency (Quad\+Tree 2 is Quad\+Tree 0\textquotesingle{}s northern neighbour etc.) and their relative orientation (Quad\+Tree 1\textquotesingle{}s North coincides with Quad\+Tree 2\textquotesingle{}s West, etc.) Note that the Refineable\+QElement\texorpdfstring{$<$}{<}2\texorpdfstring{$>$}{>}\textquotesingle{}s local coordinates s\+\_\+0 and s\+\_\+1 are aligned with the Quad\+Tree \textquotesingle{}s W-\/-\/\texorpdfstring{$>$}{>}E and S-\/-\/\texorpdfstring{$>$}{>}N directions, respectively.}
+\doxyfigcaption{Mesh consisting of three Refineable\+QElements\texorpdfstring{$<$}{<}2\texorpdfstring{$>$}{>}/ Quad\+Trees. Element/\+Quad\+Tree numbers are blue, and the Quad\+Tree\textquotesingle{}s northern direction is indicated by the red arrows. The Quad\+Trees are combined into a Quad\+Tree\+Forest, which establishes their adjacency (Quad\+Tree 2 is Quad\+Tree 0\textquotesingle{}s northern neighbour etc.) and their relative orientation (Quad\+Tree 1\textquotesingle{}s North coincides with Quad\+Tree 2\textquotesingle{}s West, etc.) Note that the Refineable\+QElement\texorpdfstring{$<$}{<}2\texorpdfstring{$>$}{>}\textquotesingle{}s local coordinates s\+\_\+0 and s\+\_\+1 are aligned with the Quad\+Tree \textquotesingle{}s W-\/-\/\texorpdfstring{$>$}{>}E and S-\/-\/\texorpdfstring{$>$}{>}N directions, respectively.}
 \end{DoxyImage}
 
 
@@ -971,7 +970,7 @@ We can now discuss the details of the mesh adaptation process for {\ttfamily Ref
 \item Create new {\ttfamily Quad\+Trees} --- as in the original setup, we pass the pointers to the newly created {\ttfamily Refineable\+Elements} to the {\ttfamily Quad\+Tree} constructors to establish the association between each {\ttfamily Quad\+Tree} and its {\ttfamily Refineable\+Element}.
 \item Declare the newly created {\ttfamily Quad\+Trees} to be the sons of the current {\ttfamily Quad\+Tree}. This transforms the current {\ttfamily Quad\+Tree} into a {\itshape "{}non-\/leaf node"{}} in the {\ttfamily Quad\+Tree\+Forest}. Note that the {\ttfamily Refineable\+Element} is not deleted when it is split -- it retains its full functionality (e.\+g. its pointers to its {\ttfamily Nodes}, etc). This ensures that the element is fully functional should its sons become scheduled for unrefinement at a later stage. Note that in cases when the {\ttfamily Nodes} are not uniformly-\/spaced, certain {\ttfamily Nodes} in the father will not be used by the sons. These {\ttfamily Nodes} will be marked as obsolete and deleted from the {\ttfamily Mesh}. The pointers to these {\ttfamily Nodes} must be set to NULL in the father element, but this cannot be done until after the hanging node procedures have been completed, see below.
 \end{DoxyItemize}
-\item The newly-\/created elements now exist (and are accessible via the leaves of the {\ttfamily Quad\+Tree\+Forest}) but they have not been `built' i.\+e. they do not have pointers to {\ttfamily Nodes} etc. We now loop over the {\itshape "{}leaf nodes"{}} in the {\ttfamily Quad\+Tree\+Forest} and execute the virtual function 
+\item The newly-\/created elements now exist (and are accessible via the leaves of the {\ttfamily Quad\+Tree\+Forest}) but they have not been "{}built"{} i.\+e. they do not have pointers to {\ttfamily Nodes} etc. We now loop over the {\itshape "{}leaf nodes"{}} in the {\ttfamily Quad\+Tree\+Forest} and execute the virtual function 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{RefineableElement::build()\ }
 
@@ -1025,7 +1024,7 @@ We can now discuss the details of the mesh adaptation process for {\ttfamily Ref
 \end{DoxyCode}
 
 \end{DoxyItemize}\hypertarget{index_Macro_element_meshes}{}\doxysection{\texorpdfstring{Mesh adaptation in domains with curved boundaries}{Mesh adaptation in domains with curved boundaries}}\label{index_Macro_element_meshes}
-The mesh refinement procedures outlined above are perfectly adequate for meshes in polygonal domains. In such meshes the generation of the new nodal positions and the transfer of the solution from the old to the new mesh can be performed by simple interpolation, using the `father' element\textquotesingle{}s geometric mapping and shape functions. However, in problems with curvilinear mesh boundaries we must ensure that the refined meshes provide a progressively more accurate representation of the curvilinear domain boundary.
+The mesh refinement procedures outlined above are perfectly adequate for meshes in polygonal domains. In such meshes the generation of the new nodal positions and the transfer of the solution from the old to the new mesh can be performed by simple interpolation, using the "{}father"{} element\textquotesingle{}s geometric mapping and shape functions. However, in problems with curvilinear mesh boundaries we must ensure that the refined meshes provide a progressively more accurate representation of the curvilinear domain boundary.
 
 To facilitate these steps, we now introduce the concept of {\ttfamily Geom\+Objects}, {\ttfamily Domains} and {\ttfamily Macro\+Elements}, which allow a convenient and generic representation of domains that are bounded by time-\/dependent and/or curvilinear boundaries.\hypertarget{index_GeomObjects}{}\doxysubsection{\texorpdfstring{Geometric Objects}{Geometric Objects}}\label{index_GeomObjects}
 Here are two examples of curvilinear boundaries that are frequently encountered in computations on moving domains\+:
@@ -1038,7 +1037,7 @@ Here are two examples of curvilinear boundaries that are frequently encountered 
 \item In fluid problems with free surfaces or in fluid-\/structure interaction (FSI) problems, the domain boundary might have to be determined as part of the solution. In such cases, the boundary will have some computational representation. For instance, in an FSI computation in which a shell structure bounds the fluid domain, each shell finite element defines a small part of the fluid domain boundary and the shell element\textquotesingle{}s local coordinates provide a parametrisation of some part of the boundary in a form similar to the one shown above.
 \end{DoxyItemize}
 
-The common feature of these two examples is that, in both cases, the boundary is represented by a parametrised position vector. The {\ttfamily Geom\+Object} base class provides an abstract interface for such situations. In its most basic form, a `geometric object' simply provides a parametrisation of its shape by implementing the {\ttfamily Geom\+Object\textquotesingle{}s} pure virtual member function 
+The common feature of these two examples is that, in both cases, the boundary is represented by a parametrised position vector. The {\ttfamily Geom\+Object} base class provides an abstract interface for such situations. In its most basic form, a "{}geometric object"{} simply provides a parametrisation of its shape by implementing the {\ttfamily Geom\+Object\textquotesingle{}s} pure virtual member function 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{GeomObject::position(xi,r)}
 
@@ -1080,7 +1079,7 @@ To overcome this problem, objects of type {\ttfamily Domain} provide a decomposi
 \DoxyCodeLine{MacroElement::macro\_map(S,r)\ }
 
 \end{DoxyCode}
- The mapping needs to be chosen such that for $ S_1\in [-1..1]$ the position vector $ {\bf r}(S_0=-1,S_1) $ sweeps along the `southern' edge of the {\ttfamily Macro\+Element}, etc.; see Fig. (e). The form of the macro-\/element mapping is obviously not unique and it depends on the {\ttfamily Macro\+Element\textquotesingle{}s} topology. The class {\ttfamily QMacro\+Element$<$2$>$} provides a mapping that is suitable for 2D quadrilateral elements and can therefore be used with {\ttfamily Refineable\+QElement$<$2$>$} s.
+ The mapping needs to be chosen such that for $ S_1\in [-1..1]$ the position vector $ {\bf r}(S_0=-1,S_1) $ sweeps along the "{}southern"{} edge of the {\ttfamily Macro\+Element}, etc.; see Fig. (e). The form of the macro-\/element mapping is obviously not unique and it depends on the {\ttfamily Macro\+Element\textquotesingle{}s} topology. The class {\ttfamily QMacro\+Element$<$2$>$} provides a mapping that is suitable for 2D quadrilateral elements and can therefore be used with {\ttfamily Refineable\+QElement$<$2$>$} s.
 
 The constructors for objects of type {\ttfamily Domain} typically require a vector of pointers to the {\ttfamily Geom\+Objects} that define its boundaries. The {\ttfamily Domain} constructor then usually employs function pointers to the {\ttfamily Geom\+Object\+::position(...)} function to define the {\ttfamily Macro\+Element} boundaries. Once built, the {\ttfamily Macro\+Elements} are accessible via the member function 
 \begin{DoxyCode}{0}

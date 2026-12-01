@@ -248,8 +248,8 @@
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">the motion of the free surface. This is achieved by treating the</span></div>
 <div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span><span class="comment">interior of the mesh as a fictitious elastic solid, and solving a</span></div>
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="comment">solid mechanics problem for the (unknown) nodal positions. This</span></div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">technique, which will subsequently be referred to as a `pseudo-solid</span></div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">node-update strategy&#39;, employs wrapper elements to</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span><span class="comment">technique, which will subsequently be referred to as a &quot;pseudo-solid</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">node-update strategy&quot;, employs wrapper elements to</span></div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">existing fluid and solid equation classes. The specific element used</span></div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span><span class="comment">in this example is a \c PseudoSolidNodeUpdateElement&lt;QCrouzeixRaviartElement&lt;2&gt;, \c QPVDElement&lt;2,3&gt; \c &gt;</span></div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span><span class="comment">element, which takes two template arguments. The first is the standard</span></div>
@@ -259,9 +259,9 @@
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="comment"></span> </div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span><span class="comment">The deformation of the free surface boundary is imposed by introducing</span></div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="comment">a field of Lagrange multipliers at the free surface, following the</span></div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">method outlined in Cairncross et al., `A finite element method for</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">method outlined in Cairncross et al., &quot;A finite element method for</span></div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment">free surface flows of incompressible fluids in three dimensions. Part</span></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">I. Boundary fitted mesh motion&#39; (2000). These new unknowns are stored</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment">I. Boundary fitted mesh motion&quot; (2000). These new unknowns are stored</span></div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="comment">as nodal values, and so the vector of values at each node is resized</span></div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="comment">accordingly. Since this introduces further degrees of freedom into the</span></div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span><span class="comment">problem, we require an additional equation: the kinematic boundary</span></div>
@@ -282,9 +282,9 @@
 <div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="comment"></span> </div>
 <div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="comment">Within a finite element framework, the dynamic boundary condition is</span></div>
 <div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="comment">incorporated as contributions to each of the momentum equations at the</span></div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">free surface. We refer to Ruschak, `A method for incorporating free</span></div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span><span class="comment">free surface. We refer to Ruschak, &quot;A method for incorporating free</span></div>
 <div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="comment">boundaries with surface tension in finite element fluid-flow</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">simulators&#39; (1980), for details on the formulation, which can also be</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="comment">simulators&quot; (1980), for details on the formulation, which can also be</span></div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">found in our &lt;a href=&quot;../../surface_theory/html/index.html#boundary_conditions&quot;&gt; free</span></div>
 <div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span><span class="comment">surface theory &lt;/a&gt; document.</span></div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span><span class="comment">Since both Taylor--Hood and Crouzeix--Raviart elements</span></div>
@@ -448,9 +448,9 @@
 <div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="comment">amplitudes, \f$ \epsilon \ll 1 \f$, we can linearise the governing</span></div>
 <div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span><span class="comment">equations by proposing that we can write the fluid velocities and</span></div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="comment">pressure, \f$ u(x,y,t) \f$, \f$ v(x,y,t) \f$ and \f$ p(x,y,t) \f$, as</span></div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="comment">well as the `height&#39; of the interface, \f$ h(x,t) \f$, in the form \f$</span></div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span><span class="comment">well as the &quot;height&quot; of the interface, \f$ h(x,t) \f$, in the form \f$</span></div>
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span><span class="comment">x = \bar{x} + \epsilon \hat{x} \f$, where the barred quantities</span></div>
-<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="comment">correspond to the `base&#39; state, chosen here to be the trivial solution \f$</span></div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span><span class="comment">correspond to the &quot;base&quot; state, chosen here to be the trivial solution \f$</span></div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span><span class="comment">\bar{h} = \bar{u} = \bar{v} = \bar{p} = 0 \f$. Once the linearised</span></div>
 <div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span><span class="comment">forms of the governing equations and boundary conditions have been</span></div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span><span class="comment">determined we propose a separable solution of the form</span></div>
@@ -552,7 +552,7 @@
 <div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span><span class="comment">\skipline Set direction of gravity</span></div>
 <div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span><span class="comment">\until G[1]</span></div>
 <div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span><span class="comment"></span> </div>
-<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span><span class="comment">Finally, we build the problem using the `pseudo-solid&#39; version of \c</span></div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span><span class="comment">Finally, we build the problem using the &quot;pseudo-solid&quot; version of \c</span></div>
 <div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span><span class="comment">QCrouzeixRaviartElements and the \c BDF&lt;2&gt; timestepper, before calling \c</span></div>
 <div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span><span class="comment">unsteady_run(...). This function solves the system at each timestep</span></div>
 <div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span><span class="comment">using the \c Problem::unsteady_newton_solve(...) function before</span></div>
@@ -621,7 +621,7 @@
 <div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span><span class="comment">Next we build the bulk mesh. The mesh we are using is the \c</span></div>
 <div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span><span class="comment">ElasticRectangularQuadMesh&lt;ELEMENT&gt;, which takes the bulk element as</span></div>
 <div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span><span class="comment">a template argument. The boolean argument in the mesh constructor,</span></div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span><span class="comment">which is set to `true&#39; here, indicates whether or not the domain is to</span></div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span><span class="comment">which is set to &quot;true&quot; here, indicates whether or not the domain is to</span></div>
 <div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span><span class="comment">be periodic in \f$ x \f$. The surface mesh is also built, although it</span></div>
 <div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span><span class="comment">is empty at this point.</span></div>
 <div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span><span class="comment"></span> </div>
@@ -631,7 +631,7 @@
 <div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span><span class="comment">Having created the bulk elements, we now create the interface</span></div>
 <div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span><span class="comment">elements. We first build an empty mesh in which to store them, before</span></div>
 <div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span><span class="comment">looping over the bulk elements adjacent to the free surface and</span></div>
-<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span><span class="comment">`attaching&#39; interface elements to their upper faces. These</span></div>
+<div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span><span class="comment">&quot;attaching&quot; interface elements to their upper faces. These</span></div>
 <div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span><span class="comment">newly-created elements are then stored in the surface mesh.</span></div>
 <div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span><span class="comment"></span> </div>
 <div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span><span class="comment">\skipline Create the</span></div>
@@ -860,12 +860,12 @@
 <div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span><span class="comment">C_{solid} \f$ is prescribed by Dirichlet boundary conditions, and we &lt;A HREF=&quot;../../../intro/html/index.html#galerkin&quot;&gt;recall&lt;/A&gt; </span></div>
 <div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span><span class="comment">that the global test functions \f$ \psi_l \f$ vanish in this case. On</span></div>
 <div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span><span class="comment">non-Dirichlet boundaries we must either specify the external pressure \f$</span></div>
-<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span><span class="comment">p_{ext} \f$, or deliberately neglect this term to obtain the `natural&#39;</span></div>
+<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span><span class="comment">p_{ext} \f$, or deliberately neglect this term to obtain the &quot;natural&quot;</span></div>
 <div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span><span class="comment">condition \f$ p_{ext} = 0 \f$.</span></div>
 <div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span><span class="comment"></span> </div>
 <div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span><span class="comment">\subsection contact_line The contact line</span></div>
 <div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span><span class="comment"></span> </div>
-<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span><span class="comment">In this two-dimensional case, the contact `line&#39; actually reduces to</span></div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span><span class="comment">In this two-dimensional case, the contact &quot;line&quot; actually reduces to</span></div>
 <div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span><span class="comment">two contact points, \f$ c_1 \f$ and \f$ c_2 \f$, which are located at</span></div>
 <div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span><span class="comment">either side of the portion of the domain boundary corresponding to the</span></div>
 <div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="comment">free surface \f$ C_{surface} \f$. The two point contributions are</span></div>
@@ -875,7 +875,7 @@
 <div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span><span class="comment">neighbouring domain boundary. We note that in the problem considered</span></div>
 <div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span><span class="comment">here we do not explicitly apply any boundary conditions at either end</span></div>
 <div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span><span class="comment">of the free surface. Neglecting these contributions corresponds to the</span></div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span><span class="comment">`natural&#39; condition of prescribing a \f$ 90^o \f$ contact angle, which</span></div>
+<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span><span class="comment">&quot;natural&quot; condition of prescribing a \f$ 90^o \f$ contact angle, which</span></div>
 <div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span><span class="comment">happens to be the appropriate condition in this case. Contact angles</span></div>
 <div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span><span class="comment">of arbitrary size can be enforced using \c FluidInterfaceBoundingElements,</span></div>
 <div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span><span class="comment">which are discussed in a &lt;A HREF=&quot;../../static_single_layer/html/index.html#contact_angle&quot;&gt;later tutorial&lt;/A&gt;.</span></div>
@@ -939,7 +939,7 @@
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:58:21
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:23:25
         </div>
       </div>
     </footer>

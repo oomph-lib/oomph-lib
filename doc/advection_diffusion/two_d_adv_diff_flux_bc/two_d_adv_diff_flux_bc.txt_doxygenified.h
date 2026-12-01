@@ -56,8 +56,8 @@ a Peclet number of \f$\mbox{Pe}= 200 \f$, and four
 different values of the "steepness parameter", 
 \f$ \alpha =  0.2,\ 5,\ 10 \f$ and \f$ 15 \f$. 
 
-\image html step_soln.gif "Animation of the adaptive solution for various values of the `steepness parameter'. " 
-\image latex step_soln.eps "Animation of the adaptive solution for various values of the `steepness parameter'. " width=0.75\textwidth
+\image html step_soln.gif "Animation of the adaptive solution for various values of the steepness parameter. " 
+\image latex step_soln.eps "Animation of the adaptive solution for various values of the steepness parameter. " width=0.75\textwidth
 
 As in the  <A HREF="../../two_d_adv_diff_adapt/html/index.html">example 
 with Dirichlet boundary conditions</A>, the unforced case is a lot 

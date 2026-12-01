@@ -78,7 +78,7 @@ A number of issues are important\+:
 
 \end{DoxyItemize}We recommend using the {\ttfamily Problem\+::actions\+\_\+after\+\_\+adapt()} function to re-\/assign boundary conditions and to complete the build of all elements after the adaptation.
 
-Apart from these issues, the user interfaces to the mesh adaptation functions are exactly the same as for structured meshes. Specifically, it is possible to specify maximum and minimum element sizes and target values for the error such that the mesh is refined in regions where the error estimate is {\ttfamily too large\textquotesingle{}\textquotesingle{} and unrefined where it is }too small\textquotesingle{}\textquotesingle{}.
+Apart from these issues, the user interfaces to the mesh adaptation functions are exactly the same as for structured meshes. Specifically, it is possible to specify maximum and minimum element sizes and target values for the error such that the mesh is refined in regions where the error estimate is "{}too large"{} and unrefined where it is "{}too small"{}.
 
 Typically, the most computationally expensive stage of the mesh regeneration procedure is the multi-\/domain setup procedure which identifies corresponding points in the old and new meshes. In "{}cheap"{} problems, such as the Poisson problem discussed below, the cost of the mesh regeneration can exceed the cost of the subsequent solve, but in most "{}hard"{} problems (such as the ones listed at the beginning of this tutorial) the cost of the mesh regeneration is modest (and, in the case of large-\/displacement free-\/boundary problems, unavoidable anyway).
 

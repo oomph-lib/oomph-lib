@@ -544,8 +544,8 @@ and to establish the direction of the unit normal on the beam.
       is the normal that is used in the computation of the fluid
       traction. The figure below shows a plot of these
       within an adaptively refined fluid mesh. \n\n
-\image html front_and_back.gif "Elements near the `front' (red) and `back' (green) of the leaflet and the outer unit normal on the leaflet. " 
-\image latex front_and_back.eps "Elements near the `front' (red) and `back' (green) of the leaflet and the outer unit normal on the leaflet. " width=0.75\textwidth
+\image html front_and_back.gif "Elements near the front (red) and back (green) of the leaflet and the outer unit normal on the leaflet. " 
+\image latex front_and_back.eps "Elements near the front (red) and back (green) of the leaflet and the outer unit normal on the leaflet. " width=0.75\textwidth
       The red and green elements are the fluid elements adjacent to
       the fluid mesh boundaries 4 and 5 (i.e. the "front" and "back" 
       of the leaflet), respectively. The normal

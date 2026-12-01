@@ -34,16 +34,16 @@ thickness indicates a bending-type stress distribution with the
 stress being positive (tensile) at the top and negative
 (compressive) at the bottom.
 
-\image html beam_animation.gif "Animation of the beam's deformation with contours of its `horizontal' stress component. " 
-\image latex beam_animation.eps "Animation of the beam's deformation with contours of its `horizontal' stress component. " width=0.75\textwidth
+\image html beam_animation.gif "Animation of the beam's deformation with contours of its horizontal stress component. " 
+\image latex beam_animation.eps "Animation of the beam's deformation with contours of its horizontal stress component. " width=0.75\textwidth
 
 The next figure shows a comparison of the computational predictions for
 \f$ \sigma_{11} \f$ (in green), and the approximate analytical solution 
 (in red).
 
 
-\image html stress_comparison.gif "Comparison of the computed distribution of the `horizontal' stress (in green) against the approximate analytical solution (in red). " 
-\image latex stress_comparison.eps "Comparison of the computed distribution of the `horizontal' stress (in green) against the approximate analytical solution (in red). " width=0.75\textwidth
+\image html stress_comparison.gif "Comparison of the computed distribution of the horizontal stress (in green) against the approximate analytical solution (in red). " 
+\image latex stress_comparison.eps "Comparison of the computed distribution of the horizontal stress (in green) against the approximate analytical solution (in red). " width=0.75\textwidth
 
 The agreement between the two solutions is excellent over most of the
 domain, apart from two small regions near the

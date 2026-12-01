@@ -120,7 +120,7 @@ The Reynolds number is the only parameter in this problem. As usual, we define a
 \DoxyCodeLine{\{}
 \DoxyCodeLine{\textcolor{comment}{}}
 \DoxyCodeLine{\textcolor{comment}{\ ///\ Reynolds\ number}}
-\DoxyCodeLine{\textcolor{comment}{}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_ab814e627d2eb5bc50318879d19ab16b9}{Re}}=100;}
+\DoxyCodeLine{\textcolor{comment}{}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_ab814e627d2eb5bc50318879d19ab16b9}{Re}}=100.0;}
 \DoxyCodeLine{}
 \DoxyCodeLine{\}\ \textcolor{comment}{//\ end\_of\_namespace}}
 
@@ -285,7 +285,7 @@ We begin by setting all the mesh parameters, and building it.
 \DoxyCodeLine{\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}};}
 \DoxyCodeLine{\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}}+\mbox{\hyperlink{classSimpleSpineMesh}{Lx1}};}
 \DoxyCodeLine{\ GeomObject*\ \mbox{\hyperlink{classSimpleSpineMesh}{UpperWall}}\ =\ }
-\DoxyCodeLine{\ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
+\DoxyCodeLine{\ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSinusoidalWall}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
 \DoxyCodeLine{\ }
 \DoxyCodeLine{\ \textcolor{comment}{//\ Build\ and\ assign\ mesh\ -\/-\/\ pass\ pointer\ to\ geometric\ object}}
 \DoxyCodeLine{\ \textcolor{comment}{//\ that\ represents\ the\ sinusoidal\ bump\ on\ the\ upper\ wall}}
@@ -390,7 +390,7 @@ We begin by setting all the mesh parameters, and building it.
 \hypertarget{index_part2}{}\doxysection{\texorpdfstring{Part 2\+: How to create a Spine\+Mesh}{Part 2: How to create a SpineMesh}}\label{index_part2}
 Spine-\/based meshes have their origin in free-\/surface fluid-\/mechanics problems where they were first (?) introduced by Kistler \& Scriven in their paper
 
-\begin{center} Kistler, \doxylink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{S.\+F}. \& Scriven, L.\+E. {\ttfamily Coating Flows.\textquotesingle{}\textquotesingle{} In\+: }Computational Analysis of Polymer Processing,\textquotesingle{}\textquotesingle{} Pearson, J.\+R.\+A. \& Richardson, \doxylink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{S.\+M}. (eds.); Applied Science Publishers, London (1983). \end{center} 
+\begin{center} Kistler, \doxylink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{S.\+F}. \& Scriven, L.\+E. "{}\+Coating Flows."{} In\+: "{}\+Computational Analysis of Polymer Processing,"{} Pearson, J.\+R.\+A. \& Richardson, \doxylink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{S.\+M}. (eds.); Applied Science Publishers, London (1983). \end{center} 
 
 {\ttfamily oomph-\/lib\textquotesingle{}s} Spine\+Meshes provide a generalisation of their node-\/update techniques.
 

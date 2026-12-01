@@ -177,7 +177,7 @@ The dimensionless governing equations in weak form governing the transport of a 
    \frac{1}{Pe_{s}}
  \mbox{\boldmath$\nabla$}_{\!\!_{S}}\mbox{\boldmath$\cdot$} 
  \mbox{\boldmath$\nabla$}_{\!\!_{S}}
-   \Gamma \right]\, \phi\, \mbox{d}S = 0. \] In the above equation the time derivative is taken at fixed \`{}`nodes'\textquotesingle{} in the finite element formulation and the ALE-\/like term compensates for tangential movement of these nodes along the surface. The normal movement is enforced to be exactly the same as the surface velocity by the kinematic condition. Note that the velocity in the third term of the governing equation is the full (bulk) fluid velocity. The dimensionless quantity $
+   \Gamma \right]\, \phi\, \mbox{d}S = 0. \] In the above equation the time derivative is taken at fixed "{}nodes"{} in the finite element formulation and the ALE-\/like term compensates for tangential movement of these nodes along the surface. The normal movement is enforced to be exactly the same as the surface velocity by the kinematic condition. Note that the velocity in the third term of the governing equation is the full (bulk) fluid velocity. The dimensionless quantity $
  Pe_s = \mathcal{U}\mathcal{L} / D_{s} $ is the surface Peclet number.
 
 The formulation of Campana et al is found by decomposing the velocity in this term into normal and tangential components.  \[ \mbox{\boldmath$\nabla$}_{S} 
@@ -307,6 +307,12 @@ Note that the use of templates to make the code generic makes it hard to read. A
  
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\ \ \ \ SpineLineFluidInterfaceElement(FiniteElement*\ \textcolor{keyword}{const}\&\ element\_pt,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\&\ face\_index)}
+\DoxyCodeLine{\ \ \ \ \ \ :\ SpineUpdateFluidInterfaceElement<FluidInterfaceElement,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LineDerivatives,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ELEMENT>(element\_pt,\ face\_index)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \}}
 
 \end{DoxyCodeInclude}
 
@@ -321,6 +327,15 @@ If a spine method is used to update the nodal positions then the spine height is
  Finally, the element calculates the geometric contributions to the jacobian using the generic functionality in {\ttfamily Element\+With\+Moving\+Nodes} 
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{void}\ fill\_in\_contribution\_to\_jacobian(Vector<double>\&\ residuals,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DenseMatrix<double>\&\ jacobian)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{//\ Call\ the\ generic\ routine\ with\ the\ flag\ set\ to\ 1}}
+\DoxyCodeLine{\ \ \ \ \ \ EQUATION\_CLASS::fill\_in\_generic\_residual\_contribution\_interface(}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ residuals,\ jacobian,\ 1);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \ \ \textcolor{comment}{//\ Call\ the\ generic\ routine\ to\ handle\ the\ shape\ derivatives}}
+\DoxyCodeLine{\ \ \ \ \ \ this-\/>fill\_in\_jacobian\_from\_geometric\_data(jacobian);}
+\DoxyCodeLine{\ \ \ \ \}}
 
 \end{DoxyCodeInclude}
  There are no additional contributions to the residuals or jacobian.
@@ -338,6 +353,13 @@ The constructor is given below and in addition to building the element based on 
  
 \begin{DoxyCodeInclude}{0}
 \DoxyCodeLine{\ \ \ \ ElasticLineFluidInterfaceElement(FiniteElement*\ \textcolor{keyword}{const}\&\ element\_pt,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\&\ face\_index,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\&\ \textcolor{keywordtype}{id}\ =\ 0)}
+\DoxyCodeLine{\ \ \ \ \ \ :\ ElasticUpdateFluidInterfaceElement<FluidInterfaceElement,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LineDerivatives,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ELEMENT>(element\_pt,\ face\_index,\ id)}
+\DoxyCodeLine{\ \ \ \ \{}
+\DoxyCodeLine{\ \ \ \ \}}
 
 \end{DoxyCodeInclude}
  The kinematic boundary condition is associated with the Lagrange multiplier and {\ttfamily kinematic\+\_\+local\+\_\+eqn(...)} is overloaded accordingly  

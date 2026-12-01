@@ -213,7 +213,7 @@ B_i^*(r^*,z^*,t^*) $" src="form_14.png" width="70" height="14"/> . <img class="f
 \tau_{z \theta}^* = \mu \Gamma \frac{\partial u_{\theta}^*}{\partial z^*}.
 \]" src="form_20.png" width="169" height="28"/>
 </p>
- </center><p>We note that taking <img class="formulaInl" alt="$ \Gamma=1 $" src="form_21.png" width="31" height="10"/> corresponds to using the stress-divergence form of the viscous term in the Navier&ndash;Stokes equations, which is the form that <code>oomph-lib</code> uses by default. We can, however, recover the &lsquo;standard&rsquo; form by setting <img class="formulaInl" alt="$ \Gamma=0 $" src="form_22.png" width="31" height="10"/>.</p>
+ </center><p>We note that taking <img class="formulaInl" alt="$ \Gamma=1 $" src="form_21.png" width="31" height="10"/> corresponds to using the stress-divergence form of the viscous term in the Navier&ndash;Stokes equations, which is the form that <code>oomph-lib</code> uses by default. We can, however, recover the "standard" form by setting <img class="formulaInl" alt="$ \Gamma=0 $" src="form_22.png" width="31" height="10"/>.</p>
 <p>We non-dimensionalise the equations, using problem-specific reference quantities for the velocity, <img class="formulaInl" alt="$ {\cal U},$" src="form_23.png" width="13" height="13"/> length, <img class="formulaInl" alt="$ {\cal L},
 $" src="form_24.png" width="13" height="13"/> and time, <img class="formulaInl" alt="${\cal T},$" src="form_25.png" width="14" height="13"/> and scale the constant body force vector on the gravitational acceleration, <img class="formulaInl" alt="$ g, $" src="form_26.png" width="10" height="9"/> so that </p><center>  <p class="formulaDsp">
 <img class="formulaDsp" alt="\[
@@ -366,12 +366,12 @@ Implementation</h1>
 The example problem</h1>
 <p>The solution of the axisymmetric Navier&ndash;Stokes equations will be illustrated using the example of a spin-up problem. We consider a sealed cylindrical container of radius <img class="formulaInl" alt="$ R $" src="form_55.png" width="10" height="10"/> and height <img class="formulaInl" alt="$ H $" src="form_56.png" width="11" height="10"/>, filled with a fluid of density <img class="formulaInl" alt="$ \rho $" src="form_33.png" width="8" height="9"/> and dynamic viscosity <img class="formulaInl" alt="$
 \mu $" src="form_57.png" width="9" height="9"/>. Both the fluid and the cylinder are initially at rest, and at time <img class="formulaInl" alt="$ t=0 $" src="form_58.png" width="29" height="9"/> the cylinder immediately begins to rotate about its vertical axis of symmetry with a constant angular velocity <img class="formulaInl" alt="$ \Omega
-$" src="form_59.png" width="9" height="10"/>. Initially, the bulk of the fluid remains stationary, with the exception of the regions next to the solid boundaries. The fluid near the top and bottom &lsquo;lids&rsquo; is moving faster than that along the bulk of the cylinder, and gets driven radially outward. It is replaced by fluid from the interior, setting up secondary flows in the <img class="formulaInl" alt="$ r $" src="form_51.png" width="8" height="6"/>- <img class="formulaInl" alt="$ z
+$" src="form_59.png" width="9" height="10"/>. Initially, the bulk of the fluid remains stationary, with the exception of the regions next to the solid boundaries. The fluid near the top and bottom "lids" is moving faster than that along the bulk of the cylinder, and gets driven radially outward. It is replaced by fluid from the interior, setting up secondary flows in the <img class="formulaInl" alt="$ r $" src="form_51.png" width="8" height="6"/>- <img class="formulaInl" alt="$ z
 $" src="form_60.png" width="6" height="6"/> plane, until eventually the entire fluid is moving in solid body rotation with the cylinder.</p>
 <div class="image">
 <img src="spin_up_diagram.gif" alt=""/>
 <div class="caption">
-Sketch of the problem. The red `slice' represents the domain in which the axisymmetric Navier--Stokes equations will be solved. </div></div>
+Sketch of the problem. The red slice represents the domain in which the axisymmetric Navier--Stokes equations will be solved. </div></div>
  <p>We model this problem by solving the axisymmetric Navier&ndash;Stokes equations in a rectangular domain of width <img class="formulaInl" alt="$ R $" src="form_55.png" width="10" height="10"/> and height <img class="formulaInl" alt="$ H
 $" src="form_61.png" width="11" height="10"/>. For our non-dimensionalisation we choose the length scale <img class="formulaInl" alt="$
 {\cal L} $" src="form_62.png" width="10" height="10"/> to be the radius of the cylinder <img class="formulaInl" alt="$ R $" src="form_55.png" width="10" height="10"/> and the velocity scale <img class="formulaInl" alt="$ {\cal U} $" src="form_63.png" width="10" height="11"/> to be the speed of the outer wall <img class="formulaInl" alt="$
@@ -921,7 +921,7 @@ PDF file</h1>
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:54:38
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:16:25
         </div>
       </div>
     </footer>

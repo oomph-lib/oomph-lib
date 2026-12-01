@@ -1,7 +1,7 @@
 \chapter{Demo problem\+: Relaxation oscillations of an interface between two viscous fluids in an axisymmetric domain}
 \hypertarget{index}{}\label{index}\index{Demo problem: Relaxation oscillations of an interface between two viscous fluids in an axisymmetric domain@{Demo problem: Relaxation oscillations of an interface between two viscous fluids in an axisymmetric domain}}
-In an \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ earlier example}} we considered a free surface Navier--Stokes problem in which the interface between two viscous fluids was deformed to a prescribed shape and then allowed to relax. This example considers a similar problem in which the two fluids occupy a cylindrical domain which is orientated such that its axis of symmetry is normal to the equilibrium position of the interface. The problem is assumed to be axisymmetric and so the computational domain is rectangular as before, with the difference here that the governing equations are the axisymmetric Navier--Stokes equations as opposed to the two-\/dimensional Cartesian Navier--Stokes equations employed by the \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ other example}}. These equations are discussed in detail in \href{../../../axisym_navier_stokes/spin_up/html/index.html}{\texttt{ another tutorial}}. Otherwise, the same overall strategy is employed. Since the implementation of the Navier--Stokes elements in {\ttfamily oomph-\/lib} is based on the Arbitrary Lagrangian Eulerian form of the equations, we can discretise the computational domain using a boundary-\/fitted mesh which deforms in response to the change in position of the interface. The positions of the nodes in the `bulk' of the mesh are determined by treating the interior of the mesh as a fictitious elastic solid and solving a solid mechanics problem, a technique which we refer to as a `pseudo-\/solid node update strategy'. The deformation of the free surface boundary itself is imposed by solving the kinematic boundary condition for a field of Lagrange multipliers at the interface, and this condition is discretised by attaching {\ttfamily Face\+Elements} to those `bulk' elements in the `lower' of the two fluids which have boundaries adjacent to the interface.\hypertarget{index_interface_def}{}\doxysection{\texorpdfstring{Choosing an appropriate interface deformation}{Choosing an appropriate interface deformation}}\label{index_interface_def}
-The \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ two-\/dimensional problem}} was started impulsively from a set of initial conditions such that the fluid was at rest and the interface was prescribed to be a cosine curve. Since this was an eigenmode of the system, the shape of the interface remained `in mode' throughout the simulation. Choosing a single eigenmode as an initial condition allowed the results of the simulation to be compared with an analytical solution, and as we wish to do the same thing here we choose a zeroth-\/order Bessel function of the first kind, $ J_0(kr) $, where $ k $ is a wavenumber and $ r
+In an \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ earlier example}} we considered a free surface Navier--Stokes problem in which the interface between two viscous fluids was deformed to a prescribed shape and then allowed to relax. This example considers a similar problem in which the two fluids occupy a cylindrical domain which is orientated such that its axis of symmetry is normal to the equilibrium position of the interface. The problem is assumed to be axisymmetric and so the computational domain is rectangular as before, with the difference here that the governing equations are the axisymmetric Navier--Stokes equations as opposed to the two-\/dimensional Cartesian Navier--Stokes equations employed by the \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ other example}}. These equations are discussed in detail in \href{../../../axisym_navier_stokes/spin_up/html/index.html}{\texttt{ another tutorial}}. Otherwise, the same overall strategy is employed. Since the implementation of the Navier--Stokes elements in {\ttfamily oomph-\/lib} is based on the Arbitrary Lagrangian Eulerian form of the equations, we can discretise the computational domain using a boundary-\/fitted mesh which deforms in response to the change in position of the interface. The positions of the nodes in the "{}bulk"{} of the mesh are determined by treating the interior of the mesh as a fictitious elastic solid and solving a solid mechanics problem, a technique which we refer to as a "{}pseudo-\/solid node update strategy"{}. The deformation of the free surface boundary itself is imposed by solving the kinematic boundary condition for a field of Lagrange multipliers at the interface, and this condition is discretised by attaching {\ttfamily Face\+Elements} to those "{}bulk"{} elements in the "{}lower"{} of the two fluids which have boundaries adjacent to the interface.\hypertarget{index_interface_def}{}\doxysection{\texorpdfstring{Choosing an appropriate interface deformation}{Choosing an appropriate interface deformation}}\label{index_interface_def}
+The \href{../../../navier_stokes/two_layer_interface/html/index.html}{\texttt{ two-\/dimensional problem}} was started impulsively from a set of initial conditions such that the fluid was at rest and the interface was prescribed to be a cosine curve. Since this was an eigenmode of the system, the shape of the interface remained "{}in mode"{} throughout the simulation. Choosing a single eigenmode as an initial condition allowed the results of the simulation to be compared with an analytical solution, and as we wish to do the same thing here we choose a zeroth-\/order Bessel function of the first kind, $ J_0(kr) $, where $ k $ is a wavenumber and $ r
 $ is the radial spatial coordinate. This function has the property that its derivative with respect to $ r $ evaluated at $ r=0 $ is zero, which must be the case if the interface is to be smooth at the symmetry boundary (the central axis of the cylinder).
 
 A further consideration is that we want the equilibrium state of the system to be such that the interface is a flat line at $ z=0 $, where $ z $ is the axial coordinate. This state can only be reached if we choose an initial deformation $ z=h(r) $ which is volume conserving, and we therefore require  \[
@@ -12,7 +12,7 @@ A further consideration is that we want the equilibrium state of the system to b
 
 Furthermore, the properties of Bessel functions are such that the derivative of $ J_0(kr) $ with respect to $ r $, evaluated at any point along the $ r $-\/axis which corresponds to a zero of $
 J_1(kr) $, is itself zero. The velocity boundary condition in the axial direction is therefore the traction-\/free condition $ \partial
-u_z / \partial r = 0 $. This could be physically realised by having a `slippery' outer wall where the contact line can move but the contact angle is fixed at $ 90^o $, and is in fact an identical condition to the symmetry boundary condition prescribed at the axis of symmetry ( $ r=0 $).
+u_z / \partial r = 0 $. This could be physically realised by having a "{}slippery"{} outer wall where the contact line can move but the contact angle is fixed at $ 90^o $, and is in fact an identical condition to the symmetry boundary condition prescribed at the axis of symmetry ( $ r=0 $).
 
 \DoxyHorRuler{0}
  \DoxyHorRuler{0}
@@ -67,7 +67,7 @@ Re \left[
 + \frac{u_r}{r}
 + \frac{\partial u_z}{\partial z} = 0
 \ \ \ \ \ \ \ \ \ \ (1)
-\] in the `lower' fluid, and  \[
+\] in the "{}lower"{} fluid, and  \[
 R_\rho Re \left[
  St \frac{\partial u_r}{\partial t}
  + u_r \frac{\partial u_r}{\partial r}
@@ -112,7 +112,7 @@ R_\rho Re \left[
 + \frac{u_r}{r}
 + \frac{\partial u_z}{\partial z} = 0
 \ \ \ \ \ \ \ \ \ \ (2)
-\] in the `upper' fluid. Gravity acts in the negative $ z $ direction and so $ G_r = G_\theta = 0 $ and $ G_z = 1 $. The governing equations are subject to the no slip boundary conditions  \[
+\] in the "{}upper"{} fluid. Gravity acts in the negative $ z $ direction and so $ G_r = G_\theta = 0 $ and $ G_z = 1 $. The governing equations are subject to the no slip boundary conditions  \[
 u_r = u_\theta = u_z = 0 \ \ \ \ \ \ \ \ \ \ (3)
 \] on the top ( $ z = 2.0 $) and bottom ( $ z = 0.0 $) solid boundaries and the symmetry boundary conditions  \[
 u_r = u_\theta = 0 \ \ \ \ \ \ \ \ \ \ (4)
@@ -132,7 +132,7 @@ We denote the position vector to the interface between the two fluids by $ \math
 \begin{center} \tabulinesep=1mm
 \begin{longtabu}spread 0pt [c]{*{1}{|X[-1]}|}
 \hline
-The non-\/dimensional, symmetric stress tensor in the `lower' fluid is defined as  \[
+The non-\/dimensional, symmetric stress tensor in the "{}lower"{} fluid is defined as  \[
 \tau_{rr} = -p
 + 2\frac{\partial u_r}{\partial r},
 \qquad \tau_{\theta\theta} = -p
@@ -151,7 +151,7 @@ The non-\/dimensional, symmetric stress tensor in the `lower' fluid is defined a
   \qquad \tau_{\theta z} =
   \frac{\partial u_{\theta}}{\partial z},
 \ \ \ \ \ \ \ \ \ \ 
-\] and that in the `upper' fluid is defined as  \[
+\] and that in the "{}upper"{} fluid is defined as  \[
 \tau_{rr} = -p
 + 2R_\mu \frac{\partial u_r}{\partial r},
 \qquad \tau_{\theta\theta} = -p
@@ -227,7 +227,7 @@ The free surface boundary conditions for the axisymmetric Navier--Stokes equatio
 \DoxyHorRuler{0}
  \DoxyHorRuler{0}
 \hypertarget{index_namespace}{}\doxysection{\texorpdfstring{Global parameters and functions}{Global parameters and functions}}\label{index_namespace}
-As in the \href{../../../navier_stokes/two_layer_interface/html/index.html\#namespace}{\texttt{ earlier example}}, we use a namespace to define the dimensionless parameters $ Re $, $ St $, $ Re/Fr $ and $ Ca $. Since we are solving for the unknown bulk nodal positions by treating the interior of the mesh as a fictitious elastic solid, we also need to define the Poisson ratio for this `pseudo-\/solid\textquotesingle{}s' generalised Hookean constitutive law, $ \nu $. As before, we define the density and viscosity ratios of the top fluid to the bottom fluid and a unit vector $ G $ which points in the direction of gravity. The only difference from \href{../../../navier_stokes/two_layer_interface/html/index.html\#namespace}{\texttt{ before}} is that in this case $ G $ must have three dimensions since this is an axisymmetric problem.
+As in the \href{../../../navier_stokes/two_layer_interface/html/index.html\#namespace}{\texttt{ earlier example}}, we use a namespace to define the dimensionless parameters $ Re $, $ St $, $ Re/Fr $ and $ Ca $. Since we are solving for the unknown bulk nodal positions by treating the interior of the mesh as a fictitious elastic solid, we also need to define the Poisson ratio for this "{}pseudo-\/solid\textquotesingle{}s"{} generalised Hookean constitutive law, $ \nu $. As before, we define the density and viscosity ratios of the top fluid to the bottom fluid and a unit vector $ G $ which points in the direction of gravity. The only difference from \href{../../../navier_stokes/two_layer_interface/html/index.html\#namespace}{\texttt{ before}} is that in this case $ G $ must have three dimensions since this is an axisymmetric problem.
 
  
 \begin{DoxyCodeInclude}{0}
@@ -238,7 +238,7 @@ As in the \href{../../../navier_stokes/two_layer_interface/html/index.html\#name
  \DoxyHorRuler{0}
  \DoxyHorRuler{0}
 \hypertarget{index_main}{}\doxysection{\texorpdfstring{The driver code}{The driver code}}\label{index_main}
-The first section of the driver code is identical to that of the \href{../../../navier_stokes/two_layer_interface/html/index.html\#main}{\texttt{ earlier example}}. We define a command line flag which allows us to run a `validation' version of the code (for {\ttfamily oomph-\/lib\textquotesingle{}s} self-\/testing routines) and check that the non-\/dimensional quantities provided in the {\ttfamily \doxylink{namespaceGlobal__Physical__Variables}{Global\+\_\+\+Physical\+\_\+\+Variables}} namespace are self-\/consistent. Next we specify the duration of the simulation and the size of the timestep. If we are running the code as a validation, we set the length of the simulation such that only two timesteps are taken. The direction in which gravity acts is defined to be vertically downwards.
+The first section of the driver code is identical to that of the \href{../../../navier_stokes/two_layer_interface/html/index.html\#main}{\texttt{ earlier example}}. We define a command line flag which allows us to run a "{}validation"{} version of the code (for {\ttfamily oomph-\/lib\textquotesingle{}s} self-\/testing routines) and check that the non-\/dimensional quantities provided in the {\ttfamily \doxylink{namespaceGlobal__Physical__Variables}{Global\+\_\+\+Physical\+\_\+\+Variables}} namespace are self-\/consistent. Next we specify the duration of the simulation and the size of the timestep. If we are running the code as a validation, we set the length of the simulation such that only two timesteps are taken. The direction in which gravity acts is defined to be vertically downwards.
 
 
 \begin{DoxyCodeInclude}{0}
@@ -248,7 +248,7 @@ The first section of the driver code is identical to that of the \href{../../../
 \DoxyCodeLine{\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af5ae275cf339105b9a54821c034df470}{Global\_Physical\_Variables::G}}[2]\ =\ 0.0;}
 
 \end{DoxyCodeInclude}
- Finally, we build the problem using the `pseudo-\/solid' version of {\ttfamily Refineable\+Axisymmetric\+QCrouzeix\+Raviart\+Elements} and the {\ttfamily BDF$<$2$>$} timestepper, before calling {\ttfamily unsteady\+\_\+run(...)}. This function solves the system at each timestep using the {\ttfamily Problem\+::unsteady\+\_\+newton\+\_\+solve(...)} function before documenting the result.
+ Finally, we build the problem using the "{}pseudo-\/solid"{} version of {\ttfamily Refineable\+Axisymmetric\+QCrouzeix\+Raviart\+Elements} and the {\ttfamily BDF$<$2$>$} timestepper, before calling {\ttfamily unsteady\+\_\+run(...)}. This function solves the system at each timestep using the {\ttfamily Problem\+::unsteady\+\_\+newton\+\_\+solve(...)} function before documenting the result.
 
 
 \begin{DoxyCodeInclude}{0}

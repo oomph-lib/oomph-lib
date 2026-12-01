@@ -50,7 +50,7 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00046}00046\ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00047}00047\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00048}00048\ \textcolor{comment}{\ ///\ Reynolds\ number}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00049}00049\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_ab814e627d2eb5bc50318879d19ab16b9}{Re}}=100;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00049}00049\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_ab814e627d2eb5bc50318879d19ab16b9}{Re}}=100.0;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00050}00050\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00051}00051\ \}\ \textcolor{comment}{//\ end\_of\_namespace}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00052}00052\ }
@@ -73,34 +73,34 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00069}00069\ \textcolor{comment}{///\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\(\backslash\)zeta\_\{\(\backslash\)mbox\{max\}\}-\/\(\backslash\)zeta\_\{\(\backslash\)mbox\{min\}\}\}}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00070}00070\ \textcolor{comment}{///\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)right)\(\backslash\)f]}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00071}00071\ \textcolor{comment}{}\textcolor{comment}{//=========================================================================}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00072}00072\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}\ :\ \textcolor{keyword}{public}\ GeomObject}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00072}\mbox{\hyperlink{classSinusoidalWall}{00072}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSinusoidalWall}{SinusoidalWall}}\ :\ \textcolor{keyword}{public}\ GeomObject}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00073}00073\ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00074}00074\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00075}00075\ \textcolor{keyword}{public}:}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00076}00076\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00077}00077\ \textcolor{comment}{\ ///\ Constructor:\ \ Pass\ height,\ amplitude,\ zeta\ min\ and\ zeta\ max}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00078}00078\ \textcolor{comment}{\ ///\ (all\ are\ pinned\ by\ default)}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00079}00079\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ height,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{amplitude}},}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00079}\mbox{\hyperlink{classSinusoidalWall_a6179a8823d039fc3b090db1cfce30a36}{00079}}\ \textcolor{comment}{}\ \mbox{\hyperlink{classSinusoidalWall_a6179a8823d039fc3b090db1cfce30a36}{SinusoidalWall}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSinusoidalWall_a7f29fb3e4447c7ba942f22f293ad4599}{height}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSinusoidalWall_ae978b19eff849e8a244e7faa4d2b958e}{amplitude}},}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00080}00080\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}})}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00081}00081\ \ \ :\ GeomObject(1,2)}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00082}00082\ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00083}00083\ \ \ \ \textcolor{comment}{//\ Make\ space\ for\ the\ geometric\ data}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00084}00084\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}.resize(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00084}00084\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}.resize(1);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00085}00085\ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00086}00086\ \ \ \ \textcolor{comment}{//\ Create\ data:\ Four\ value,\ no\ time\ dependence,\ free\ by\ default}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00087}00087\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSimpleSpineMesh}{Data}}(4);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00087}00087\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSimpleSpineMesh}{Data}}(4);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00088}00088\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00089}00089\ \ \ \ \textcolor{comment}{//\ I've\ created\ the\ data,\ I\ have\ to\ clean\ up}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00090}00090\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Must\_clean\_up}}=\textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00090}00090\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_ad89b819030680f489135376a8abc9f05}{Must\_clean\_up}}=\textcolor{keyword}{true};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00091}00091\ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00092}00092\ \ \ \ \textcolor{comment}{//\ Pin\ the\ data}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00093}00093\ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{classSimpleSpineMesh}{i}}=0;\mbox{\hyperlink{classSimpleSpineMesh}{i}}<4;\mbox{\hyperlink{classSimpleSpineMesh}{i}}++)\ \{\mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>pin(\mbox{\hyperlink{classSimpleSpineMesh}{i}});\}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00093}00093\ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{classSimpleSpineMesh}{i}}=0;\mbox{\hyperlink{classSimpleSpineMesh}{i}}<4;\mbox{\hyperlink{classSimpleSpineMesh}{i}}++)\ \{\mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>pin(\mbox{\hyperlink{classSimpleSpineMesh}{i}});\}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00094}00094\ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00095}00095\ \ \ \ \textcolor{comment}{//\ Give\ it\ a\ value:\ Initial\ height}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00096}00096\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>set\_value(0,height);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00097}00097\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>set\_value(1,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude}});}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00098}00098\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>set\_value(2,\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}});}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00099}00099\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>set\_value(3,\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00096}00096\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>set\_value(0,\mbox{\hyperlink{classSinusoidalWall_a7f29fb3e4447c7ba942f22f293ad4599}{height}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00097}00097\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>set\_value(1,\mbox{\hyperlink{classSinusoidalWall_ae978b19eff849e8a244e7faa4d2b958e}{amplitude}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00098}00098\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>set\_value(2,\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00099}00099\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>set\_value(3,\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00100}00100\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00101}00101\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00102}00102\ \textcolor{comment}{}}
@@ -112,18 +112,18 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00108}00108\ \textcolor{comment}{\ ///\ \ Geom\_data\_pt[0]-\/>value(2)\ =\ zeta\_min}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00109}00109\ \textcolor{comment}{\ ///\ \ Geom\_data\_pt[0]-\/>value(3)\ =\ zeta\_max}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00110}00110\ \textcolor{comment}{\ ///\ \(\backslash\)endcode}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00111}00111\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<Data*>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}})\ :\ GeomObject(1,2)}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00111}\mbox{\hyperlink{classSinusoidalWall_adb133046efeaa3d7a0d1fc457c195519}{00111}}\ \textcolor{comment}{}\ \mbox{\hyperlink{classSinusoidalWall_adb133046efeaa3d7a0d1fc457c195519}{SinusoidalWall}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<Data*>}}\&\ \mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}})\ :\ GeomObject(1,2)}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00112}00112\ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00113}00113\ \textcolor{preprocessor}{\#ifdef\ PARANOID}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00114}00114\ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}.size()!=1)}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00114}00114\ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}.size()!=1)}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00115}00115\ \ \ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00116}00116\ \ \ \ \ \ std::ostringstream\ \mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00117}00117\ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}}\ }
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00118}00118\ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Wrong\ size\ for\ geom\_data\_pt\ "{}}\ <<\ \mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}.size()\ <<\ std::endl;}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00119}00119\ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}[0]-\/>\mbox{\hyperlink{classSimpleSpineMesh}{nvalue}}()!=1)}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00118}00118\ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Wrong\ size\ for\ geom\_data\_pt\ "{}}\ <<\ \mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}.size()\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00119}00119\ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}[0]-\/>\mbox{\hyperlink{classSimpleSpineMesh}{nvalue}}()!=1)}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00120}00120\ \ \ \ \ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00121}00121\ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}}\ <<\ \textcolor{stringliteral}{"{}Wrong\ geom\_data\_pt[0]-\/>nvalue()\ "{}}\ }
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}[0]-\/>nvalue()\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00122}00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}[0]-\/>nvalue()\ <<\ std::endl;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00123}00123\ \ \ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00124}00124\ \ \ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00125}00125\ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSimpleSpineMesh}{OomphLibError}}(\mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}}.str(),}
@@ -131,35 +131,35 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{OOMPH\_EXCEPTION\_LOCATION}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00128}00128\ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00129}00129\ \textcolor{preprocessor}{\#endif}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00130}00130\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}.resize(1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00131}00131\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]=\mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}[0];}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00130}00130\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}.resize(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00131}00131\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]=\mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}[0];}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00132}00132\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00133}00133\ \ \ \ \textcolor{comment}{//\ Data\ has\ been\ created\ externally:\ Must\ not\ clean\ up}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00134}00134\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Must\_clean\_up}}=\textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00134}00134\ \ \ \ \mbox{\hyperlink{classSinusoidalWall_ad89b819030680f489135376a8abc9f05}{Must\_clean\_up}}=\textcolor{keyword}{false};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00135}00135\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00136}00136\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00137}00137\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00138}00138\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00139}00139\ \textcolor{comment}{\ ///\ Destructor:\ \ Clean\ up\ if\ necessary}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00140}00140\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{\string~SinusoidalWall}}()}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00140}\mbox{\hyperlink{classSinusoidalWall_a7e5c29a951c707cb87e168ed943a7956}{00140}}\ \textcolor{comment}{}\ \mbox{\hyperlink{classSinusoidalWall_a7e5c29a951c707cb87e168ed943a7956}{\string~SinusoidalWall}}()}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00141}00141\ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00142}00142\ \ \ \ \textcolor{comment}{//\ Do\ I\ need\ to\ clean\ up?}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00143}00143\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSimpleSpineMesh}{Must\_clean\_up}})}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00143}00143\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSinusoidalWall_ad89b819030680f489135376a8abc9f05}{Must\_clean\_up}})}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00144}00144\ \ \ \ \ \{}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00145}00145\ \ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0];}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00146}00146\ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]=0;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00145}00145\ \ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0];}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00146}00146\ \ \ \ \ \ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]=0;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00147}00147\ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00148}00148\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00149}00149\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00150}00150\ \textcolor{comment}{\ ///\ Access\ function\ for\ horizontal\ half\ axis}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00151}00151\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_aad3f0468efff43e7f235a64c27d3acf2}{height}}()\{\textcolor{keywordflow}{return}\ *\mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value\_pt(0);\}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00151}\mbox{\hyperlink{classSinusoidalWall_a7f29fb3e4447c7ba942f22f293ad4599}{00151}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSinusoidalWall_a7f29fb3e4447c7ba942f22f293ad4599}{height}}()\{\textcolor{keywordflow}{return}\ *\mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value\_pt(0);\}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00152}00152\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00153}00153\ \textcolor{comment}{\ ///\ Access\ function\ for\ vertical\ half\ axis}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00154}00154\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{amplitude}}()\{\textcolor{keywordflow}{return}\ *\mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value\_pt(1);\}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00154}\mbox{\hyperlink{classSinusoidalWall_ae978b19eff849e8a244e7faa4d2b958e}{00154}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classSinusoidalWall_ae978b19eff849e8a244e7faa4d2b958e}{amplitude}}()\{\textcolor{keywordflow}{return}\ *\mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value\_pt(1);\}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00155}00155\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00156}00156\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00157}00157\ \textcolor{comment}{\ ///\ Position\ vector\ at\ Lagrangian\ coordinate\ zeta\ }}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00158}00158\ \textcolor{comment}{}\ \textcolor{keywordtype}{void}\ position(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{r}})\textcolor{keyword}{\ const}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00158}\mbox{\hyperlink{classSinusoidalWall_a8a1ce17bdb30f20894e1d85668877502}{00158}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSinusoidalWall_a8a1ce17bdb30f20894e1d85668877502}{position}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{r}})\textcolor{keyword}{\ const}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00159}00159\ \textcolor{keyword}{\ \ }\{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00160}00160\ \textcolor{preprocessor}{\#ifdef\ PARANOID}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00161}00161\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSimpleSpineMesh}{r}}.size()!=\mbox{\hyperlink{classSimpleSpineMesh}{Ndim}})}
@@ -170,31 +170,31 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00166}00166\ \ \ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00167}00167\ \textcolor{preprocessor}{\#endif}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00168}00168\ \ \ \ \textcolor{comment}{//\ Get\ parameters}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00169}00169\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(0);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00170}00170\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00171}00171\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(2);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00172}00172\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(3);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00169}00169\ \ \ \ \textcolor{keywordtype}{double}\ H\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(0);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00170}00170\ \ \ \ \textcolor{keywordtype}{double}\ A\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00171}00171\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(2);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00172}00172\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(3);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00173}00173\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{Lz}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00174}00174\ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00175}00175\ \ \ \ \textcolor{comment}{//\ Position\ Vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00176}00176\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[0]\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0];}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00177}00177\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ +\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00177}00177\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ H\ +\ A*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00178}00178\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00179}00179\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00180}00180\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00181}00181\ \textcolor{comment}{\ ///\ Parametrised\ position\ on\ object:\ r(zeta).\ Evaluated\ at}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00182}00182\ \textcolor{comment}{\ ///\ previous\ timestep.\ t=0:\ current\ time;\ t>0:\ previous}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00183}00183\ \textcolor{comment}{\ ///\ timestep.\ }}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00184}00184\ \textcolor{comment}{}\ \textcolor{keywordtype}{void}\ position(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{t}},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00184}\mbox{\hyperlink{classSinusoidalWall_afe74256b6e259c0c939a839db13a40cd}{00184}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSinusoidalWall_afe74256b6e259c0c939a839db13a40cd}{position}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{t}},\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00185}00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{r}})\textcolor{keyword}{\ const}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00186}00186\ \textcolor{keyword}{\ \ }\{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00187}00187\ \textcolor{preprocessor}{\#ifdef\ PARANOID}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00188}00188\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSimpleSpineMesh}{t}}>\mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>\mbox{\hyperlink{classSimpleSpineMesh}{time\_stepper\_pt}}()-\/>\mbox{\hyperlink{classSimpleSpineMesh}{nprev\_values}}())}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00188}00188\ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classSimpleSpineMesh}{t}}>\mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>\mbox{\hyperlink{classSimpleSpineMesh}{time\_stepper\_pt}}()-\/>\mbox{\hyperlink{classSimpleSpineMesh}{nprev\_values}}())}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00189}00189\ \ \ \ \ \{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00190}00190\ \ \ \ \ \ std::ostringstream\ \mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00191}00191\ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}}\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00192}00192\ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}t\ >\ nprev\_values()\ in\ SpikedLine:\ \ "{}}\ <<\ \mbox{\hyperlink{classSimpleSpineMesh}{t}}\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ }
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00193}00193\ \ \ \ \ \ \ <<\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>time\_stepper\_pt()-\/>nprev\_values()\ <<\ std::endl;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00193}00193\ \ \ \ \ \ \ <<\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>time\_stepper\_pt()-\/>nprev\_values()\ <<\ std::endl;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00194}00194\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00195}00195\ \ \ \ \ \ \textcolor{keywordflow}{throw}\ \mbox{\hyperlink{classSimpleSpineMesh}{OomphLibError}}(\mbox{\hyperlink{classSimpleSpineMesh}{error\_stream}}.str(),}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00196}00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{OOMPH\_CURRENT\_FUNCTION}},}
@@ -203,15 +203,15 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00199}00199\ \textcolor{preprocessor}{\#endif}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00200}00200\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00201}00201\ \ \ \ \textcolor{comment}{//\ Get\ parameters}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00202}00202\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},0);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00203}00203\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00204}00204\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},2);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00205}00205\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},3);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00202}00202\ \ \ \ \textcolor{keywordtype}{double}\ H\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},0);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00203}00203\ \ \ \ \textcolor{keywordtype}{double}\ A\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00204}00204\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},2);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00205}00205\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(\mbox{\hyperlink{classSimpleSpineMesh}{t}},3);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00206}00206\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{Lz}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00207}00207\ \ \ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00208}00208\ \ \ \ \textcolor{comment}{//\ Position\ Vector\ at\ time\ level\ t}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00209}00209\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[0]\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0];}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00210}00210\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ +\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00210}00210\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ H\ +\ A*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00211}00211\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00212}00212\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00213}00213\ }
@@ -219,18 +219,18 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00215}00215\ \textcolor{comment}{\ ///\ Derivative\ of\ position\ Vector\ w.r.t.\ to\ coordinates:\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00216}00216\ \textcolor{comment}{\ ///\ \(\backslash\)f\$\ \(\backslash\)frac\{dR\_i\}\{d\ \(\backslash\)zeta\_\(\backslash\)alpha\}\(\backslash\)f\$\ =\ drdzeta(alpha,i).\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00217}00217\ \textcolor{comment}{\ ///\ Evaluated\ at\ current\ time.}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00218}00218\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimpleSpineMesh}{dposition}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ }
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00218}\mbox{\hyperlink{classSinusoidalWall_a3ab79b227fd0bae3694737099c519346}{00218}}\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSinusoidalWall_a3ab79b227fd0bae3694737099c519346}{dposition}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{DenseMatrix<double>}}\ \&\mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}})\textcolor{keyword}{\ const}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00220}00220\ \textcolor{keyword}{\ \ }\{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00221}00221\ \ \ \ \textcolor{comment}{//\ Get\ parametres}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00222}00222\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00223}00223\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(2);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00224}00224\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(3);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00222}00222\ \ \ \ \textcolor{keywordtype}{double}\ A\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00223}00223\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(2);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00224}00224\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(3);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00225}00225\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{Lz}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00226}00226\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00227}00227\ \ \ \ \textcolor{comment}{//\ Tangent\ vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00228}00228\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,0)=1.0;}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00229}00229\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,1)=\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*\mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00229}00229\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,1)=\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*A*}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00230}00230\ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{cos}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00231}00231\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00232}00232\ }
@@ -238,19 +238,19 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00234}00234\ \textcolor{comment}{\ ///\ 2nd\ derivative\ of\ position\ Vector\ w.r.t.\ to\ coordinates:\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00235}00235\ \textcolor{comment}{\ ///\ \(\backslash\)f\$\ \(\backslash\)frac\{d\string^2R\_i\}\{d\ \(\backslash\)zeta\_\(\backslash\)alpha\ d\ \(\backslash\)zeta\_\(\backslash\)beta\}\(\backslash\)f\$\ =\ ddrdzeta(alpha,beta,i).\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00236}00236\ \textcolor{comment}{\ ///\ Evaluated\ at\ current\ time.}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00237}00237\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimpleSpineMesh}{d2position}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ }
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00237}\mbox{\hyperlink{classSinusoidalWall_a96bda32ccbca0aa16a5d7e43ed2376e9}{00237}}\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSinusoidalWall_a96bda32ccbca0aa16a5d7e43ed2376e9}{d2position}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{RankThreeTensor<double>}}\ \&\mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}})\textcolor{keyword}{\ const}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00239}00239\ \textcolor{keyword}{\ \ }\{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00240}00240\ \ \ \ \textcolor{comment}{//\ Get\ parametres}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00241}00241\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00242}00242\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(2);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00243}00243\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(3);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00241}00241\ \ \ \ \textcolor{keywordtype}{double}\ A\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00242}00242\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(2);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00243}00243\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(3);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00244}00244\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{Lz}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00245}00245\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00246}00246\ \ \ \ \textcolor{comment}{//\ Derivative\ of\ tangent\ vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00247}00247\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}}(0,0,0)=0.0;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00248}00248\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}}(0,0,1)=-\/\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00249}00249\ \ \ \ \ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/(\mbox{\hyperlink{classSimpleSpineMesh}{Lz}}*\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00249}00249\ \ \ \ \ A*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/(\mbox{\hyperlink{classSimpleSpineMesh}{Lz}}*\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00250}00250\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00251}00251\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00252}00252\ \textcolor{comment}{}}
@@ -259,47 +259,47 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00255}00255\ \textcolor{comment}{\ ///\ \(\backslash\)f\$\ \(\backslash\)frac\{dR\_i\}\{d\ \(\backslash\)zeta\_\(\backslash\)alpha\}\(\backslash\)f\$\ =\ drdzeta(alpha,i).\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00256}00256\ \textcolor{comment}{\ ///\ \(\backslash\)f\$\ \(\backslash\)frac\{d\string^2R\_i\}\{d\ \(\backslash\)zeta\_\(\backslash\)alpha\ d\ \(\backslash\)zeta\_\(\backslash\)beta\}\(\backslash\)f\$\ =\ ddrdzeta(alpha,beta,i).\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00257}00257\ \textcolor{comment}{\ ///\ Evaluated\ at\ current\ time.}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00258}00258\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimpleSpineMesh}{d2position}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{r}},}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00258}\mbox{\hyperlink{classSinusoidalWall_aa0910636dfb4aa6d14e1a6bd012da573}{00258}}\ \textcolor{comment}{}\ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSinusoidalWall_aa0910636dfb4aa6d14e1a6bd012da573}{d2position}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}},\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<double>}}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{r}},}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00259}00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{DenseMatrix<double>}}\ \&\mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}},}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00260}00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{RankThreeTensor<double>}}\ \&\mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}})\textcolor{keyword}{\ const}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00261}00261\ \textcolor{keyword}{\ \ }\{}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00262}00262\ \ \ \ \textcolor{comment}{//\ Get\ parametres}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00263}00263\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(0);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00264}00264\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(1);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00265}00265\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(2);}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00266}00266\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[0]-\/>value(3);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00263}00263\ \ \ \ \textcolor{keywordtype}{double}\ H\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(0);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00264}00264\ \ \ \ \textcolor{keywordtype}{double}\ A\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(1);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00265}00265\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(2);}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00266}00266\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}\ =\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[0]-\/>value(3);}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00267}00267\ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{Lz}}\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00268}00268\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00269}00269\ \ \ \ \textcolor{comment}{//\ Position\ Vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00270}00270\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[0]\ =\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0];}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00271}00271\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_af6e07423e22c0991084d9a2f43727805}{H}}\ +\ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00271}00271\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{r}}[1]\ =\ H\ +\ A*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00272}00272\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00273}00273\ \ \ \ \textcolor{comment}{//\ Tangent\ vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00274}00274\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,0)=1.0;}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00275}00275\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,1)=\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*\mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00275}00275\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{drdzeta}}(0,1)=\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*A*}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00276}00276\ \ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{cos}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00277}00277\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00278}00278\ \ \ \ \textcolor{comment}{//\ Derivative\ of\ tangent\ vector}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00279}00279\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}}(0,0,0)=0.0;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00280}00280\ \ \ \ \mbox{\hyperlink{classSimpleSpineMesh}{ddrdzeta}}(0,0,1)=-\/\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00281}00281\ \ \ \ \ \mbox{\hyperlink{namespaceGlobal__Physical__Variables_a4894f9a3a9cbf84f00d0719f2841e624}{A}}*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/(\mbox{\hyperlink{classSimpleSpineMesh}{Lz}}*\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00281}00281\ \ \ \ \ A*\mbox{\hyperlink{classSimpleSpineMesh}{sin}}(\mbox{\hyperlink{classSimpleSpineMesh_a69815e3a950e6e5ede2f85004796dadb}{MathematicalConstants::Pi}}*(\mbox{\hyperlink{classSimpleSpineMesh}{zeta}}[0]-\/\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}})/\mbox{\hyperlink{classSimpleSpineMesh}{Lz}})/(\mbox{\hyperlink{classSimpleSpineMesh}{Lz}}*\mbox{\hyperlink{classSimpleSpineMesh}{Lz}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00282}00282\ \ \ \}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00283}00283\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00284}00284\ \textcolor{comment}{\ ///\ How\ many\ items\ of\ Data\ does\ the\ shape\ of\ the\ object\ depend\ on?}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00285}00285\ \textcolor{comment}{}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{classSimpleSpineMesh}{ngeom\_data}}()\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}.size();\}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00285}\mbox{\hyperlink{classSinusoidalWall_ada343bc36f0d4dd1a0b79da62d10c33d}{00285}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{classSinusoidalWall_ada343bc36f0d4dd1a0b79da62d10c33d}{ngeom\_data}}()\textcolor{keyword}{\ const\ }\{\textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}.size();\}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00286}00286\ \ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00287}00287\ \textcolor{comment}{\ ///\ Return\ pointer\ to\ the\ j-\/th\ Data\ item\ that\ the\ object's\ }}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00288}00288\ \textcolor{comment}{\ ///\ shape\ depends\ on\ }}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00289}00289\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{Data}}*\ \mbox{\hyperlink{classSimpleSpineMesh}{geom\_data\_pt}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{j}})\ \{\textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}}[\mbox{\hyperlink{classSimpleSpineMesh}{j}}];\}}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00289}\mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{00289}}\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{Data}}*\ \mbox{\hyperlink{classSinusoidalWall_a03896cbfc0ccf84b9ce340fb3a713709}{geom\_data\_pt}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{unsigned}\&\ \mbox{\hyperlink{classSimpleSpineMesh}{j}})\ \{\textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}}[\mbox{\hyperlink{classSimpleSpineMesh}{j}}];\}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00290}00290\ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00291}00291\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00292}00292\ \textcolor{keyword}{private}:}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00293}00293\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00294}00294\ \textcolor{comment}{\ ///\ Vector\ of\ pointers\ to\ Data\ items\ that\ affects\ the\ object's\ shape}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00295}00295\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<Data*>}}\ \mbox{\hyperlink{classSimpleSpineMesh}{Geom\_data\_pt}};}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00295}\mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{00295}}\ \textcolor{comment}{}\ \mbox{\hyperlink{classSimpleSpineMesh}{Vector<Data*>}}\ \mbox{\hyperlink{classSinusoidalWall_a1d8226424f058dff0234e65a6e288a39}{Geom\_data\_pt}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00296}00296\ \textcolor{comment}{}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00297}00297\ \textcolor{comment}{\ ///\ Do\ I\ need\ to\ clean\ up?}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00298}00298\ \textcolor{comment}{}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSimpleSpineMesh}{Must\_clean\_up}};}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00298}\mbox{\hyperlink{classSinusoidalWall_ad89b819030680f489135376a8abc9f05}{00298}}\ \textcolor{comment}{}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSinusoidalWall_ad89b819030680f489135376a8abc9f05}{Must\_clean\_up}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00299}00299\ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00300}00300\ \};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00301}00301\ \textcolor{comment}{}}
@@ -389,7 +389,7 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00385}00385\ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00386}00386\ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}}+\mbox{\hyperlink{classSimpleSpineMesh}{Lx1}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00387}00387\ \ GeomObject*\ \mbox{\hyperlink{classSimpleSpineMesh}{UpperWall}}\ =\ }
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00388}00388\ \ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00388}00388\ \ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSinusoidalWall}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00389}00389\ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00390}00390\ \ \textcolor{comment}{//\ Build\ and\ assign\ mesh\ -\/-\/\ pass\ pointer\ to\ geometric\ object}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00391}00391\ \ \textcolor{comment}{//\ that\ represents\ the\ sinusoidal\ bump\ on\ the\ upper\ wall}}
@@ -592,7 +592,7 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00588}00588\ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00589}00589\ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}}=\mbox{\hyperlink{classSimpleSpineMesh}{Lx0}}+\mbox{\hyperlink{classSimpleSpineMesh}{Lx1}};}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00590}00590\ \ GeomObject*\ \mbox{\hyperlink{classSimpleSpineMesh}{UpperWall}}\ =\ }
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00591}00591\ \ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00591}00591\ \ \ \textcolor{keyword}{new}\ \mbox{\hyperlink{classSinusoidalWall}{SinusoidalWall}}(Ly,\mbox{\hyperlink{classSimpleSpineMesh}{amplitude\_upper}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_min}},\mbox{\hyperlink{classSimpleSpineMesh}{zeta\_max}});}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00592}00592\ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00593}00593\ \ \textcolor{comment}{//\ Build\ and\ assign\ mesh}}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00594}00594\ \ \mbox{\hyperlink{classSimpleSpineMesh}{ChannelSpineMesh<SpineElement<QTaylorHoodElement<2>}}\ >\ >*\ mesh\_pt\ =}
@@ -604,7 +604,7 @@
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00600}00600\ \ mesh\_pt-\/>node\_update();}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00601}00601\ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00602}00602\ \ \textcolor{comment}{//\ Change\ the\ amplitude}}
-\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00603}00603\ \ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classSimpleSpineMesh}{SinusoidalWall}}*\textcolor{keyword}{>}(mesh\_pt-\/>wall\_pt())-\/>\mbox{\hyperlink{classSimpleSpineMesh}{amplitude}}()=0.5;}
+\DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00603}00603\ \ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classSinusoidalWall}{SinusoidalWall}}*\textcolor{keyword}{>}(mesh\_pt-\/>wall\_pt())-\/>amplitude()=0.5;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00604}00604\ \ }
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00605}00605\ \ \textcolor{keywordtype}{unsigned}\ \mbox{\hyperlink{classSimpleSpineMesh}{count}}=0;}
 \DoxyCodeLine{\Hypertarget{spine__channel_8cc_source_l00606}00606\ \ \mbox{\hyperlink{classSimpleSpineMesh}{ofstream}}\ \mbox{\hyperlink{classSimpleSpineMesh}{some\_file}};}

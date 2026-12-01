@@ -526,11 +526,11 @@ The (global) linear finite-element shape functions in 1D. </div></div>
  The coefficients <img class="formulaInl" alt="$V_j$" src="form_154.png" width="11" height="14"/> in an expansion of the form </p><p class="formulaDsp">
 <img class="formulaDsp" alt="\[ \tilde{v}(x) = \sum_{j=1}^{N} V_j \ \psi_j(x)\]" src="form_155.png" width="106" height="40"/>
 </p>
-<p> have a straightforward interpretation: <img class="formulaInl" alt="$V_j$" src="form_154.png" width="11" height="14"/> is the value of the function <img class="formulaInl" alt="$ v(x) $" src="form_156.png" width="24" height="14"/> at node <img class="formulaInl" alt="$ j $" src="form_157.png" width="6" height="11"/>. The global shape functions vary linearly between the nodes, and so <img class="formulaInl" alt="$ \tilde{v}(x) $" src="form_158.png" width="24" height="14"/> provides piecewise linear interpolation between the &lsquo;nodal values&rsquo; <img class="formulaInl" alt="$V_j$" src="form_154.png" width="11" height="14"/>.</p>
+<p> have a straightforward interpretation: <img class="formulaInl" alt="$V_j$" src="form_154.png" width="11" height="14"/> is the value of the function <img class="formulaInl" alt="$ v(x) $" src="form_156.png" width="24" height="14"/> at node <img class="formulaInl" alt="$ j $" src="form_157.png" width="6" height="11"/>. The global shape functions vary linearly between the nodes, and so <img class="formulaInl" alt="$ \tilde{v}(x) $" src="form_158.png" width="24" height="14"/> provides piecewise linear interpolation between the "nodal values" <img class="formulaInl" alt="$V_j$" src="form_154.png" width="11" height="14"/>.</p>
 <div class="image">
 <img src="fe_is_interpolant.gif" alt=""/>
 <div class="caption">
-The superposition of the (global) linear finite-element shape functions provides a piecewise linear interpolation between the `nodal values'. </div></div>
+The superposition of the (global) linear finite-element shape functions provides a piecewise linear interpolation between the nodal values. </div></div>
  <p>Why are these shape functions useful in the Galerkin method? Consider the requirements listed at the beginning of this section:</p><ol type="1">
 <li>It is easy to construct a function <img class="formulaInl" alt="$ u_p(x) $" src="form_159.png" width="30" height="14"/> that satisfies the essential boundary conditions by choosing <p class="formulaDsp">
 <img class="formulaDsp" alt="\[ u_p(x) = g_0 \psi_1(x) +  g_1 \psi_N(x), \]" src="form_160.png" width="153" height="14"/>
@@ -674,11 +674,7 @@ Improved book-keeping: distinguishing between equations and nodes.</h2>
 <p> We now re-formulate algorithm 2 as follows (the revised parts of the algorithm are enclosed in boxes):</p>
 <center> <b> Algorithm 3: Finite Element solution of problem P1 </b> </center><p> <br  />
  <b> Phase 1: Setup</b></p><ul>
-<li>Discretise the domain with <img class="formulaInl" alt="$ N $" src="form_176.png" width="11" height="10"/> nodes which are located at <img class="formulaInl" alt="$ X_j, \ j=1,...,N$" src="form_206.png" width="88" height="14"/>, and choose the order of the global shape functions <img class="formulaInl" alt="$ \psi_j(x).$" src="form_207.png" width="34" height="14"/> <table border="0">
-<tr>
-<td bgcolor="cornsilk"></td></tr>
-</table>
-</li>
+<li>Discretise the domain with <img class="formulaInl" alt="$ N $" src="form_176.png" width="11" height="10"/> nodes which are located at <img class="formulaInl" alt="$ X_j, \ j=1,...,N$" src="form_206.png" width="88" height="14"/>, and choose the order of the global shape functions <img class="formulaInl" alt="$ \psi_j(x).$" src="form_207.png" width="34" height="14"/></li>
 <li>Initialise the total number of unknowns, <img class="formulaInl" alt="$M=0.$" src="form_208.png" width="39" height="10"/></li>
 <li>Loop over all nodes <img class="formulaInl" alt="$ j=1,...,N $" src="form_209.png" width="63" height="13"/>:<ul>
 <li>If node j lies on the boundary:<ul>
@@ -720,9 +716,7 @@ Improved book-keeping: distinguishing between equations and nodes.</h2>
 </li>
 </ul>
 <p><b> Phase 2: Solution </b> <br  />
-</p><table border="0">
-<tr>
-<td bgcolor="cornsilk"><ul>
+</p><ul>
 <li>Loop over all nodes <img class="formulaInl" alt="$ k=1,...,N$" src="form_218.png" width="63" height="13"/>:<ul>
 <li>Determine the equation number: <img class="formulaInl" alt="$ {\cal E}(k) $" src="form_219.png" width="25" height="14"/></li>
 <li>If <img class="formulaInl" alt="$ {\cal E}(k) \ne -1 $" src="form_220.png" width="58" height="14"/>:  <p class="formulaDsp">
@@ -748,8 +742,6 @@ Improved book-keeping: distinguishing between equations and nodes.</h2>
 </ul>
 </li>
 </ul>
-</td></tr>
-</table>
 <ul>
 <li>Solve the <img class="formulaInl" alt="$ M \times M$" src="form_226.png" width="41" height="10"/> linear system  <p class="formulaDsp">
 <img class="formulaDsp" alt="\[ \sum_{j=1}^{M}  J_{kj} \ y_j = - r_k 
@@ -757,9 +749,7 @@ Improved book-keeping: distinguishing between equations and nodes.</h2>
 </p>
  for <img class="formulaInl" alt="$ y_k \ (k=1,...,M)$" src="form_228.png" width="91" height="14"/>.</li>
 </ul>
-<table border="0">
-<tr>
-<td bgcolor="cornsilk"><ul>
+<ul>
 <li>Loop over all nodes <img class="formulaInl" alt="$ j=1,...,N$" src="form_222.png" width="63" height="13"/>:<ul>
 <li>Determine the equation number: <img class="formulaInl" alt="$ {\cal E}(j) $" src="form_223.png" width="24" height="14"/></li>
 <li>If <img class="formulaInl" alt="$ {\cal E}(j) \ne -1 $" src="form_224.png" width="56" height="14"/>:</li>
@@ -769,11 +759,7 @@ Improved book-keeping: distinguishing between equations and nodes.</h2>
 </li>
 </ul>
 . <br  />
-   </li>
-</ul>
-</td></tr>
-</table>
-<ul>
+</li>
 <li>P1 is a linear problem, so <img class="formulaInl" alt="$ U_j  \ (j=1,...,N) $" src="form_230.png" width="89" height="14"/> is the exact solution. For nonlinear problems, we would have to continue the <a class="el" href="index.html#Newton">Newton</a> iteration until the residuals <img class="formulaInl" alt="$r_k \ (k=1,...,M) $" src="form_231.png" width="90" height="14"/> were sufficiently small.</li>
 </ul>
 <p><b> Phase 3: Postprocessing (document the solution)</b></p><ul>
@@ -1607,9 +1593,7 @@ An object-oriented implementation</h1>
 </li>
 </ul>
 <p>Here is an overview of overall data structure, as required by the Poisson problems described above. The complete data structure implemented in <code>oomph-lib</code> contains numerous extensions to permit the solution of time-dependent problems, problems with many nodal values, problems in deforming domains, adaptive mesh refinement and many other features. A complete description of <a href="../../the_data_structure/html/index.html">the data structure </a> is given elsewhere.</p>
-<center> <table bgcolor="pink">
-<tr>
-<td><center> <table bgcolor="cornsilk">
+<center> <center> <table bgcolor="cornsilk">
 <tr>
 <td><center> <b>Data:</b> </center><ul>
 <li>Stores and provides access to:<ul>
@@ -1625,7 +1609,7 @@ An object-oriented implementation</h1>
 </ul>
 </td></tr>
 </table>
-<table bgcolor="cornsilk">
+</center> <center> <table bgcolor="cornsilk">
 <tr>
 <td><center> <b>Node:</b> <br  />
 [derived from <b>Data</b>] </center><ul>
@@ -1637,11 +1621,7 @@ An object-oriented implementation</h1>
 </ul>
 </td></tr>
 </table>
-</center></td></tr>
-</table>
-</center><center><table bgcolor="pink">
-<tr>
-<td><center> <table bgcolor="cornsilk">
+</center> </center><center> <center> <table bgcolor="cornsilk">
 <tr>
 <td><center> <b>GeneralisedElement:</b> </center><ul>
 <li>Stores and provides access to:<ul>
@@ -1732,18 +1712,14 @@ An object-oriented implementation</h1>
 <li>Implements functions that:<ul>
 <li>specify the number of nodal values etc. to be stored at each <code>Node</code>; this implements the virtual functions <br  />
  [V4] defined in <code>FiniteElement</code>.</li>
-<li>provide any additional functionality that might be required at the <b>Specific</b> <b>Element</b> level. </li>
+<li>provide any additional functionality that might be required at the <b>Specific</b> <b>Element</b> level.   </li>
 </ul>
 </li>
 </ul>
 </td></tr>
 </table>
-</center></td></tr>
-</table>
-</center> <center> </center><p><b>Note:</b> The subdivision into classes that define the element geometry and the specific equations to be solved is often useful but not compulsory. It is possible (and in some cases probably preferable) to provide the complete implementation for a specific element in a single class. Furthermore, not all elements in <code>oomph-lib</code> need to be <code>FiniteElements</code>. It is possible to formulate fully functional GeneralisedElements. Such elements are often used to formulate discrete constraints or boundary conditions.</p>
-<center> <table bgcolor="pink">
-<tr>
-<td><center> <table bgcolor="cornsilk">
+</center> </center><p><b>Note:</b> The subdivision into classes that define the element geometry and the specific equations to be solved is often useful but not compulsory. It is possible (and in some cases probably preferable) to provide the complete implementation for a specific element in a single class. Furthermore, not all elements in <code>oomph-lib</code> need to be <code>FiniteElements</code>. It is possible to formulate fully functional GeneralisedElements. Such elements are often used to formulate discrete constraints or boundary conditions.</p>
+<center> <center> <table bgcolor="cornsilk">
 <tr>
 <td><center> <b>Mesh:</b> </center><ul>
 <li>Stores and provides access to:<ul>
@@ -1775,11 +1751,7 @@ An object-oriented implementation</h1>
 </ul>
 </td></tr>
 </table>
-</center>   </td></tr>
-</table>
-</center><center> <table bgcolor="pink">
-<tr>
-<td><center> <table bgcolor="cornsilk">
+</center> </center><center> <center> <table bgcolor="cornsilk">
 <tr>
 <td><center> <b>Problem:</b> </center><ul>
 <li>Stores and provides access to:<ul>
@@ -1821,9 +1793,7 @@ An object-oriented implementation</h1>
 </ul>
 </td></tr>
 </table>
-</center>   </td></tr>
-</table>
-</center><hr  />
+</center> </center><hr  />
  <hr  />
 <hr  />
  <hr  />
@@ -1859,7 +1829,7 @@ PDF file</h1>
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:58:01
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:22:13
         </div>
       </div>
     </footer>

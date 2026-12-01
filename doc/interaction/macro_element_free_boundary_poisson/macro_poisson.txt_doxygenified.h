@@ -174,8 +174,8 @@ domain "heights". This animation was produced with the
 Poisson solver discussed in an earlier example</A>. 
 
 
-\image html elastic_fish.gif "Spatially adaptive solution of Poisson's equation in a fish-shaped domain for various `widths' of the domain. " 
-\image latex elastic_fish.eps "Spatially adaptive solution of Poisson's equation in a fish-shaped domain for various `widths' of the domain. " width=0.75\textwidth
+\image html elastic_fish.gif "Spatially adaptive solution of Poisson's equation in a fish-shaped domain for various widths of the domain. " 
+\image latex elastic_fish.eps "Spatially adaptive solution of Poisson's equation in a fish-shaped domain for various widths of the domain. " width=0.75\textwidth
  
 
 An increase in the height of the domain increases the amplitude of the 
@@ -187,8 +187,8 @@ the solution of the coupled problem should be (and indeed is) located
 at the intersection of the  curve \f$ u_{ctrl}(Y_c) \f$ with the diagonal,
 \f$ u_{ctrl} = Y_c \f$, shown by the dashed blue line.
 
-\image html trace.gif "Solution of Poisson's equation at a control node as a function of the `height' of the domain. " 
-\image latex trace.eps "Solution of Poisson's equation at a control node as a function of the `height' of the domain. " width=0.75\textwidth
+\image html trace.gif "Solution of Poisson's equation at a control node as a function of the height of the domain. " 
+\image latex trace.eps "Solution of Poisson's equation at a control node as a function of the height of the domain. " width=0.75\textwidth
  
 <HR>   
 <HR>
@@ -393,7 +393,7 @@ can be found in the paper
 . 
 and in this talk:
 - Heil, M. & Hazel, A. L.  "An object-oriented approach to the 
-  evaluation of the `shape derivatives' in monolithic fluid-structure 
+  evaluation of the "shape derivatives" in monolithic fluid-structure
   interaction solvers". 7th World Congress on Computational Mechanics,
   LA, July 2006.
   <A HREF="http://www.maths.man.ac.uk/~mheil/oomph_lib_additional_material/LA_talk_2006/LA_talk.pdf">(pdf)</A>.

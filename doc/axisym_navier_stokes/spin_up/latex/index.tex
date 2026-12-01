@@ -91,7 +91,7 @@ The components of the dimensional stress tensor $ \tau_{ij}^* $ are defined as\+
 \tau_{z \theta}^* = \mu \Gamma \frac{\partial u_{\theta}^*}{\partial z^*}.
 \] \end{center} 
 
-We note that taking $ \Gamma=1 $ corresponds to using the stress-\/divergence form of the viscous term in the Navier--Stokes equations, which is the form that {\ttfamily oomph-\/lib} uses by default. We can, however, recover the `standard' form by setting $ \Gamma=0 $.
+We note that taking $ \Gamma=1 $ corresponds to using the stress-\/divergence form of the viscous term in the Navier--Stokes equations, which is the form that {\ttfamily oomph-\/lib} uses by default. We can, however, recover the "{}standard"{} form by setting $ \Gamma=0 $.
 
 We non-\/dimensionalise the equations, using problem-\/specific reference quantities for the velocity, $ {\cal U},$ length, $ {\cal L},
 $ and time, ${\cal T},$ and scale the constant body force vector on the gravitational acceleration, $ g, $ so that \begin{center}  \[
@@ -224,13 +224,13 @@ By default the radial, axial and azimuthal components are stored as the first, s
 \hypertarget{index_example}{}\doxysection{\texorpdfstring{The example problem}{The example problem}}\label{index_example}
 The solution of the axisymmetric Navier--Stokes equations will be illustrated using the example of a spin-\/up problem. We consider a sealed cylindrical container of radius $ R $ and height $ H $, filled with a fluid of density $ \rho $ and dynamic viscosity $
 \mu $. Both the fluid and the cylinder are initially at rest, and at time $ t=0 $ the cylinder immediately begins to rotate about its vertical axis of symmetry with a constant angular velocity $ \Omega
-$. Initially, the bulk of the fluid remains stationary, with the exception of the regions next to the solid boundaries. The fluid near the top and bottom `lids' is moving faster than that along the bulk of the cylinder, and gets driven radially outward. It is replaced by fluid from the interior, setting up secondary flows in the $ r $-\/ $ z
+$. Initially, the bulk of the fluid remains stationary, with the exception of the regions next to the solid boundaries. The fluid near the top and bottom "{}lids"{} is moving faster than that along the bulk of the cylinder, and gets driven radially outward. It is replaced by fluid from the interior, setting up secondary flows in the $ r $-\/ $ z
 $ plane, until eventually the entire fluid is moving in solid body rotation with the cylinder.
 
  
 \begin{DoxyImage}
 \includegraphics[width=0.3\textwidth]{spin_up_diagram}
-\doxyfigcaption{Sketch of the problem. The red \`{}slice\textquotesingle{} represents the domain in which the axisymmetric Navier-\/-\/\+Stokes equations will be solved. }
+\doxyfigcaption{Sketch of the problem. The red slice represents the domain in which the axisymmetric Navier-\/-\/\+Stokes equations will be solved. }
 \end{DoxyImage}
 
 

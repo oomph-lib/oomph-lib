@@ -1042,7 +1042,7 @@ The function {\ttfamily doc\+\_\+solution(...)} documents the results. We output
  
 \begin{DoxyImage}
 \includegraphics[width=0.75\textwidth]{front_and_back}
-\doxyfigcaption{Elements near the \`{}front\textquotesingle{} (red) and \`{}back\textquotesingle{} (green) of the leaflet and the outer unit normal on the leaflet. }
+\doxyfigcaption{Elements near the front (red) and back (green) of the leaflet and the outer unit normal on the leaflet. }
 \end{DoxyImage}
  The red and green elements are the fluid elements adjacent to the fluid mesh boundaries 4 and 5 (i.\+e. the "{}front"{} and "{}back"{} of the leaflet), respectively. The normal vectors (shown in blue) point towards the upstream end of the channel so they point {\itshape away} {\itshape from} (rather than {\itshape into}) the fluid that is adjacent to the "{}front"{} (the red region). This is why we set {\ttfamily FSIHermite\+Beam\+Element\+::normal\+\_\+points\+\_\+into\+\_\+fluid()=false} (Admittedly, we used the former method to get this right and only documented the proper way to do it when writing this tutorial...) ~\newline
 ~\newline

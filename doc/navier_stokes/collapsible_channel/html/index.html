@@ -244,26 +244,27 @@ The moving wall</h1>
 <div class="line"><span class="comment">///   + A</span></div>
 <div class="line"><span class="comment">///   \left(</span></div>
 <div class="line"><span class="comment">///   \begin{array}{l}</span></div>
-<div class="line"><span class="comment">///   - B \sin\left(\frac{2\pi}{L_{collapsible}}\zeta\right) \\ \left(</span></div>
-<div class="line"><span class="comment">///   \frac{2}{L_{collapsible}}\right)^2 \zeta \ (L-\zeta)</span></div>
+<div class="line"><span class="comment">///   - B \sin\left(\frac{2\pi}{L_{collapsible}}\zeta\right) \\</span></div>
+<div class="line"><span class="comment">///   \left(\frac{2}{L_{collapsible}}\right)^2 \zeta \ (L-\zeta)</span></div>
 <div class="line"><span class="comment">///   \end{array}</span></div>
 <div class="line"><span class="comment">///   \right)   </span></div>
 <div class="line"><span class="comment">///   \ \sin\left(\frac{2\pi t}{T}\right)</span></div>
 <div class="line"><span class="comment">///   \ {\cal R}(t)</span></div>
-<div class="line"><span class="comment">///  \f]</span></div>
+<div class="line"><span class="comment">/// \f]</span></div>
 <div class="line"><span class="comment">/// The parameter \f$ B \f$ is zero by default. If it is set to a nonzero</span></div>
 <div class="line"><span class="comment">/// value, the material particles on the wall also perform some </span></div>
-<div class="line"><span class="comment">/// horizontal motion. The &quot;ramp&quot; function </span></div>
+<div class="line"><span class="comment">/// horizontal motion. The &quot;ramp&quot; function</span></div>
 <div class="line"><span class="comment">/// \f[ </span></div>
 <div class="line"><span class="comment">/// {\cal R}(t) =  \left\{ </span></div>
 <div class="line"><span class="comment">/// \begin{array}{ll}  </span></div>
-<div class="line"><span class="comment">/// \frac{1}{2}(1-\cos(\pi t/T)) &amp; \mbox{for $t&lt;T$} \\ 1 &amp; \mbox{for $t \ge T$}</span></div>
+<div class="line"><span class="comment">/// \frac{1}{2}(1-\cos(\pi t/T)) &amp; \mbox{for } t&lt;T \\</span></div>
+<div class="line"><span class="comment">/// 1 &amp; \mbox{for } t \ge T</span></div>
 <div class="line"><span class="comment">/// \end{array} </span></div>
 <div class="line"><span class="comment">/// \right.</span></div>
 <div class="line"><span class="comment">/// \f]</span></div>
 <div class="line"><span class="comment">/// provides a &quot;smooth&quot; startup of the oscillation. </span></div>
 <div class="line"><span class="comment"></span><span class="comment">//=========================================================================</span></div>
-<div class="line"><span class="keyword">class </span>OscillatingWall : <span class="keyword">public</span> GeomObject</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_class" href="classOscillatingWall.html">OscillatingWall</a> : <span class="keyword">public</span> GeomObject</div>
 <div class="line">{</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">public</span>:</div>
@@ -272,20 +273,31 @@ The moving wall</h1>
 <div class="line"><span class="comment"> /// one Lagrangian coordinate. Arguments: height at ends, x-coordinate of </span></div>
 <div class="line"><span class="comment"> /// left end, length, amplitude of deflection, period of oscillation, and</span></div>
 <div class="line"><span class="comment"> /// pointer to time object</span></div>
-<div class="line"><span class="comment"></span> OscillatingWall(<span class="keyword">const</span> <span class="keywordtype">double</span>&amp; h, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; x_left, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; l, </div>
-<div class="line">                 <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; a, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; period, Time* time_pt) : </div>
-<div class="line">  GeomObject(1,2), H(h), Length(l), X_left(x_left), A(a), B(0.0), T(period), </div>
-<div class="line">  Time_pt(time_pt) </div>
+<div class="line"><span class="comment"></span> <a class="code hl_class" href="classOscillatingWall.html">OscillatingWall</a>(<span class="keyword">const</span> <span class="keywordtype">double</span>&amp; h, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; x_left, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; l, </div>
+<div class="line">                 <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; a, <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; <a class="code hl_function" href="classOscillatingWall.html#ad4c07e6733140bf7ddd14708e9c51034">period</a>, Time* time_pt) : </div>
+<div class="line">  GeomObject(1,2), <a class="code hl_variable" href="classOscillatingWall.html#aa587e944cac9e501e6d3323731145b95">H</a>(h), <a class="code hl_variable" href="classOscillatingWall.html#ac5e2ad6d5ef2992ba9295118787190e6">Length</a>(l), <a class="code hl_variable" href="classOscillatingWall.html#a71a60ee3294746875a24aeeffb38f7ec">X_left</a>(x_left), <a class="code hl_variable" href="classOscillatingWall.html#ac22b6ac70a42850ddbe2e9c4c16f4664">A</a>(a), <a class="code hl_variable" href="classOscillatingWall.html#a9db810649987a2011c7fe14d10b98b9a">B</a>(0.0), <a class="code hl_variable" href="classOscillatingWall.html#af33b31988c823d33a3b147281ec94599">T</a>(<a class="code hl_function" href="classOscillatingWall.html#ad4c07e6733140bf7ddd14708e9c51034">period</a>), </div>
+<div class="line">  <a class="code hl_variable" href="classOscillatingWall.html#a9c4bea6ec6e80ba23139cd5a1d4d25d5">Time_pt</a>(time_pt) </div>
 <div class="line">  {}</div>
 <div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Destructor:  Empty</span></div>
-<div class="line"><span class="comment"></span> ~OscillatingWall(){}</div>
+<div class="line"><span class="comment"></span> <a class="code hl_function" href="classOscillatingWall.html#adc35b40bdd733a244d6399d91fa20ade">~OscillatingWall</a>(){}</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/// Access function to the amplitude</span></div>
-<div class="line"><span class="comment"></span> <span class="keywordtype">double</span>&amp; amplitude(){<span class="keywordflow">return</span> A;}</div>
+<div class="line"><span class="comment"></span> <span class="keywordtype">double</span>&amp; <a class="code hl_function" href="classOscillatingWall.html#a2a899a4e18f52d50369cd825a341107f">amplitude</a>(){<span class="keywordflow">return</span> <a class="code hl_variable" href="classOscillatingWall.html#ac22b6ac70a42850ddbe2e9c4c16f4664">A</a>;}</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment">/// Access function to the period</span></div>
-<div class="line"><span class="comment"></span> <span class="keywordtype">double</span>&amp; period(){<span class="keywordflow">return</span> T;}</div>
+<div class="line"><span class="comment"></span> <span class="keywordtype">double</span>&amp; <a class="code hl_function" href="classOscillatingWall.html#ad4c07e6733140bf7ddd14708e9c51034">period</a>(){<span class="keywordflow">return</span> <a class="code hl_variable" href="classOscillatingWall.html#af33b31988c823d33a3b147281ec94599">T</a>;}</div>
+<div class="ttc" id="aclassOscillatingWall_html"><div class="ttname"><a href="classOscillatingWall.html">OscillatingWall</a></div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00117">collapsible_channel.cc:118</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_a2a899a4e18f52d50369cd825a341107f"><div class="ttname"><a href="classOscillatingWall.html#a2a899a4e18f52d50369cd825a341107f">OscillatingWall::amplitude</a></div><div class="ttdeci">double &amp; amplitude()</div><div class="ttdoc">Access function to the amplitude.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00136">collapsible_channel.cc:136</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_a71a60ee3294746875a24aeeffb38f7ec"><div class="ttname"><a href="classOscillatingWall.html#a71a60ee3294746875a24aeeffb38f7ec">OscillatingWall::X_left</a></div><div class="ttdeci">double X_left</div><div class="ttdoc">x-coordinate of left end</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00184">collapsible_channel.cc:184</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_a9c4bea6ec6e80ba23139cd5a1d4d25d5"><div class="ttname"><a href="classOscillatingWall.html#a9c4bea6ec6e80ba23139cd5a1d4d25d5">OscillatingWall::Time_pt</a></div><div class="ttdeci">Time * Time_pt</div><div class="ttdoc">Pointer to the global time object.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00196">collapsible_channel.cc:196</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_a9db810649987a2011c7fe14d10b98b9a"><div class="ttname"><a href="classOscillatingWall.html#a9db810649987a2011c7fe14d10b98b9a">OscillatingWall::B</a></div><div class="ttdeci">double B</div><div class="ttdoc">Relative amplitude of horizontal wall motion.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00190">collapsible_channel.cc:190</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_aa587e944cac9e501e6d3323731145b95"><div class="ttname"><a href="classOscillatingWall.html#aa587e944cac9e501e6d3323731145b95">OscillatingWall::H</a></div><div class="ttdeci">double H</div><div class="ttdoc">Height at ends.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00178">collapsible_channel.cc:178</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_ac22b6ac70a42850ddbe2e9c4c16f4664"><div class="ttname"><a href="classOscillatingWall.html#ac22b6ac70a42850ddbe2e9c4c16f4664">OscillatingWall::A</a></div><div class="ttdeci">double A</div><div class="ttdoc">Amplitude of oscillation.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00187">collapsible_channel.cc:187</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_ac5e2ad6d5ef2992ba9295118787190e6"><div class="ttname"><a href="classOscillatingWall.html#ac5e2ad6d5ef2992ba9295118787190e6">OscillatingWall::Length</a></div><div class="ttdeci">double Length</div><div class="ttdoc">Length.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00181">collapsible_channel.cc:181</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_ad4c07e6733140bf7ddd14708e9c51034"><div class="ttname"><a href="classOscillatingWall.html#ad4c07e6733140bf7ddd14708e9c51034">OscillatingWall::period</a></div><div class="ttdeci">double &amp; period()</div><div class="ttdoc">Access function to the period.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00139">collapsible_channel.cc:139</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_adc35b40bdd733a244d6399d91fa20ade"><div class="ttname"><a href="classOscillatingWall.html#adc35b40bdd733a244d6399d91fa20ade">OscillatingWall::~OscillatingWall</a></div><div class="ttdeci">~OscillatingWall()</div><div class="ttdoc">Destructor: Empty.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00133">collapsible_channel.cc:133</a></div></div>
+<div class="ttc" id="aclassOscillatingWall_html_af33b31988c823d33a3b147281ec94599"><div class="ttname"><a href="classOscillatingWall.html#af33b31988c823d33a3b147281ec94599">OscillatingWall::T</a></div><div class="ttdeci">double T</div><div class="ttdoc">Period of the oscillations.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00193">collapsible_channel.cc:193</a></div></div>
 </div><!-- fragment --><p> Since the <code>GeomObject</code> represents a moving (i.e. time-dependent) boundary, we implement both versions of the <code>GeomObject::position(...)</code> function: The "unsteady" version computes the position vector at the <code>t</code> -th previous timestep.</p>
 <div class="fragment"><div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment"> /// Position vector at Lagrangian coordinate zeta </span></div>
@@ -348,7 +360,7 @@ The moving wall</h1>
 <div class="line"><span class="comment"></span> Time* Time_pt;</div>
 <div class="line"> </div>
 <div class="line">}; <span class="comment">// end of oscillating wall</span></div>
-</div><!-- fragment --><p> [<b>Note:</b> We note that the <code>OscillatingWall</code> class allows the wall shape to be slightly more complicated than required by (5). If the parameter <code>B</code> is set to a non-zero value, the material points on the wall also undergo some horizontal displacement. We will use this capability in one of the exercises in section <a class="el" href="index.html#comments">Comments and Exercises</a>.]</p>
+</div><!-- fragment --><p> [<b>Note:</b> We note that the <code><a class="el" href="classOscillatingWall.html">OscillatingWall</a></code> class allows the wall shape to be slightly more complicated than required by (5). If the parameter <code>B</code> is set to a non-zero value, the material points on the wall also undergo some horizontal displacement. We will use this capability in one of the exercises in section <a class="el" href="index.html#comments">Comments and Exercises</a>.]</p>
 <hr  />
  <hr  />
  <h1><a class="anchor" id="variables"></a>
@@ -357,16 +369,20 @@ Namespace for the "global" physical variables</h1>
  <div class="fragment"><div class="line"><span class="comment">//====start_of_Global_Physical_Variables================</span></div>
 <div class="line"><span class="comment">/// Namespace for phyical parameters</span></div>
 <div class="line"><span class="comment">//======================================================</span></div>
-<div class="line"><span class="keyword">namespace </span>Global_Physical_Variables</div>
+<div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceGlobal__Physical__Variables.html">Global_Physical_Variables</a></div>
 <div class="line">{<span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Reynolds number</span></div>
-<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> Re=50.0;</div>
+<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#ab814e627d2eb5bc50318879d19ab16b9">Re</a>=50.0;</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment"> /// Womersley = Reynolds times Strouhal</span></div>
-<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> ReSt=50.0;</div>
+<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#a085ee4bf968ffdd01a41b8c41864f907">ReSt</a>=50.0;</div>
 <div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Default pressure on the left boundary</span></div>
-<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> P_up=0.0;</div>
+<div class="line"><span class="comment"></span> <span class="keywordtype">double</span> <a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#ae1a493695b7f4619af32f405b0b28861">P_up</a>=0.0;</div>
+<div class="ttc" id="anamespaceGlobal__Physical__Variables_html"><div class="ttname"><a href="namespaceGlobal__Physical__Variables.html">Global_Physical_Variables</a></div><div class="ttdoc">Namespace for phyical parameters.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00206">collapsible_channel.cc:207</a></div></div>
+<div class="ttc" id="anamespaceGlobal__Physical__Variables_html_a085ee4bf968ffdd01a41b8c41864f907"><div class="ttname"><a href="namespaceGlobal__Physical__Variables.html#a085ee4bf968ffdd01a41b8c41864f907">Global_Physical_Variables::ReSt</a></div><div class="ttdeci">double ReSt</div><div class="ttdoc">Womersley = Reynolds times Strouhal.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00212">collapsible_channel.cc:212</a></div></div>
+<div class="ttc" id="anamespaceGlobal__Physical__Variables_html_ab814e627d2eb5bc50318879d19ab16b9"><div class="ttname"><a href="namespaceGlobal__Physical__Variables.html#ab814e627d2eb5bc50318879d19ab16b9">Global_Physical_Variables::Re</a></div><div class="ttdeci">double Re</div><div class="ttdoc">Reynolds number.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00209">collapsible_channel.cc:209</a></div></div>
+<div class="ttc" id="anamespaceGlobal__Physical__Variables_html_ae1a493695b7f4619af32f405b0b28861"><div class="ttname"><a href="namespaceGlobal__Physical__Variables.html#ae1a493695b7f4619af32f405b0b28861">Global_Physical_Variables::P_up</a></div><div class="ttdeci">double P_up</div><div class="ttdoc">Default pressure on the left boundary.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00215">collapsible_channel.cc:215</a></div></div>
 </div><!-- fragment --><p> We also implement the function that defines the prescribed (axial) traction at the inflow boundary.</p>
 <div class="fragment"><div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment"> /// Traction required at the left boundary</span></div>
@@ -393,7 +409,7 @@ The driver code</h1>
 <div class="line"><span class="comment">/// indicates validation run with coarse resolution and small number of</span></div>
 <div class="line"><span class="comment">/// timesteps.</span></div>
 <div class="line"><span class="comment"></span><span class="comment">//=============================================================================</span></div>
-<div class="line"><span class="keywordtype">int</span> main(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>* argv[])</div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="collapsible__channel_8cc.html#a0ddf1224851353fc92bfbff6f499fa97">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span>* argv[])</div>
 <div class="line">{</div>
 <div class="line"> </div>
 <div class="line"> <span class="comment">// Store command line arguments</span></div>
@@ -423,11 +439,12 @@ The driver code</h1>
 <div class="line">  </div>
 <div class="line"> <span class="comment">// Period of oscillation</span></div>
 <div class="line"> <span class="keywordtype">double</span> period=0.45;</div>
+<div class="ttc" id="acollapsible__channel_8cc_html_a0ddf1224851353fc92bfbff6f499fa97"><div class="ttname"><a href="collapsible__channel_8cc.html#a0ddf1224851353fc92bfbff6f499fa97">main</a></div><div class="ttdeci">int main(int argc, char *argv[])</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00773">collapsible_channel.cc:773</a></div></div>
 </div><!-- fragment --><p> We set the (non-dimensional) upstream pressure to <img class="formulaInl" alt="$ p_{up} = 12 L_{total }$" src="form_25.png" width="78" height="14"/> , so that in the absence of any wall oscillation, the steady flow through the channel is Poiseuille flow, <img class="formulaInl" alt="$ {\bf u} = {\bf u}_{Poiseuille} = 
 6 \ x_2 \ (1-x_2) \ {\bf e}_1 $" src="form_26.png" width="183" height="14"/> ; see <a class="el" href="index.html#comments">Comments and Exercises</a>. </p><div class="fragment"><div class="line"> </div>
 <div class="line"> <span class="comment">// Pressure/applied traction on the left boundary: This is consistent with </span></div>
 <div class="line"> <span class="comment">// steady Poiseuille flow</span></div>
-<div class="line"> Global_Physical_Variables::P_up=12.0*(lup+lcollapsible+ldown);</div>
+<div class="line"> <a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#ae1a493695b7f4619af32f405b0b28861">Global_Physical_Variables::P_up</a>=12.0*(lup+lcollapsible+ldown);</div>
 </div><!-- fragment --><p> Next, we specify the output directory and build the problem with refineable 2D Crouzeix Raviart Elements.</p>
 <div class="fragment"><div class="line"> </div>
 <div class="line"> </div>
@@ -442,10 +459,11 @@ The driver code</h1>
 <div class="line"> trace_file.open(filename);</div>
 <div class="line"> </div>
 <div class="line"> <span class="comment">// Build the problem with Crouzeix Raviart Elements</span></div>
-<div class="line"> CollapsibleChannelProblem&lt;RefineableQCrouzeixRaviartElement&lt;2&gt; &gt; </div>
+<div class="line"> <a class="code hl_class" href="classCollapsibleChannelProblem.html">CollapsibleChannelProblem&lt;RefineableQCrouzeixRaviartElement&lt;2&gt;</a> &gt; </div>
 <div class="line">  problem(nup, ncollapsible, ndown, ny, </div>
 <div class="line">          lup, lcollapsible, ldown, ly, </div>
 <div class="line">          amplitude,period);</div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html"><div class="ttname"><a href="classCollapsibleChannelProblem.html">CollapsibleChannelProblem</a></div><div class="ttdoc">Problem class.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00236">collapsible_channel.cc:237</a></div></div>
 </div><!-- fragment --><p> Next we set up the time-stepping parameters for a simulation of three periods of the oscillation, performed with 40 timesteps per period. Fewer timesteps are performed if the code is run in self-test mode.</p>
 <div class="fragment"><div class="line"> </div>
 <div class="line"> </div>
@@ -535,7 +553,7 @@ The problem class</h1>
 <div class="line"><span class="comment">/// Problem class</span></div>
 <div class="line"><span class="comment">//====================================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keyword">class </span>CollapsibleChannelProblem : <span class="keyword">public</span> Problem</div>
+<div class="line"><span class="keyword">class </span><a class="code hl_class" href="classCollapsibleChannelProblem.html">CollapsibleChannelProblem</a> : <span class="keyword">public</span> Problem</div>
 <div class="line">{</div>
 <div class="line"> </div>
 <div class="line"> public :</div>
@@ -543,7 +561,7 @@ The problem class</h1>
 <div class="line"><span class="comment"> /// Constructor : the arguments are the number of elements,</span></div>
 <div class="line"><span class="comment"> /// the length of the domain and the amplitude and period of </span></div>
 <div class="line"><span class="comment"> /// the oscillations</span></div>
-<div class="line"><span class="comment"></span> CollapsibleChannelProblem(<span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; nup, </div>
+<div class="line"><span class="comment"></span> <a class="code hl_class" href="classCollapsibleChannelProblem.html">CollapsibleChannelProblem</a>(<span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; nup, </div>
 <div class="line">                           <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; ncollapsible,</div>
 <div class="line">                           <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; ndown,</div>
 <div class="line">                           <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; ny,</div>
@@ -555,18 +573,21 @@ The problem class</h1>
 <div class="line">                           <span class="keyword">const</span> <span class="keywordtype">double</span>&amp; period);</div>
 <div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Empty destructor</span></div>
-<div class="line"><span class="comment"></span> ~CollapsibleChannelProblem() {} </div>
+<div class="line"><span class="comment"></span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a205e3e654d3205d1d55ac46e7b63ca9d">~CollapsibleChannelProblem</a>() {} </div>
 <div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Access function for the specific mesh</span></div>
-<div class="line"><span class="comment"></span> RefineableCollapsibleChannelMesh&lt;ELEMENT&gt;* bulk_mesh_pt() </div>
+<div class="line"><span class="comment"></span> RefineableCollapsibleChannelMesh&lt;ELEMENT&gt;* <a class="code hl_function" href="classCollapsibleChannelProblem.html#ab28e3abd86ca4a5c562311ae1753b517">bulk_mesh_pt</a>() </div>
 <div class="line">  {</div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Upcast from pointer to the Mesh base class to the specific </span></div>
 <div class="line">   <span class="comment">// element type that we&#39;re using here.</span></div>
 <div class="line">   <span class="keywordflow">return</span> <span class="keyword">dynamic_cast&lt;</span>RefineableCollapsibleChannelMesh&lt;ELEMENT&gt;*<span class="keyword">&gt;</span></div>
-<div class="line">    (Bulk_mesh_pt);</div>
+<div class="line">    (<a class="code hl_variable" href="classCollapsibleChannelProblem.html#acd96e5a1d72cc3a1aad196c97dcb3883">Bulk_mesh_pt</a>);</div>
 <div class="line"> </div>
 <div class="line">  } <span class="comment">// end of access to bulk mesh</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a205e3e654d3205d1d55ac46e7b63ca9d"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a205e3e654d3205d1d55ac46e7b63ca9d">CollapsibleChannelProblem::~CollapsibleChannelProblem</a></div><div class="ttdeci">~CollapsibleChannelProblem()</div><div class="ttdoc">Empty destructor.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00256">collapsible_channel.cc:256</a></div></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_ab28e3abd86ca4a5c562311ae1753b517"><div class="ttname"><a href="classCollapsibleChannelProblem.html#ab28e3abd86ca4a5c562311ae1753b517">CollapsibleChannelProblem::bulk_mesh_pt</a></div><div class="ttdeci">RefineableCollapsibleChannelMesh&lt; ELEMENT &gt; * bulk_mesh_pt()</div><div class="ttdoc">Access function for the specific mesh.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00259">collapsible_channel.cc:259</a></div></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_acd96e5a1d72cc3a1aad196c97dcb3883"><div class="ttname"><a href="classCollapsibleChannelProblem.html#acd96e5a1d72cc3a1aad196c97dcb3883">CollapsibleChannelProblem::Bulk_mesh_pt</a></div><div class="ttdeci">RefineableCollapsibleChannelMesh&lt; ELEMENT &gt; * Bulk_mesh_pt</div><div class="ttdoc">Pointer to the &quot;bulk&quot; mesh.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00330">collapsible_channel.cc:330</a></div></div>
 </div><!-- fragment --><p> No action is needed before or after solving, so the pure virtual functions <code>Problem::actions_before_newton_solve()</code> and <code>Problem::actions_after_newton_solve()</code> can remain empty.</p>
 <div class="fragment"><div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Update the problem specs before solve (empty) </span></div>
@@ -629,7 +650,7 @@ The problem class</h1>
 <div class="line"><span class="comment"></span> <span class="keywordtype">double</span> Ly;</div>
 <div class="line"><span class="comment"></span> </div>
 <div class="line"><span class="comment"> /// Pointer to the geometric object that parametrises the &quot;collapsible&quot; wall</span></div>
-<div class="line"><span class="comment"></span> OscillatingWall* Wall_pt;</div>
+<div class="line"><span class="comment"></span> <a class="code hl_class" href="classOscillatingWall.html">OscillatingWall</a>* Wall_pt;</div>
 </div><!-- fragment --><p> Further private member data includes pointers to the "bulk" mesh and the surface mesh that contains the traction elements, and pointers to control nodes in the in- and outflow cross-sections.</p>
 <div class="fragment"><div class="line"> <span class="comment"></span></div>
 <div class="line"><span class="comment"> /// Pointer to the &quot;bulk&quot; mesh</span></div>
@@ -656,7 +677,7 @@ The problem constructor</h1>
 <div class="line"><span class="comment">/// Constructor for the collapsible channel problem</span></div>
 <div class="line"><span class="comment">//===============================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line">CollapsibleChannelProblem&lt;ELEMENT&gt;::CollapsibleChannelProblem(</div>
+<div class="line"><a class="code hl_function" href="classCollapsibleChannelProblem.html#ab43fa30667f57e8019c8b30fd93156f8">CollapsibleChannelProblem&lt;ELEMENT&gt;::CollapsibleChannelProblem</a>(</div>
 <div class="line"> <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; nup, </div>
 <div class="line"> <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; ncollapsible,</div>
 <div class="line"> <span class="keyword">const</span> <span class="keywordtype">unsigned</span>&amp; ndown,</div>
@@ -683,6 +704,7 @@ The problem constructor</h1>
 <div class="line"> <span class="comment">// Overwrite maximum allowed residual to accomodate possibly</span></div>
 <div class="line"> <span class="comment">// poor initial guess for solution</span></div>
 <div class="line"> Problem::Max_residuals=10000;</div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_ab43fa30667f57e8019c8b30fd93156f8"><div class="ttname"><a href="classCollapsibleChannelProblem.html#ab43fa30667f57e8019c8b30fd93156f8">CollapsibleChannelProblem::CollapsibleChannelProblem</a></div><div class="ttdeci">CollapsibleChannelProblem(const unsigned &amp;nup, const unsigned &amp;ncollapsible, const unsigned &amp;ndown, const unsigned &amp;ny, const double &amp;lup, const double &amp;lcollapsible, const double &amp;ldown, const double &amp;ly, const double &amp;amplitude, const double &amp;period)</div><div class="ttdoc">Constructor for the collapsible channel problem.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00351">collapsible_channel.cc:351</a></div></div>
 </div><!-- fragment --><p>We continue by building the <code>BDF&lt;2&gt;</code> timestepper and pass a pointer to it to the <code>Problem</code> </p>
 <div class="fragment"><div class="line"> </div>
 <div class="line"> <span class="comment">// Allocate the timestepper -- this constructs the Problem&#39;s </span></div>
@@ -691,7 +713,7 @@ The problem constructor</h1>
 <div class="line"> add_time_stepper_pt(<span class="keyword">new</span> BDF&lt;2&gt;);</div>
 </div><!-- fragment --><p> Next, we create the <code>GeomObject</code> that represents the oscillating wall, and pass a pointer to it to the constructor of the <a href="../../../meshes/mesh_list/html/index.html#collapsible_channel"><code>CollapsibleChannelMesh</code></a></p>
 <div class="fragment"><div class="line"> <span class="comment">//Create the geometric object that represents the wall</span></div>
-<div class="line"> Wall_pt=<span class="keyword">new</span> OscillatingWall(height, x_left, length, amplitude, period,</div>
+<div class="line"> Wall_pt=<span class="keyword">new</span> <a class="code hl_class" href="classOscillatingWall.html">OscillatingWall</a>(height, x_left, length, amplitude, period,</div>
 <div class="line">                             time_pt());</div>
 <div class="line"> </div>
 <div class="line"> <span class="comment">//Build mesh</span></div>
@@ -733,10 +755,10 @@ The problem constructor</h1>
 <div class="line">   ELEMENT* el_pt = <span class="keyword">dynamic_cast&lt;</span>ELEMENT*<span class="keyword">&gt;</span>(Bulk_mesh_pt-&gt;element_pt(e));</div>
 <div class="line">   </div>
 <div class="line">   <span class="comment">//Set the Reynolds number</span></div>
-<div class="line">   el_pt-&gt;re_pt() = &amp;Global_Physical_Variables::Re;</div>
+<div class="line">   el_pt-&gt;re_pt() = &amp;<a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#ab814e627d2eb5bc50318879d19ab16b9">Global_Physical_Variables::Re</a>;</div>
 <div class="line"> </div>
 <div class="line">   <span class="comment">// Set the Womersley number</span></div>
-<div class="line">   el_pt-&gt;re_st_pt() = &amp;Global_Physical_Variables::ReSt;</div>
+<div class="line">   el_pt-&gt;re_st_pt() = &amp;<a class="code hl_variable" href="namespaceGlobal__Physical__Variables.html#a085ee4bf968ffdd01a41b8c41864f907">Global_Physical_Variables::ReSt</a>;</div>
 <div class="line">   </div>
 <div class="line">  } <span class="comment">// end loop over bulk elements</span></div>
 </div><!-- fragment --><p> and then for the applied traction elements in the surface mesh:</p>
@@ -754,9 +776,10 @@ The problem constructor</h1>
 <div class="line">      Surface_mesh_pt-&gt;element_pt(e));</div>
 <div class="line">    </div>
 <div class="line">    <span class="comment">// Set the pointer to the prescribed traction function</span></div>
-<div class="line">    el_pt-&gt;traction_fct_pt() = &amp;Global_Physical_Variables::prescribed_traction;</div>
+<div class="line">    el_pt-&gt;traction_fct_pt() = &amp;<a class="code hl_function" href="namespaceGlobal__Physical__Variables.html#a0de42ee6d39e85c77c16a04c3a05f7a2">Global_Physical_Variables::prescribed_traction</a>;</div>
 <div class="line"> </div>
 <div class="line">   }  <span class="comment">// end loop over applied traction elements</span></div>
+<div class="ttc" id="anamespaceGlobal__Physical__Variables_html_a0de42ee6d39e85c77c16a04c3a05f7a2"><div class="ttname"><a href="namespaceGlobal__Physical__Variables.html#a0de42ee6d39e85c77c16a04c3a05f7a2">Global_Physical_Variables::prescribed_traction</a></div><div class="ttdeci">void prescribed_traction(const double &amp;t, const Vector&lt; double &gt; &amp;x, const Vector&lt; double &gt; &amp;n, Vector&lt; double &gt; &amp;traction)</div><div class="ttdoc">Traction required at the left boundary.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00218">collapsible_channel.cc:218</a></div></div>
 </div><!-- fragment --><p> We apply the boundary conditions and pin the velocity on the relevant mesh boundaries:</p><ul>
 <li>both axial and transverse velocities are pinned along the bottom and the top boundaries (boundaries 0, 2, 3 and 4).</li>
 <li>the transverse velocities are pinned along the in- and outflow boundaries (boundaries 1 and 5).</li>
@@ -842,7 +865,7 @@ Post processing</h1>
 <div class="line"><span class="comment">/// Doc the solution</span></div>
 <div class="line"><span class="comment">//============================================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;:: doc_solution(DocInfo&amp; doc_info, </div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#afc4af9796c01d904d4074bd5bbfc5b9b">CollapsibleChannelProblem&lt;ELEMENT&gt;:: doc_solution</a>(DocInfo&amp; doc_info, </div>
 <div class="line">                                                       ofstream&amp; trace_file)</div>
 <div class="line">{ </div>
 <div class="line"> ofstream some_file;</div>
@@ -888,6 +911,7 @@ Post processing</h1>
 <div class="line"> some_file.close();</div>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// end_of_doc_solution</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_afc4af9796c01d904d4074bd5bbfc5b9b"><div class="ttname"><a href="classCollapsibleChannelProblem.html#afc4af9796c01d904d4074bd5bbfc5b9b">CollapsibleChannelProblem::doc_solution</a></div><div class="ttdeci">void doc_solution(DocInfo &amp;doc_info, ofstream &amp;trace_file)</div><div class="ttdoc">Doc the solution.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00544">collapsible_channel.cc:544</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="tractioncre"></a>
@@ -897,7 +921,7 @@ Creation of the traction elements</h1>
 <div class="line"><span class="comment">/// Create the traction elements</span></div>
 <div class="line"><span class="comment">//============================================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::create_traction_elements(</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a70cfe97c12c0cb6a2a81266cdd4d6088">CollapsibleChannelProblem&lt;ELEMENT&gt;::create_traction_elements</a>(</div>
 <div class="line"> <span class="keyword">const</span> <span class="keywordtype">unsigned</span> &amp;b, Mesh* <span class="keyword">const</span> &amp;bulk_mesh_pt, Mesh* <span class="keyword">const</span> &amp;surface_mesh_pt)</div>
 <div class="line">{</div>
 <div class="line"> <span class="comment">// How many bulk elements are adjacent to boundary b?</span></div>
@@ -923,6 +947,7 @@ Creation of the traction elements</h1>
 <div class="line">  } <span class="comment">//end of loop over bulk elements adjacent to boundary b</span></div>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// end of create_traction_elements</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a70cfe97c12c0cb6a2a81266cdd4d6088"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a70cfe97c12c0cb6a2a81266cdd4d6088">CollapsibleChannelProblem::create_traction_elements</a></div><div class="ttdeci">void create_traction_elements(const unsigned &amp;b, Mesh *const &amp;bulk_mesh_pt, Mesh *const &amp;surface_mesh_pt)</div><div class="ttdoc">Create the traction elements.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00598">collapsible_channel.cc:598</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="tractiondel"></a>
@@ -932,8 +957,8 @@ Delete the traction elements</h1>
 <div class="line"><span class="comment">/// Delete traction elements and wipe the surface mesh</span></div>
 <div class="line"><span class="comment">//=======================================================================</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::</div>
-<div class="line">delete_traction_elements(Mesh* <span class="keyword">const</span> &amp;surface_mesh_pt)</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a6a5324dd1efb8c517a7e4d431b10fca4">CollapsibleChannelProblem&lt;ELEMENT&gt;::</a></div>
+<div class="line"><a class="code hl_function" href="classCollapsibleChannelProblem.html#a6a5324dd1efb8c517a7e4d431b10fca4">delete_traction_elements</a>(Mesh* <span class="keyword">const</span> &amp;surface_mesh_pt)</div>
 <div class="line">{</div>
 <div class="line"> <span class="comment">// How many surface elements are in the surface mesh</span></div>
 <div class="line"> <span class="keywordtype">unsigned</span> n_element = surface_mesh_pt-&gt;nelement();</div>
@@ -949,6 +974,7 @@ Delete the traction elements</h1>
 <div class="line"> surface_mesh_pt-&gt;flush_element_and_node_storage();</div>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// end of delete_traction_elements</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a6a5324dd1efb8c517a7e4d431b10fca4"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a6a5324dd1efb8c517a7e4d431b10fca4">CollapsibleChannelProblem::delete_traction_elements</a></div><div class="ttdeci">void delete_traction_elements(Mesh *const &amp;surface_mesh_pt)</div><div class="ttdoc">Delete prescribed traction elements from the surface mesh.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00630">collapsible_channel.cc:631</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="IC"></a>
@@ -958,7 +984,7 @@ Apply the initial conditions</h1>
 <div class="line"><span class="comment">/// Apply initial conditions: Impulsive start from steady Poiseuille flow</span></div>
 <div class="line"><span class="comment">//============================================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::set_initial_condition()</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a646147fb75669cfcc5bb56ee79d9b8da">CollapsibleChannelProblem&lt;ELEMENT&gt;::set_initial_condition</a>()</div>
 <div class="line">{ </div>
 <div class="line"> </div>
 <div class="line"> <span class="comment">// Check that timestepper is from the BDF family</span></div>
@@ -997,6 +1023,7 @@ Apply the initial conditions</h1>
 <div class="line"> </div>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// end of set_initial_condition</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a646147fb75669cfcc5bb56ee79d9b8da"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a646147fb75669cfcc5bb56ee79d9b8da">CollapsibleChannelProblem::set_initial_condition</a></div><div class="ttdeci">void set_initial_condition()</div><div class="ttdoc">Apply initial conditions.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00654">collapsible_channel.cc:654</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="beforestep"></a>
@@ -1007,7 +1034,7 @@ Actions before the timestep</h1>
 <div class="line"><span class="comment">/// boundary condition on the moving wall</span></div>
 <div class="line"><span class="comment"></span><span class="comment">//============================================================================</span></div>
 <div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_before_implicit_timestep()</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a4c365050b11c184007b8e1cd6079147f">CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_before_implicit_timestep</a>()</div>
 <div class="line">{</div>
 <div class="line"> <span class="comment">// Update the domain shape</span></div>
 <div class="line"> bulk_mesh_pt()-&gt;node_update();</div>
@@ -1025,6 +1052,7 @@ Actions before the timestep</h1>
 <div class="line">   FSI_functions::apply_no_slip_on_moving_wall(node_pt);</div>
 <div class="line">  }</div>
 <div class="line">} <span class="comment">//end of actions_before_implicit_timestep</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a4c365050b11c184007b8e1cd6079147f"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a4c365050b11c184007b8e1cd6079147f">CollapsibleChannelProblem::actions_before_implicit_timestep</a></div><div class="ttdeci">void actions_before_implicit_timestep()</div><div class="ttdoc">Update the velocity boundary condition on the moving wall.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00701">collapsible_channel.cc:701</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="beforeadapt"></a>
@@ -1034,7 +1062,7 @@ Actions before the mesh adaptation</h1>
 <div class="line"><span class="comment">/// Actions before adapt: Wipe the mesh of prescribed traction elements</span></div>
 <div class="line"><span class="comment">//========================================================================</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_before_adapt()</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a54abc5259d590154e5dfa458d885c16c">CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_before_adapt</a>()</div>
 <div class="line">{</div>
 <div class="line"> <span class="comment">// Kill the traction elements and wipe surface mesh</span></div>
 <div class="line"> delete_traction_elements(Surface_mesh_pt);</div>
@@ -1043,6 +1071,7 @@ Actions before the mesh adaptation</h1>
 <div class="line"> rebuild_global_mesh();</div>
 <div class="line"> </div>
 <div class="line">} <span class="comment">// end of actions_before_adapt</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a54abc5259d590154e5dfa458d885c16c"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a54abc5259d590154e5dfa458d885c16c">CollapsibleChannelProblem::actions_before_adapt</a></div><div class="ttdeci">void actions_before_adapt()</div><div class="ttdoc">Actions before adapt: Wipe the mesh of prescribed traction elements.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00727">collapsible_channel.cc:727</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="beforeadapt2"></a>
@@ -1052,7 +1081,7 @@ Actions after the mesh adaptation</h1>
 <div class="line"><span class="comment">/// Actions after adapt: Rebuild the mesh of prescribed traction elements</span></div>
 <div class="line"><span class="comment">//========================================================================</span></div>
 <div class="line"><span class="keyword">template</span>&lt;<span class="keyword">class</span> ELEMENT&gt;</div>
-<div class="line"><span class="keywordtype">void</span> CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_after_adapt()</div>
+<div class="line"><span class="keywordtype">void</span> <a class="code hl_function" href="classCollapsibleChannelProblem.html#a3ea01d83f0256c588a652741c6c33e0e">CollapsibleChannelProblem&lt;ELEMENT&gt;::actions_after_adapt</a>()</div>
 <div class="line">{</div>
 <div class="line"> <span class="comment">// Create prescribed-flux elements from all elements that are </span></div>
 <div class="line"> <span class="comment">// adjacent to boundary 5 and add them to surface mesh</span></div>
@@ -1071,9 +1100,10 @@ Actions after the mesh adaptation</h1>
 <div class="line">     Surface_mesh_pt-&gt;element_pt(e));</div>
 <div class="line">   </div>
 <div class="line">   <span class="comment">// Set the pointer to the prescribed traction function</span></div>
-<div class="line">   el_pt-&gt;traction_fct_pt() = &amp;Global_Physical_Variables::prescribed_traction;</div>
+<div class="line">   el_pt-&gt;traction_fct_pt() = &amp;<a class="code hl_function" href="namespaceGlobal__Physical__Variables.html#a0de42ee6d39e85c77c16a04c3a05f7a2">Global_Physical_Variables::prescribed_traction</a>;</div>
 <div class="line">  }</div>
 <div class="line">} <span class="comment">// end of actions_after_adapt</span></div>
+<div class="ttc" id="aclassCollapsibleChannelProblem_html_a3ea01d83f0256c588a652741c6c33e0e"><div class="ttname"><a href="classCollapsibleChannelProblem.html#a3ea01d83f0256c588a652741c6c33e0e">CollapsibleChannelProblem::actions_after_adapt</a></div><div class="ttdeci">void actions_after_adapt()</div><div class="ttdoc">Actions after adapt: Rebuild the mesh of prescribed traction elements.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00742">collapsible_channel.cc:742</a></div></div>
 </div><!-- fragment --> <hr  />
  <hr  />
 <h1><a class="anchor" id="comments"></a>
@@ -1090,7 +1120,7 @@ Comments and Exercises</h1>
 <div class="line"> Bulk_mesh_pt-&gt;node_update();</div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="anamespaceBL__Squash_html_a0fdaf7661591150041b7102dbe578cdc"><div class="ttname"><a href="namespaceBL__Squash.html#a0fdaf7661591150041b7102dbe578cdc">BL_Squash::squash_fct</a></div><div class="ttdeci">double squash_fct(const double &amp;s)</div><div class="ttdoc">Mapping [0,1] -&gt; [0,1] that re-distributes nodal points across the channel width.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00056">collapsible_channel.cc:56</a></div></div>
+<div class="ttc" id="anamespaceBL__Squash_html_a0fdaf7661591150041b7102dbe578cdc"><div class="ttname"><a href="namespaceBL__Squash.html#a0fdaf7661591150041b7102dbe578cdc">BL_Squash::squash_fct</a></div><div class="ttdeci">double squash_fct(const double &amp;s)</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00056">collapsible_channel.cc:56</a></div></div>
 </div><!-- fragment --> in the Problem constructor. The "squash function" used for this example is defined in the following namespace:  <div class="fragment"><div class="line"><span class="comment">//==========start_of_BL_Squash =========================================</span></div>
 <div class="line"><span class="comment">/// Namespace to define the mapping [0,1] -&gt; [0,1] that re-distributes</span><span class="comment"></span></div>
 <div class="line"><span class="comment">/// nodal points across the channel width.</span></div>
@@ -1127,7 +1157,7 @@ Comments and Exercises</h1>
 <div class="line">  <span class="keywordflow">return</span> y;</div>
 <div class="line"> }</div>
 <div class="line">}<span class="comment">// end of BL_Squash</span></div>
-<div class="ttc" id="anamespaceBL__Squash_html"><div class="ttname"><a href="namespaceBL__Squash.html">BL_Squash</a></div><div class="ttdoc">Namespace to define the mapping [0,1] -&gt; [0,1] that re-distributes nodal points across the channel wi...</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00045">collapsible_channel.cc:46</a></div></div>
+<div class="ttc" id="anamespaceBL__Squash_html"><div class="ttname"><a href="namespaceBL__Squash.html">BL_Squash</a></div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00045">collapsible_channel.cc:46</a></div></div>
 <div class="ttc" id="anamespaceBL__Squash_html_a3c4183891049bca81f3a011db24fc579"><div class="ttname"><a href="namespaceBL__Squash.html#a3c4183891049bca81f3a011db24fc579">BL_Squash::Delta</a></div><div class="ttdeci">double Delta</div><div class="ttdoc">Boundary layer width.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00049">collapsible_channel.cc:49</a></div></div>
 <div class="ttc" id="anamespaceBL__Squash_html_af84bda39008884cd2b01e630957573df"><div class="ttname"><a href="namespaceBL__Squash.html#af84bda39008884cd2b01e630957573df">BL_Squash::Fract_in_BL</a></div><div class="ttdeci">double Fract_in_BL</div><div class="ttdoc">Fraction of points in boundary layer.</div><div class="ttdef"><b>Definition</b> <a href="collapsible__channel_8cc_source.html#l00052">collapsible_channel.cc:52</a></div></div>
 </div><!-- fragment --> With this function 50% of the nodal points in the vertical direction are located within two boundary-layer regions which occupy 2 x 10% of the channel's width. The figure below shows the element shapes for a (coarse) initial mesh that is used in the validation run, with and without the boundary-layer squashing function: <div class="image">
@@ -1207,7 +1237,7 @@ PDF file</h1>
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Thu Nov 26 2026 17:58:35
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 1 2026 12:23:46
         </div>
       </div>
     </footer>
