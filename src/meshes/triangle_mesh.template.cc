@@ -30710,7 +30710,7 @@ namespace oomph
             Vector<double> x(2);
             el_pt->interpolated_x(s, x);
 
-#if OOMPH_HAS_CGAL
+#ifdef OOMPH_HAS_CGAL
 
             // Try the five nearest sample points for Newton search
             // then just settle on the nearest one

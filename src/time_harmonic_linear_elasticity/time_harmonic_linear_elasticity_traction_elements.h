@@ -26,8 +26,8 @@
 // Header file for elements that are used to apply surface loads to
 // the equations of linear elasticity
 
-#ifndef OOMPH_LINEAR_ELASTICITY_TRACTION_ELEMENTS_HEADER
-#define OOMPH_LINEAR_ELASTICITY_TRACTION_ELEMENTS_HEADER
+#ifndef OOMPH_TIME_HARMONIC_LINEAR_ELASTICITY_TRACTION_ELEMENTS_HEADER
+#define OOMPH_TIME_HARMONIC_LINEAR_ELASTICITY_TRACTION_ELEMENTS_HEADER
 
 // Config header
 #ifdef HAVE_CONFIG_H

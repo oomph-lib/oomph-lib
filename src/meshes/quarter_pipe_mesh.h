@@ -24,8 +24,8 @@
 // LIC//
 // LIC//====================================================================
 // Include guards
-#ifndef OOMPH_QUARTER_PIPE_MESH_TEMPLATE_HEADER
-#define OOMPH_QUARTER_PIPE_MESH_TEMPLATE_HEADER
+#ifndef OOMPH_QUARTER_PIPE_MESH_HEADER
+#define OOMPH_QUARTER_PIPE_MESH_HEADER
 
 // Generic oomph-lib includes
 #include "generic/mesh.h"

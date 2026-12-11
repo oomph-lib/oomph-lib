@@ -199,7 +199,7 @@ namespace oomph
     /// Access function for spines in left region
     Spine*& left_spine_pt(const unsigned long& i)
     {
-#ifdef PARNOID
+#ifdef PARANOID
       if (i > Nleft_spine)
       {
         throw OomphLibError("Arguemnt out of range",

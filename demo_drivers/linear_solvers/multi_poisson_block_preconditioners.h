@@ -28,8 +28,8 @@
 // illustrate any particularly clever maths (though they work!)
  
 //Include guards
-#ifndef OOMPH_SIMPLE_BLOCK_PRECONDITIONERS
-#define OOMPH_SIMPLE_BLOCK_PRECONDITIONERS
+#ifndef OOMPH_MULTI_POISSON_BLOCK_PRECONDITIONERS
+#define OOMPH_MULTI_POISSON_BLOCK_PRECONDITIONERS
 
 
 // Config header 
