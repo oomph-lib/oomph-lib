@@ -36,8 +36,7 @@ set(SUBDIRS
     vmtk_solid
     unstructured_solid
     unstructured_three_d_solid
-    unstructured_adaptive_solid
-    isotropic_growth)
+    unstructured_adaptive_solid)
 
 foreach(SUBDIR IN LISTS SUBDIRS)
   add_subdirectory(${SUBDIR})
