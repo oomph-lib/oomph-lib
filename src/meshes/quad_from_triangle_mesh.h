@@ -40,9 +40,6 @@
 #include <string.h>
 #include <iomanip>
 
-#ifdef OOMPH_HAS_FPUCONTROLH
-#include <fpu_control.h>
-#endif
 
 // The mesh
 #include "generic/problem.h"

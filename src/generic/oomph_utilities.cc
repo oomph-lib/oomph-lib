@@ -984,10 +984,10 @@ namespace oomph
 
 #endif
 
-  //=============================================================================
+  //==========================================================================
   /// Initialize mpi. If optional boolean flag is set to false, we use
   /// MPI_COMM_WORLD itself as oomph-lib's communicator. Defaults to true.
-  //=============================================================================
+  //==========================================================================
   void MPI_Helpers::init(int argc,
                          char** argv,
                          const bool& make_duplicate_of_mpi_comm_world)
@@ -1034,26 +1034,27 @@ namespace oomph
     MPI_has_been_initialised = true;
   }
 
-  //=============================================================================
+  //=========================================================================
   /// finalize mpi
-  //=============================================================================
+  //=========================================================================
   void MPI_Helpers::finalize()
   {
     // delete the communicator
     delete Communicator_pt;
 
-    // and call MPI_Finalize
+    // and call MPI_Finalize and record that it's on longer alive
 #ifdef OOMPH_HAS_MPI
+    MPI_has_been_initialised = false;
     MPI_Finalize();
 #endif
   }
 
-  //=============================================================================
+  //=========================================================================
   /// access to the global oomph-lib communicator
-  //=============================================================================
+  //=========================================================================
   OomphCommunicator* MPI_Helpers::communicator_pt()
   {
-#ifdef MPI
+#ifdef OOMPH_HAS_MPI
 #ifdef PARANOID
     if (!MPI_has_been_initialised)
     {

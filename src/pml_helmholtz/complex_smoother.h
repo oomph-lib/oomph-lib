@@ -1808,12 +1808,16 @@ namespace oomph
 #ifdef OOMPH_HAS_MPI
       // Make sure that this is running in serial. Can't guarantee it'll
       // work when the problem is distributed over several processors
-      if (MPI_Helpers::communicator_pt()->nproc() > 1)
+      if (MPI_Helpers::mpi_has_been_initialised())
       {
-        // Throw a warning
-        OomphLibWarning("Can't guarantee the MG solver will work in parallel!",
-                        OOMPH_CURRENT_FUNCTION,
-                        OOMPH_EXCEPTION_LOCATION);
+        if (MPI_Helpers::communicator_pt()->nproc() > 1)
+        {
+          // Throw a warning
+          OomphLibWarning(
+            "Can't guarantee the MG solver will work in parallel!",
+            OOMPH_CURRENT_FUNCTION,
+            OOMPH_EXCEPTION_LOCATION);
+        }
       }
 #endif
 
@@ -3286,12 +3290,16 @@ namespace oomph
 #ifdef OOMPH_HAS_MPI
       // Make sure that this is running in serial. Can't guarantee it'll
       // work when the problem is distributed over several processors
-      if (MPI_Helpers::communicator_pt()->nproc() > 1)
+      if (MPI_Helpers::mpi_has_been_initialised())
       {
-        // Throw a warning
-        OomphLibWarning("Can't guarantee the MG solver will work in parallel!",
-                        OOMPH_CURRENT_FUNCTION,
-                        OOMPH_EXCEPTION_LOCATION);
+        if (MPI_Helpers::communicator_pt()->nproc() > 1)
+        {
+          // Throw a warning
+          OomphLibWarning(
+            "Can't guarantee the MG solver will work in parallel!",
+            OOMPH_CURRENT_FUNCTION,
+            OOMPH_EXCEPTION_LOCATION);
+        }
       }
 #endif
 
