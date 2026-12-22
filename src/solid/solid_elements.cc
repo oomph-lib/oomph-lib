@@ -1759,7 +1759,7 @@ namespace oomph
           // is equal to the volumetric growth factor
           if (Incompressible)
           {
-            residuals[local_eqn] += (detG - gamma) * psisp[l] * W;
+            residuals[local_eqn] += (detG - gamma * gamma) * psisp[l] * W;
 
 
             // Get Jacobian too?
