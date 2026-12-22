@@ -1687,7 +1687,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement.html">class</a> ELEMENT, <a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement.html">unsigned</a> DIM&gt;<br />
 class oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;</div><p><a class="el" href="classoomph_1_1SolidTractionElement.html" title="A class for elements that allow the imposition of an applied traction in the principle of virtual dis...">SolidTractionElement</a> "upgraded" to a <a class="el" href="classoomph_1_1FSIWallElement.html" title="This is a base class for all SolidFiniteElements that participate in FSI computations....">FSIWallElement</a> (and thus, by inheritance, a <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a>), so it can be used in FSI. The element is templated by the bulk solid element and the spatial (Eulerian) dimension of the bulk element. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00778">778</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00779">779</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6b1f461ae72d6ecbd9e1b1175ee9da5d" name="a6b1f461ae72d6ecbd9e1b1175ee9da5d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b1f461ae72d6ecbd9e1b1175ee9da5d">&#9670;&#160;</a></span>FSISolidTractionElement()</h2>
@@ -1733,7 +1733,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Constructor: Create element as <a class="el" href="classoomph_1_1FSIWallElement.html" title="This is a base class for all SolidFiniteElements that participate in FSI computations....">FSIWallElement</a> (and thus, by inheritance, a <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a>) with DIM-1 Lagrangian and DIM Eulerian coordinates. By default, we assume that the normal vector computed by the underlying <a class="el" href="classoomph_1_1FaceElement.html" title="FaceElements are elements that coincide with the faces of higher-dimensional &quot;bulk&quot; elements....">FaceElement</a> points into the fluid. If this is not the case, overwrite this with the access function <a class="el" href="classoomph_1_1FSISolidTractionElement.html#aaa745c32fe53e76ac0b9d1b00a05fe36" title="Set the normal computed by underlying FaceElement to point out of the fluid.">FSISolidTractionElement::set_normal_pointing_out_of_fluid()</a> Constructor for <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a> is called explicitly because of virtual inheritance! </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00795">795</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00796">796</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 <p class="reference">References <a class="el" href="fsi_8cc_source.html#l00121">oomph::FSIWallElement::setup_fsi_wall_element()</a>.</p>
 
@@ -1766,7 +1766,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Destructor: empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00809">809</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00810">810</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -1809,7 +1809,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Derivative of position vector w.r.t. the <a class="el" href="classoomph_1_1SolidFiniteElement.html" title="SolidFiniteElement class.">SolidFiniteElement</a>'s Lagrangian coordinates; evaluated at current time. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00828">828</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00829">829</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -1855,9 +1855,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented in <a class="el" href="classoomph_1_1RefineableFSISolidTractionElement.html#a886a6bcb5722c9535f6f78ccefdc0646">oomph::RefineableFSISolidTractionElement&lt; ELEMENT, DIM &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00838">838</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00839">839</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00176">oomph::SolidTractionElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>.</p>
+<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00177">oomph::SolidTractionElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>.</p>
 
 </div>
 </div>
@@ -1892,7 +1892,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1GeneralisedElement.html#a069f59bfc3e607a5bebba52c6314d777">oomph::GeneralisedElement</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00985">985</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00986">986</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 <p class="reference">References <a class="el" href="elements_8h_source.html#l00691">oomph::GeneralisedElement::eqn_number()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="elements_8h_source.html#l02467">oomph::FiniteElement::nnodal_position_type()</a>, <a class="el" href="elements_8h_source.html#l02214">oomph::FiniteElement::nnode()</a>, <a class="el" href="elements_8h_source.html#l02488">oomph::FiniteElement::nodal_dimension()</a>, and <a class="el" href="Tadvection__diffusion__reaction__elements_8h_source.html#l00070">oomph::TAdvectionDiffusionReactionElement&lt; NREAGENT, DIM, NNODE_1D &gt;::TAdvectionDiffusionReactionElement()</a>.</p>
 
@@ -1956,11 +1956,11 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1SolidTractionElement.html#ace61448de38dc67cbc0f7b42ed743eff">oomph::SolidTractionElement&lt; ELEMENT &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00854">854</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00855">855</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="fsi_8cc_source.html#l00162">oomph::FSIWallElement::fluid_load_vector()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00783">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00286">oomph::SolidTractionElement&lt; ELEMENT &gt;::traction()</a>.</p>
+<p class="reference">References <a class="el" href="fsi_8cc_source.html#l00162">oomph::FSIWallElement::fluid_load_vector()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00784">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00287">oomph::SolidTractionElement&lt; ELEMENT &gt;::traction()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l00878">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::output()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l00879">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::output()</a>.</p>
 
 </div>
 </div>
@@ -1993,7 +1993,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1GeneralisedElement.html#a0c6037a870597b35dcf1c780710b9a56">oomph::GeneralisedElement</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00960">960</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00961">961</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -2037,9 +2037,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1FiniteElement.html#afa9d9b2670f999b43e6679c9dd28c457">oomph::FiniteElement</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00878">878</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00879">879</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="elements_8h_source.html#l02615">oomph::FiniteElement::dim()</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00854">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::get_traction()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="elements_8h_source.html#l01967">oomph::FiniteElement::integral_pt()</a>, <a class="el" href="elements_8cc_source.html#l03989">oomph::FiniteElement::interpolated_x()</a>, <a class="el" href="elements_8h_source.html#l01150">oomph::GeneralisedElement::is_halo()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a2122f99a87c18649bafdd9ed739758">oomph::Integral::knot()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a270de9d99a1fcf1d25a6c1017f65fa">oomph::Integral::nweight()</a>, <a class="el" href="elements_8cc_source.html#l06033">oomph::FaceElement::outer_unit_normal()</a>, <a class="el" href="cfortran_8h_source.html#l00568">s</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00286">oomph::SolidTractionElement&lt; ELEMENT &gt;::traction()</a>.</p>
+<p class="reference">References <a class="el" href="elements_8h_source.html#l02615">oomph::FiniteElement::dim()</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00855">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::get_traction()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="elements_8h_source.html#l01967">oomph::FiniteElement::integral_pt()</a>, <a class="el" href="elements_8cc_source.html#l03989">oomph::FiniteElement::interpolated_x()</a>, <a class="el" href="elements_8h_source.html#l01150">oomph::GeneralisedElement::is_halo()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a2122f99a87c18649bafdd9ed739758">oomph::Integral::knot()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a270de9d99a1fcf1d25a6c1017f65fa">oomph::Integral::nweight()</a>, <a class="el" href="elements_8cc_source.html#l06033">oomph::FaceElement::outer_unit_normal()</a>, <a class="el" href="cfortran_8h_source.html#l00568">s</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00287">oomph::SolidTractionElement&lt; ELEMENT &gt;::traction()</a>.</p>
 
 </div>
 </div>
@@ -2070,9 +2070,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Set the normal computed by underlying <a class="el" href="classoomph_1_1FaceElement.html" title="FaceElements are elements that coincide with the faces of higher-dimensional &quot;bulk&quot; elements....">FaceElement</a> to point into the fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00814">814</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00815">815</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00783">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>.</p>
+<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00784">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>.</p>
 
 </div>
 </div>
@@ -2103,9 +2103,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Set the normal computed by underlying <a class="el" href="classoomph_1_1FaceElement.html" title="FaceElements are elements that coincide with the faces of higher-dimensional &quot;bulk&quot; elements....">FaceElement</a> to point out of the fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00821">821</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00822">822</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00783">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>.</p>
+<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00784">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::Normal_points_into_fluid</a>.</p>
 
 </div>
 </div>
@@ -2134,9 +2134,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Boolean flag to indicate whether the normal is directed into the fluid. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00783">783</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00784">784</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l00854">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::get_traction()</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00814">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::set_normal_pointing_into_fluid()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00821">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::set_normal_pointing_out_of_fluid()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l00855">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::get_traction()</a>, <a class="el" href="solid__traction__elements_8h_source.html#l00815">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::set_normal_pointing_into_fluid()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l00822">oomph::FSISolidTractionElement&lt; ELEMENT, DIM &gt;::set_normal_pointing_out_of_fluid()</a>.</p>
 
 </div>
 </div>
@@ -2164,7 +2164,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Broken overloaded reference to the traction function pointer. It doesn't make sense to specify an external traction. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00944">944</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l00945">945</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -2199,7 +2199,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Mon Dec 21 2026 09:38:22
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 22 2026 17:31:45
         </div>
       </div>
     </footer>

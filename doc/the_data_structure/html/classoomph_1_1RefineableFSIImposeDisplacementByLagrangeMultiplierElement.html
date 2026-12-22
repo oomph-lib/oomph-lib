@@ -1836,7 +1836,7 @@ Additional Inherited Members</h2></td></tr>
 class oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;</div><p>A class for elements that allow the imposition of a displacement constraint for bulk solid elements via a Lagrange multiplier. Prescribed displaced is obtained from an adjacent bulk solid element (rather than from a lower-dimensional <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a> as in the corresponding <a class="el" href="classoomph_1_1ImposeDisplacementByLagrangeMultiplierElement.html" title="A class for elements that allow the imposition of a displacement constraint for &quot;bulk&quot; solid elements...">ImposeDisplacementByLagrangeMultiplierElement</a> class. The present class is particularly suited for parallel FSI computations. <b>NOTE:</b> Currently (and for the foreseeable future) this element only works with bulk elements that do not have generalised degrees of freedom (so it won't work with Hermite-type elements, say). The additional functionality to deal with such elements could easily be added (once a a suitable test case is written). For now we simply throw errors if an attempt is made to use the element with an unsuitable bulk element. </p>
 <p>REFINEABLE VERSION </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03069">3069</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03070">3070</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a96dc26cea0c337b94b09a2626b3eade2" name="a96dc26cea0c337b94b09a2626b3eade2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a96dc26cea0c337b94b09a2626b3eade2">&#9670;&#160;</a></span>RefineableFSIImposeDisplacementByLagrangeMultiplierElement()</h2>
@@ -1882,7 +1882,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Constructor takes a "bulk" element and the index that identifies which face the <a class="el" href="classoomph_1_1FaceElement.html" title="FaceElements are elements that coincide with the faces of higher-dimensional &quot;bulk&quot; elements....">FaceElement</a> is supposed to be attached to. The optional identifier can be used to distinguish the additional nodal values created by this element from thos created by other FaceElements. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03091">3091</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03092">3092</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -1927,9 +1927,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1FSIImposeDisplacementByLagrangeMultiplierElement.html#a48006d22e0ad79703914c687390150b8">oomph::FSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03118">3118</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03119">3119</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03133">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::refineable_fill_in_generic_contribution_to_residuals_fsi_displ_lagr_multiplier()</a>.</p>
+<p class="reference">References <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03134">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::refineable_fill_in_generic_contribution_to_residuals_fsi_displ_lagr_multiplier()</a>.</p>
 
 </div>
 </div>
@@ -1963,9 +1963,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1FSIImposeDisplacementByLagrangeMultiplierElement.html#aadea4a492cc464dae2c77617a706a98d">oomph::FSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03109">3109</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03110">3110</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="elements_8h_source.html#l00227">oomph::GeneralisedElement::Dummy_matrix</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03133">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::refineable_fill_in_generic_contribution_to_residuals_fsi_displ_lagr_multiplier()</a>.</p>
+<p class="reference">References <a class="el" href="elements_8h_source.html#l00227">oomph::GeneralisedElement::Dummy_matrix</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03134">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::refineable_fill_in_generic_contribution_to_residuals_fsi_displ_lagr_multiplier()</a>.</p>
 
 </div>
 </div>
@@ -1998,7 +1998,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Implements <a class="el" href="classoomph_1_1RefineableElement.html#a53e171a18c9f43f1db90a6876516a073">oomph::RefineableElement</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03103">3103</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03104">3104</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 <p class="reference">References <a class="el" href="elements_8h_source.html#l02179">oomph::FiniteElement::node_pt()</a>, and <a class="el" href="nodes_8h_source.html#l00483">oomph::Data::nvalue()</a>.</p>
 
@@ -2048,11 +2048,11 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Helper function to compute the residuals and, if flag==1, the Jacobian. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03133">3133</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l03134">3134</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="elements_8h_source.html#l02615">oomph::FiniteElement::dim()</a>, <a class="el" href="elements_8cc_source.html#l03266">oomph::FiniteElement::dshape_local_at_knot()</a>, <a class="el" href="element__with__external__element_8h_source.html#l00136">oomph::ElementWithExternalElement::external_element_local_coord()</a>, <a class="el" href="element__with__external__element_8h_source.html#l00107">oomph::ElementWithExternalElement::external_element_pt()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="solid__traction__elements_8h_source.html#l03040">oomph::FSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::Id</a>, <a class="el" href="elements_8h_source.html#l01967">oomph::FiniteElement::integral_pt()</a>, <a class="el" href="elements_8cc_source.html#l03989">oomph::FiniteElement::interpolated_x()</a>, <a class="el" href="elements_8h_source.html#l03909">oomph::SolidFiniteElement::lagrangian_position()</a>, <a class="el" href="refineable__elements_8h_source.html#l00278">oomph::RefineableElement::local_hang_eqn()</a>, <a class="el" href="refineable__elements_8h_source.html#l01005">oomph::RefineableSolidElement::local_position_hang_eqn()</a>, <a class="el" href="nodes_8h_source.html#l00791">oomph::HangInfo::master_node_pt()</a>, <a class="el" href="elements_8h_source.html#l02467">oomph::FiniteElement::nnodal_position_type()</a>, <a class="el" href="elements_8h_source.html#l02214">oomph::FiniteElement::nnode()</a>, <a class="el" href="elements_8h_source.html#l01436">oomph::FiniteElement::nodal_local_eqn()</a>, <a class="el" href="elements_8h_source.html#l02321">oomph::FiniteElement::nodal_position()</a>, <a class="el" href="elements_8h_source.html#l02179">oomph::FiniteElement::node_pt()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a270de9d99a1fcf1d25a6c1017f65fa">oomph::Integral::nweight()</a>, <a class="el" href="elements_8h_source.html#l04141">oomph::SolidFiniteElement::position_local_eqn()</a>, and <a class="el" href="classoomph_1_1Integral.html#ac65335e2aab120b285b3d6c294507b06">oomph::Integral::weight()</a>.</p>
+<p class="reference">References <a class="el" href="elements_8h_source.html#l02615">oomph::FiniteElement::dim()</a>, <a class="el" href="elements_8cc_source.html#l03266">oomph::FiniteElement::dshape_local_at_knot()</a>, <a class="el" href="element__with__external__element_8h_source.html#l00136">oomph::ElementWithExternalElement::external_element_local_coord()</a>, <a class="el" href="element__with__external__element_8h_source.html#l00107">oomph::ElementWithExternalElement::external_element_pt()</a>, <a class="el" href="cfortran_8h_source.html#l00603">i</a>, <a class="el" href="solid__traction__elements_8h_source.html#l03041">oomph::FSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::Id</a>, <a class="el" href="elements_8h_source.html#l01967">oomph::FiniteElement::integral_pt()</a>, <a class="el" href="elements_8cc_source.html#l03989">oomph::FiniteElement::interpolated_x()</a>, <a class="el" href="elements_8h_source.html#l03909">oomph::SolidFiniteElement::lagrangian_position()</a>, <a class="el" href="refineable__elements_8h_source.html#l00278">oomph::RefineableElement::local_hang_eqn()</a>, <a class="el" href="refineable__elements_8h_source.html#l01005">oomph::RefineableSolidElement::local_position_hang_eqn()</a>, <a class="el" href="nodes_8h_source.html#l00791">oomph::HangInfo::master_node_pt()</a>, <a class="el" href="elements_8h_source.html#l02467">oomph::FiniteElement::nnodal_position_type()</a>, <a class="el" href="elements_8h_source.html#l02214">oomph::FiniteElement::nnode()</a>, <a class="el" href="elements_8h_source.html#l01436">oomph::FiniteElement::nodal_local_eqn()</a>, <a class="el" href="elements_8h_source.html#l02321">oomph::FiniteElement::nodal_position()</a>, <a class="el" href="elements_8h_source.html#l02179">oomph::FiniteElement::node_pt()</a>, <a class="el" href="classoomph_1_1Integral.html#a1a270de9d99a1fcf1d25a6c1017f65fa">oomph::Integral::nweight()</a>, <a class="el" href="elements_8h_source.html#l04141">oomph::SolidFiniteElement::position_local_eqn()</a>, and <a class="el" href="classoomph_1_1Integral.html#ac65335e2aab120b285b3d6c294507b06">oomph::Integral::weight()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l03118">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03109">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::fill_in_contribution_to_residuals()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="solid__traction__elements_8h_source.html#l03119">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="solid__traction__elements_8h_source.html#l03110">oomph::RefineableFSIImposeDisplacementByLagrangeMultiplierElement&lt; ELEMENT &gt;::fill_in_contribution_to_residuals()</a>.</p>
 
 </div>
 </div>
@@ -2087,7 +2087,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Mon Dec 21 2026 09:40:25
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 22 2026 17:33:25
         </div>
       </div>
     </footer>

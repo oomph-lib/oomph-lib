@@ -1915,7 +1915,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><div class="compoundTemplParams">template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement.html">class</a> ELEMENT, <a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement.html">unsigned</a> DIM&gt;<br />
 class oomph::RefineableFSISolidTractionElement&lt; ELEMENT, DIM &gt;</div><p><a class="el" href="classoomph_1_1RefineableSolidTractionElement.html" title="A class for elements that allow the imposition of an applied traction in the principle of virtual dis...">RefineableSolidTractionElement</a> "upgraded" to a <a class="el" href="classoomph_1_1FSIWallElement.html" title="This is a base class for all SolidFiniteElements that participate in FSI computations....">FSIWallElement</a> (and thus, by inheritance, a <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a>), so it can be used in FSI. The element is templated by the bulk solid element and the spatial (Eulerian) dimension of the bulk element. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01042">1042</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01043">1043</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa3b729e477187807b8ade53d64200e22" name="aa3b729e477187807b8ade53d64200e22"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa3b729e477187807b8ade53d64200e22">&#9670;&#160;</a></span>RefineableFSISolidTractionElement()</h2>
@@ -1955,7 +1955,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Constructor: Create element as <a class="el" href="classoomph_1_1FSIWallElement.html" title="This is a base class for all SolidFiniteElements that participate in FSI computations....">FSIWallElement</a> (and thus, by inheritance, a <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a>) with DIM-1 Lagrangian and DIM Eulerian coordinates. By default, we assume that the normal vector computed by the underlying <a class="el" href="classoomph_1_1FaceElement.html" title="FaceElements are elements that coincide with the faces of higher-dimensional &quot;bulk&quot; elements....">FaceElement</a> points into the fluid. If this is not the case, overwrite this with the access function <a class="el" href="classoomph_1_1FSISolidTractionElement.html#aaa745c32fe53e76ac0b9d1b00a05fe36" title="Set the normal computed by underlying FaceElement to point out of the fluid.">FSISolidTractionElement::set_normal_pointing_out_of_fluid()</a> Constructor for <a class="el" href="classoomph_1_1GeomObject.html" title="A geometric object is an object that provides a parametrised description of its shape via the functio...">GeomObject</a> is called explicitly because of virtual inheritance! </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01057">1057</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01058">1058</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -1986,7 +1986,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Destructor: empty. </p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01066">1066</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01067">1067</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
 </div>
 </div>
@@ -2031,9 +2031,9 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
 
 <p>Reimplemented from <a class="el" href="classoomph_1_1FiniteElement.html#a0ae7af222af38a0d53bf283dc85bdfea">oomph::FiniteElement</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01071">1071</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="solid__traction__elements_8h_source.html#l01072">1072</a> of file <a class="el" href="solid__traction__elements_8h_source.html">solid_traction_elements.h</a>.</p>
 
-<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00504">oomph::RefineableSolidTractionElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>.</p>
+<p class="reference">References <a class="el" href="solid__traction__elements_8h_source.html#l00505">oomph::RefineableSolidTractionElement&lt; ELEMENT &gt;::fill_in_contribution_to_jacobian()</a>, and <a class="el" href="element__with__external__element_8h_source.html#l00345">oomph::ElementWithExternalElement::fill_in_jacobian_from_external_interaction_by_fd()</a>.</p>
 
 </div>
 </div>
@@ -2068,7 +2068,7 @@ template&lt;<a class="el" href="classoomph_1_1TAdvectionDiffusionReactionElement
     <footer>
       <div class="container">
         <div class="text-muted" style="float:right;">Generated by <a href="http://www.doxygen.org/index.html">
-          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Mon Dec 21 2026 09:40:25
+          <img style="height:18px;" class="footer-img" src="doxygen.png" alt="doxygen"></a> on Tue Dec 22 2026 17:33:25
         </div>
       </div>
     </footer>
