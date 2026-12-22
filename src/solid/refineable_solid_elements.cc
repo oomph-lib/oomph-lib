@@ -1491,7 +1491,7 @@ namespace oomph
             if (this->Incompressible)
             {
               residuals[local_eqn] +=
-                (detG - gamma) * psisp[l] * W * hang_weight;
+                (detG - gamma * gamma) * psisp[l] * W * hang_weight;
 
               // Get Jacobian too?
               if ((flag == 1) || (flag == 3))
