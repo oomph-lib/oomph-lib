@@ -1,8 +1,4 @@
 """Shared logging wrapper for oomph-lib CI helpers.
-
-Delegates to ``scripts/oomph_logger.py`` when running from a full repository
-checkout, and falls back to the same loguru configuration when ``.github`` is
-checked out on its own (e.g. a sparse checkout in CI).
 """
 
 import os
@@ -15,6 +11,8 @@ if (_REPO_SCRIPTS / "oomph_logger.py").is_file() and str(_REPO_SCRIPTS) not in s
     sys.path.insert(0, str(_REPO_SCRIPTS))
 
 try:
+    """Attempt an import of the generic oomph python logger (in future this can become common accross ./scripts),
+       otherwise inehrit a base logger of simillar structure."""
     from oomph_logger import get_logger as _get_logger
 except ImportError:
     from loguru import logger as _base_logger
