@@ -181,7 +181,7 @@ Then rebuild the images. Comments in the manifest files are preserved for docume
 
 The current workflow uses `lukka/get-cmake@latest` with CMake ~3.24.0. Ubuntu 24.04 provides CMake 3.28.3, which is compatible. The image uses the Ubuntu-provided CMake. This uses a non-pinned action which is not safe, this will be refactored in a future PR. 
 
-//TODO @gluk0 Update docs post Githb 
+//TODO @gluk0 Update docs post CI integration on Github.com not just local CI runners for testing. 
 
 ### Updating Base Image
 

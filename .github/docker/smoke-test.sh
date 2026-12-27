@@ -5,9 +5,9 @@ echo "Smoke test baked image....."
 
 FAILURES=0
 echo "## Compiler versions"
-gcc --version | head -n1
-g++ --version | head -n1
-gfortran --version | head -n1
+gcc --version
+g++ --version
+gfortran --version
 echo ""
 
 echo "## CMake"

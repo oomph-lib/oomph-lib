@@ -108,9 +108,8 @@ RUN chmod +x /opt/oomph-ci/smoke-test.sh
 USER oomphci
 RUN /opt/oomph-ci/smoke-test.sh
 
-# ------------------------------------------------------------------------------
-# Final stage
-# ------------------------------------------------------------------------------
+
+# [LAYER] - Basic entrypoint and smoke tests.
 FROM user AS final
 
 # Copy smoke test script (for use after build)
