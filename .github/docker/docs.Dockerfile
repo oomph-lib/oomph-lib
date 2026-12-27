@@ -9,9 +9,6 @@
 ARG UBUNTU_VERSION=24.04
 ARG UBUNTU_DIGEST=sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
-# ------------------------------------------------------------------------------
-# Base stage
-# ------------------------------------------------------------------------------
 FROM ubuntu:${UBUNTU_VERSION}@${UBUNTU_DIGEST} AS base
 
 # OCI labels
@@ -19,7 +16,7 @@ ARG VCS_REF
 ARG BUILD_DATE
 ARG VCS_URL="https://github.com/oomph-lib/oomph-lib"
 
-LABEL org.opencontainers.image.title="oomph-lib documentation toolchain"
+LABEL org.opencontainers.image.title="oomph-lib documentation image"
 LABEL org.opencontainers.image.description="Reproducible Linux documentation build environment for oomph-lib"
 LABEL org.opencontainers.image.source="${VCS_URL}"
 LABEL org.opencontainers.image.revision="${VCS_REF}"
@@ -32,9 +29,7 @@ ENV LANG=C.UTF-8
 ENV LC_ALL=C.UTF-8
 ENV TZ=Etc/UTC
 
-# ------------------------------------------------------------------------------
-# Package installation stage
-# ------------------------------------------------------------------------------
+# [LAYER] - Packages
 FROM base AS packages
 
 # Copy package manifest first to maximize build cache reuse
@@ -46,9 +41,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && rm /tmp/docs-packages.txt
 
-# ------------------------------------------------------------------------------
-# Tooling installation stage
-# ------------------------------------------------------------------------------
+
+# [LAYER] - Tooling
 FROM packages AS tooling
 
 # Create a directory for recording tool versions at build time
@@ -81,9 +75,8 @@ RUN set -e; \
     echo "## Image source revision" >> /opt/oomph-ci/versions.txt; \
     echo "${VCS_REF:-unknown}" >> /opt/oomph-ci/versions.txt
 
-# ------------------------------------------------------------------------------
-# User configuration stage
-# ------------------------------------------------------------------------------
+
+# [LAYER] - Runtime and entrypoint.
 FROM tooling AS user
 
 # Create non-root oomphci user with stable UID/GID

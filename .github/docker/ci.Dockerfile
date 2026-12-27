@@ -1,5 +1,10 @@
 # syntax=docker/dockerfile:1
 
+# ------------------------------------------------------------------------------
+# oomph-lib ci image
+#
+# Provides a reproducible Linux build environment for an oomph-lib base image.
+# ------------------------------------------------------------------------------
 ARG UBUNTU_VERSION=24.04
 ARG UBUNTU_DIGEST=sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 
@@ -10,7 +15,7 @@ ARG VCS_REF
 ARG BUILD_DATE
 ARG VCS_URL="https://github.com/oomph-lib/oomph-lib"
 
-LABEL org.opencontainers.image.title="oomph-lib CI toolchain"
+LABEL org.opencontainers.image.title="oomph-lib CI image"
 LABEL org.opencontainers.image.description="Reproducible Linux CI toolchain for oomph-lib self-tests."
 LABEL org.opencontainers.image.source="${VCS_URL}"
 LABEL org.opencontainers.image.revision="${VCS_REF}"
@@ -31,7 +36,7 @@ COPY .github/docker/apt-packages/ci.txt /tmp/ci-packages.txt
 
 # Update package indexes and install packages in the same layer...
 RUN apt-get update \
-    && xargs -a /tmp/ci-packages.txt apt-get install -y --no-install-recommends \
+    && grep -v '^#' /tmp/ci-packages.txt | grep -v '^[[:space:]]*$' | xargs apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && rm /tmp/ci-packages.txt
 
