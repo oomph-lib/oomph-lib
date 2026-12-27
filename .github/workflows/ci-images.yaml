@@ -1,4 +1,4 @@
-name: CI images
+name: Build and push CI base images
 
 on:
   pull_request:
@@ -59,7 +59,9 @@ jobs:
           docker run --rm -v "$GITHUB_WORKSPACE:/workspace" "$IMAGE" bash -ec '
             test "$(id -un)" = oomphci
             test "$HOME" = /home/oomphci
-            test -w "$HOME" && test -w /workspace
+            test -w "$HOME"
+            test -w /workspace
+            test "$(git config --global --get safe.directory)" = /workspace
             test "$(git rev-parse --show-toplevel)" = /workspace
             bash .github/docker/${{ matrix.image }}-probe.sh
           '
