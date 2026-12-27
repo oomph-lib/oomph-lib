@@ -10,18 +10,6 @@ ARG UBUNTU_DIGEST=sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e79042
 
 FROM ubuntu:${UBUNTU_VERSION}@${UBUNTU_DIGEST} AS base
 
-# OCI labels
-ARG VCS_REF
-ARG BUILD_DATE
-ARG VCS_URL="https://github.com/oomph-lib/oomph-lib"
-
-LABEL org.opencontainers.image.title="oomph-lib documentation image"
-LABEL org.opencontainers.image.description="Reproducible Linux documentation build environment for oomph-lib"
-LABEL org.opencontainers.image.source="${VCS_URL}"
-LABEL org.opencontainers.image.revision="${VCS_REF}"
-LABEL org.opencontainers.image.created="${BUILD_DATE}"
-LABEL org.opencontainers.image.licenses="BSD-3-Clause"
-
 # Environment configuration
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C.UTF-8
@@ -43,6 +31,18 @@ RUN apt-get update \
 
 # [LAYER] - Tooling
 FROM packages AS tooling
+
+# Keep per-build metadata out of the package layer's cache key.
+ARG VCS_REF
+ARG BUILD_DATE
+ARG VCS_URL="https://github.com/oomph-lib/oomph-lib"
+
+LABEL org.opencontainers.image.title="oomph-lib documentation image"
+LABEL org.opencontainers.image.description="Reproducible Linux documentation build environment for oomph-lib"
+LABEL org.opencontainers.image.source="${VCS_URL}"
+LABEL org.opencontainers.image.revision="${VCS_REF}"
+LABEL org.opencontainers.image.created="${BUILD_DATE}"
+LABEL org.opencontainers.image.licenses="BSD-3-Clause"
 
 # Create a directory for recording tool versions at build time
 RUN mkdir -p /opt/oomph-ci
@@ -109,22 +109,13 @@ USER oomphci
 RUN /opt/oomph-ci/docs-smoke-test.sh
 
 # [LAYER] - Entrypoint and final
-FROM user AS final
-
-# Copy smoke test script (for use after build)
-COPY .github/docker/docs-smoke-test.sh /opt/oomph-ci/docs-smoke-test.sh
-RUN chmod +x /opt/oomph-ci/docs-smoke-test.sh
+FROM smoke-test AS final
+USER root
 
 # Copy the start-up wrapper, which runs as root and then re-execs the real command
 # as oomphci once the workspace permissions have been settled.
 COPY .github/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
 RUN chmod +x /opt/oomph-ci/entrypoint.sh
-
-# The wrapper repairs the bind-mounted workspace (which may be owned by an
-# unrelated host uid) and then drops back to the unprivileged oomphci user, so it
-# has to start as root. The image still defaults to oomphci for any process
-# started directly, and the wrapper re-execs the command as oomphci.
-USER root
 
 ENTRYPOINT ["/opt/oomph-ci/entrypoint.sh"]
 

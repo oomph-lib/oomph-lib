@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e
+set -eo pipefail
 echo "Smoke test baked image....."
 
 FAILURES=0
@@ -39,7 +39,7 @@ echo "## Architecture"
 ARCH=$(uname -m)
 echo "Detected: $ARCH"
 if [ "$ARCH" = "x86_64" ]; then
-    echo "rchitecture is as expected (x86_64)"
+    echo "Architecture is as expected (x86_64)"
 elif [ "$ARCH" = "aarch64" ]; then
     echo "Architecture is aarch64"
 else
@@ -55,8 +55,6 @@ else
 fi
 echo ""
 
-
-rm -rf "$TMPDIR"
 
 if [ $FAILURES -eq 0 ]; then
     echo "All smoke tests passed..."

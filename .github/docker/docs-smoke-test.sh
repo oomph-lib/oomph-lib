@@ -1,5 +1,5 @@
 #!/bin/bash
-set -e
+set -eo pipefail
 
 FAILURES=0
 
@@ -16,6 +16,7 @@ doxygen --version
 echo ""
 
 echo "## LaTeX tools"
+kpsewhich listofitems.sty
 if command -v latexmk &>/dev/null; then
     latexmk --version | head -n1
     echo "✓ latexmk found"

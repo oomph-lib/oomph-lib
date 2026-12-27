@@ -23,12 +23,8 @@
 # and the command fails loudly rather than silently producing a half-configured
 # build.
 #
-# NOTE: In reality the  image already defaults to USER oomphci, so in the common case this
-# wrapper only repairs permissions and execs but is approrpriate harderning.
-#
-# The privilege-dropping branch is
-# only taken when the container was explicitly started as root (e.g. to install
-# extra packages on top locally for development for e.g), in which case init-groups is available.
+# Both images start this wrapper as root and run the requested command as
+# oomphci. An explicit non-root --user skips the permission repair and UID change.
 # ------------------------------------------------------------------------------
 
 set -euo pipefail
@@ -41,6 +37,18 @@ if [ "$#" -eq 0 ]; then
     exit 64
 fi
 
+# A bind-mounted repository is owned by the host user, not by oomphci, so git
+# refuses to touch it with "dubious ownership". Register the workspace as a safe
+# directory for oomphci so the generated/untracked-file checks work; this is
+# per-container state and is not baked into the image.
+if [ -e "${WORKSPACE}/.git" ]; then
+    if [ "$(id -u)" -eq 0 ]; then
+        runuser -u "${RUN_USER}" -- git config --global --add safe.directory "${WORKSPACE}"
+    elif [ "$(id -u)" -eq "$(id -u "${RUN_USER}")" ]; then
+        git config --global --add safe.directory "${WORKSPACE}"
+    fi
+fi
+
 # Repair the workspace when we have the privileges to do so.
 if [ "$(id -u)" -eq 0 ] && [ -d "${WORKSPACE}" ]; then
     if ! runuser -u "${RUN_USER}" -- test -w "${WORKSPACE}"; then
@@ -51,7 +59,13 @@ if [ "$(id -u)" -eq 0 ] && [ -d "${WORKSPACE}" ]; then
 fi
 
 # Drop back to the unprivileged default user, if we are not already it.
+# HOME must be reset alongside the uid: this wrapper starts as root so it can
+# repair the workspace, which leaves HOME=/root behind. Tools that write to
+# $HOME (dvips writes ~/.dvipsrc, ccache uses ~/.cache/ccache) would then fail
+# for oomphci, so point HOME at the user's own home directory.
 if [ "$(id -u)" -eq 0 ]; then
+    RUN_HOME="$(getent passwd "${RUN_USER}" | cut -d: -f6)"
+    [ -n "${RUN_HOME}" ] && export HOME="${RUN_HOME}"
     exec setpriv --reuid "$(id -u "${RUN_USER}")" \
         --regid "$(id -g "${RUN_USER}")" --init-groups -- "$@"
 fi

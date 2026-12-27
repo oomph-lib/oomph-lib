@@ -11,6 +11,10 @@ ghostscript
 # pdflatex cannot write a font cache and emits "No writable cache directories".
 fontconfig
 
+# listofitems.sty is required by the Doxygen refman style but ships in
+# texlive-plain-generic, not in texlive-latex-extra.
+texlive-plain-generic
+
 # doc/CMakeLists.txt declares project(doc LANGUAGES C CXX Fortran) needs compilers.
 gcc
 g++

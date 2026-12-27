@@ -1,0 +1,110 @@
+name: CI images
+
+on:
+  pull_request:
+    paths: &image-paths
+      - ".dockerignore"
+      - ".github/docker/**"
+      - ".github/workflows/ci-images.yaml"
+  push:
+    branches: [main]
+    paths: *image-paths
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test oomph-${{ matrix.image }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [ci, docs]
+    env:
+      IMAGE: oomph-${{ matrix.image }}:test
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Record build date
+        run: echo "BUILD_DATE=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
+
+      - name: Build and load image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: .github/docker/${{ matrix.image }}.Dockerfile
+          platforms: linux/amd64
+          load: true
+          tags: ${{ env.IMAGE }}
+          build-args: |
+            VCS_REF=${{ github.sha }}
+            VCS_URL=${{ github.server_url }}/${{ github.repository }}
+            BUILD_DATE=${{ env.BUILD_DATE }}
+          cache-from: type=gha,scope=oomph-${{ matrix.image }}
+          cache-to: type=gha,scope=oomph-${{ matrix.image }},mode=max
+          no-cache: ${{ github.event_name == 'workflow_dispatch' }}
+
+      - name: Test entrypoint and run build probe
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/workspace" "$IMAGE" bash -ec '
+            test "$(id -un)" = oomphci
+            test "$HOME" = /home/oomphci
+            test -w "$HOME" && test -w /workspace
+            test "$(git rev-parse --show-toplevel)" = /workspace
+            bash .github/docker/${{ matrix.image }}-probe.sh
+          '
+
+      - name: Save tested image
+        if: &publish ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: docker save "$IMAGE" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
+
+      - name: Upload tested image
+        if: *publish
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: oomph-${{ matrix.image }}
+          path: ${{ runner.temp }}/image.tar.gz
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    name: Publish oomph-${{ matrix.image }}
+    if: *publish
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    strategy:
+      matrix:
+        image: [ci, docs]
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: oomph-${{ matrix.image }}
+          path: ${{ runner.temp }}
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push revision and latest tags
+        run: |
+          docker load --input "$RUNNER_TEMP/image.tar.gz"
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/oomph-${{ matrix.image }}"
+          docker tag "oomph-${{ matrix.image }}:test" "$image:sha-$GITHUB_SHA"
+          docker tag "$image:sha-$GITHUB_SHA" "$image:latest"
+          docker push "$image:sha-$GITHUB_SHA"
+          docker push "$image:latest"
