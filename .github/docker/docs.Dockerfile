@@ -3,7 +3,6 @@
 # oomph-lib documentation image
 #
 # Provides a reproducible Linux build environment for documentation generation.
-# Includes TeX Live, Doxygen, and supporting tools. Base image pinned by digest.
 # ------------------------------------------------------------------------------
 
 ARG UBUNTU_VERSION=24.04
