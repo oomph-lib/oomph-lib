@@ -103,6 +103,18 @@ RUN groupadd -g 1001 oomphci \
 # Set the default work directory for ci runner.
 WORKDIR /workspace
 
+# ccache defaults its cache to $HOME/.cache/ccache, which for the oomphci user is
+# not writable once the repository is mounted. Point it at a directory owned by
+# oomphci so '--enable-ccache' works without the caller passing CCACHE_DIR.
+ENV CCACHE_DIR=/var/cache/ccache \
+    CCACHE_NOHASHDIR=true \
+    CCACHE_COMPRESS=true
+
+# Create the cache directory and hand it to oomphci.
+RUN mkdir -p "${CCACHE_DIR}" \
+    && chown -R oomphci:oomphci "${CCACHE_DIR}" \
+    && chmod -R 775 "${CCACHE_DIR}"
+
 # Make /workspace itself group-writable with the setgid bit, so anything created
 # directly in it inherits an owner group oomphci can write to.
 RUN chown -R oomphci:oomphci /workspace \
