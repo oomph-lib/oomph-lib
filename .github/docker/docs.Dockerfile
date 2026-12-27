@@ -96,9 +96,6 @@ WORKDIR /workspace
 RUN chown -R oomphci:oomphci /workspace \
     && chmod 2775 /workspace
 
-# ------------------------------------------------------------------------------
-# Smoke test stage
-# ------------------------------------------------------------------------------
 FROM user AS smoke-test
 
 # Copy smoke test script
@@ -111,9 +108,7 @@ RUN chmod +x /opt/oomph-ci/docs-smoke-test.sh
 USER oomphci
 RUN /opt/oomph-ci/docs-smoke-test.sh
 
-# ------------------------------------------------------------------------------
-# Final stage
-# ------------------------------------------------------------------------------
+# [LAYER] - Entrypoint and final
 FROM user AS final
 
 # Copy smoke test script (for use after build)
@@ -125,10 +120,16 @@ RUN chmod +x /opt/oomph-ci/docs-smoke-test.sh
 COPY .github/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
 RUN chmod +x /opt/oomph-ci/entrypoint.sh
 
+# The wrapper repairs the bind-mounted workspace (which may be owned by an
+# unrelated host uid) and then drops back to the unprivileged oomphci user, so it
+# has to start as root. The image still defaults to oomphci for any process
+# started directly, and the wrapper re-execs the command as oomphci.
+USER root
+
 ENTRYPOINT ["/opt/oomph-ci/entrypoint.sh"]
 
-# Set the default user
-USER oomphci
+# Default user for everything the entrypoint execs.
+ENV OOMPH_RUN_USER=oomphci
 
 # Default command: print versions (non-destructive)
 CMD ["cat", "/opt/oomph-ci/versions.txt"]

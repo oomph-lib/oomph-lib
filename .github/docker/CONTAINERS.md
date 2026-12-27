@@ -1,6 +1,6 @@
 # Containerization design decisions and patterns
 
-1. **CI Image** (`oomph-ci`) - Toolchain for self-tests and third-party library builds, a standard runner image to cache underlying system depedencies in continuous integration to reduce laterncy and improve pinning. 
+1. **CI Image** (`oomph-ci`) - Toolchain for self-tests and third-party library builds, a standard runner image to cache underlying system depedencies in continuous integration to reduce laterncy and improve pinning accross the project.
 2. **Docs Image** (`oomph-docs`) - Documentation build environment with TeX Live and Doxygen, again with the sole purpose of caching and layering depedencies instead of pulling them each time. 
 
 Both images are built from a pinned Ubuntu 24.04 base (pinned by digest for reproducibility and to prevent supply chain attacks), this is pinned using `UBUNTU_DIGEST` Docker ARG and is common accross both images. 
@@ -179,9 +179,7 @@ Then rebuild the images. Comments in the manifest files are preserved for docume
 
 ### Updating CMake Version
 
-The current workflow uses `lukka/get-cmake@latest` with CMake ~3.24.0. Ubuntu 24.04 provides CMake 3.28.3, which is compatible. The image uses the Ubuntu-provided CMake. This uses a non-pinned action which is not safe, this will be refactored in a future PR. 
-
-//TODO @gluk0 Update docs post CI integration on Github.com not just local CI runners for testing. 
+The current workflow uses `lukka/get-cmake@latest` with CMake ~3.24.0. Ubuntu 24.04 provides CMake 3.28.3, which is compatible. The image uses the Ubuntu-provided CMake. This uses a non-pinned action which is not safe, this will be refactored in a future PR and can be deferred into an abstract action workflow for 'setup' once I get to that, keeping things dry.
 
 ### Updating Base Image
 
