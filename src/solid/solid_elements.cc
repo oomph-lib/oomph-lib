@@ -355,15 +355,6 @@ namespace oomph
       DenseMatrix<double> sigma(DIM);
       get_stress(g, G, sigma);
 
-      // Add pre-stress
-      for (unsigned i = 0; i < DIM; i++)
-      {
-        for (unsigned j = 0; j < DIM; j++)
-        {
-          sigma(i, j) += this->prestress(i, j, interpolated_xi);
-        }
-      }
-
       // Get stress derivative by FD only needed for Jacobian
       //-----------------------------------------------------
 
@@ -403,6 +394,15 @@ namespace oomph
         // Get the "upper triangular" entries of the derivatives of the stress
         // tensor with respect to G
         this->get_d_stress_dG_upper(g, G, sigma, d_stress_dG);
+      }
+
+      // Add pre-stress.
+      for (unsigned i = 0; i < DIM; i++)
+      {
+        for (unsigned j = 0; j < DIM; j++)
+        {
+          sigma(i, j) += this->prestress(i, j, interpolated_xi);
+        }
       }
 
       //=====EQUATIONS OF ELASTICITY FROM PRINCIPLE OF VIRTUAL
