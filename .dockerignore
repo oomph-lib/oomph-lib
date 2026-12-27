@@ -50,6 +50,19 @@ dist/
 .ccache/
 .oomph-build-cache/
 
+# Presets/scripts generated at configure time by oomph_build.py
+CMakeUserPresets.json
+external_distributions/CMakeUserPresets.json
+demo_drivers/CMakeUserPresets.json
+
+# Build/install trees produced by oomph_build.py
+install/
+external_distributions/install/
+
+# Container-only: never bake these into the image
+.dockerignore
+Dockerfile.local
+
 # Local artifacts
 *.o
 *.a

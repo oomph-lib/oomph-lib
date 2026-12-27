@@ -94,13 +94,22 @@ FROM tooling AS user
 RUN groupadd -g 1001 oomphci \
     && useradd -u 1001 -g 1001 -m -s /bin/bash oomphci
 
+# The repository is bind-mounted into the container rather than copied into the
+# image, so its ownership and directory modes come from the host. oomphci needs to
+# be able to create build/, install/ and CMakeUserPresets.json inside that tree,
+# so the start-up wrapper in the final stage makes the workspace group-writable
+# and, when it has the privileges, hands group ownership to oomphci.
+
 # Set the default work directory for ci runner.
 WORKDIR /workspace
 
-# Allow the non-root user to write to workspace
-RUN chown -R oomphci:oomphci /workspace
+# Make /workspace itself group-writable with the setgid bit, so anything created
+# directly in it inherits an owner group oomphci can write to.
+RUN chown -R oomphci:oomphci /workspace \
+    && chmod 2775 /workspace
 
 
+# [LAYER] - Prepare the workspace entrypoint and run the build-time smoke test.
 FROM user AS smoke-test
 
 # Copy smoke test script
@@ -114,12 +123,23 @@ USER oomphci
 RUN /opt/oomph-ci/smoke-test.sh
 
 
-# [LAYER] - Basic entrypoint and smoke tests.
+# [LAYER] - Final image.
+#
+# A bind-mounted repository carries the host's ownership and directory modes, so
+# the permissions needed for a non-root build are applied at container start
+# instead of being baked into an image layer.
 FROM user AS final
 
 # Copy smoke test script (for use after build)
 COPY .github/docker/smoke-test.sh /opt/oomph-ci/smoke-test.sh
 RUN chmod +x /opt/oomph-ci/smoke-test.sh
+
+# Copy the start-up wrapper, which runs as root and then re-execs the real command
+# as oomphci once the workspace permissions have been settled.
+COPY .github/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
+RUN chmod +x /opt/oomph-ci/entrypoint.sh
+
+ENTRYPOINT ["/opt/oomph-ci/entrypoint.sh"]
 
 # Set the default user
 USER oomphci
