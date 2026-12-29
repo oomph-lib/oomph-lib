@@ -1,0 +1,81 @@
+name: CI / Linux
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "0 0 1 * *"
+
+  push:
+    branches: [main]
+    paths: &self_test_paths
+      - ".github/workflows/linux-self-tests.yaml"
+      - ".github/workflows/resolve-ci-image.yaml"
+      - ".github/workflows/reusable-self-tests.yaml"
+      - ".github/image-digest.yaml"
+      - "cmake/**"
+      - "CMakeLists.txt"
+      - "CMakePresets.json"
+      - "demo_drivers/**"
+      - "external_distributions/CMakeLists.txt"
+      - "external_distributions/cmake/**"
+      - "external_src/**"
+      - "oomph_build.py"
+      - "scripts/**"
+      - "src/**"
+      - "!**/.gitignore"
+      - "!**/README.md"
+      - "!**/Makefile.am"
+
+  pull_request:
+    branches:
+      - main
+      - next_release
+    paths: *self_test_paths
+
+jobs:
+  resolve-image:
+    uses: ./.github/workflows/resolve-ci-image.yaml
+
+  self-tests:
+    name: Linux self-tests (MPI=${{ matrix.enable-mpi }}; TPL=${{ matrix.extended-tpls }})
+    needs: resolve-image
+    strategy:
+      fail-fast: false
+      matrix:
+        enable-mpi: ["OFF", "ON"]
+        extended-tpls: ["OFF", "ON"]
+
+    uses: ./.github/workflows/reusable-self-tests.yaml
+    with:
+      runner: ubuntu-24.04
+      container-image: ${{ needs.resolve-image.outputs.image-ref }}
+      enable-mpi: ${{ matrix.enable-mpi }}
+      extended-tpls: ${{ matrix.extended-tpls }}
+      mumps-version: "5.8.1"
+      mode: full
+
+  aggregate-gate:
+    name: CI / Linux
+    if: always()
+    needs: [resolve-image, self-tests]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check results
+        run: |
+          set -euo pipefail
+          IMAGE_RESULT="${{ needs.resolve-image.result }}"
+          SELF_RESULT="${{ needs.self-tests.result }}"
+
+          echo "resolve-image: $IMAGE_RESULT"
+          echo "self-tests: $SELF_RESULT"
+
+          if [ "$IMAGE_RESULT" != "success" ] || [ "$SELF_RESULT" != "success" ]; then
+            echo "::error::Linux CI failed"
+            exit 1
+          fi
+          echo "Linux CI passed"

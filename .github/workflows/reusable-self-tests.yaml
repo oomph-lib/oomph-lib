@@ -1,0 +1,427 @@
+name: Reusable self-tests
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: GitHub runner label (e.g. ubuntu-24.04, macos-15)
+        required: true
+        type: string
+      container-image:
+        description: Exact image reference by digest, or empty for native runner
+        required: false
+        type: string
+        default: ""
+      enable-mpi:
+        description: "OOMPH_ENABLE_MPI value: ON or OFF"
+        required: true
+        type: string
+      extended-tpls:
+        description: "Build the extended Hypre/MUMPS/Trilinos set: ON or OFF"
+        required: true
+        type: string
+      test-directory:
+        description: Optional demo_drivers-relative CTest directory for selected mode
+        required: false
+        type: string
+        default: ""
+      mode:
+        description: "full or selected"
+        required: false
+        type: string
+        default: full
+      mumps-version:
+        description: MUMPS upstream version (e.g. 5.8.1)
+        required: true
+        type: string
+      test-jobs:
+        description: "Optional CTest parallelism override (capped by platform logic)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CTEST_OUTPUT_ON_FAILURE: 1
+  OOMPH_DELETE_VALIDATION_DIRECTORY_AFTER_SUCCESSFUL_TEST: "yes"
+  OMPI_MCA_rmaps_base_oversubscribe: 1
+
+jobs:
+  validate-inputs:
+    runs-on: ubuntu-latest
+    outputs:
+      effective-mpi: ${{ inputs.enable-mpi }}
+      effective-tpls: ${{ inputs.extended-tpls }}
+      effective-mode: ${{ inputs.mode }}
+      effective-test-dir: ${{ inputs.test-directory }}
+    steps:
+      - name: Validate workflow inputs
+        env:
+          RUNNER_LABEL: ${{ inputs.runner }}
+          CONTAINER_IMAGE: ${{ inputs.container-image }}
+          ENABLE_MPI: ${{ inputs.enable-mpi }}
+          EXTENDED_TPLS: ${{ inputs.extended-tpls }}
+          TEST_DIRECTORY: ${{ inputs.test-directory }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+
+          [[ "$RUNNER_LABEL" =~ ^(ubuntu-24\.04|ubuntu-24\.04-arm|macos-15|macos-latest)$ ]] || {
+            echo "::error::runner '$RUNNER_LABEL' not allowed"; exit 1; }
+          [[ "$ENABLE_MPI" =~ ^(ON|OFF)$ ]] || { echo "::error::enable-mpi must be ON/OFF"; exit 1; }
+          [[ "$EXTENDED_TPLS" =~ ^(ON|OFF)$ ]] || { echo "::error::extended-tpls must be ON/OFF"; exit 1; }
+          [[ "$MODE" =~ ^(full|selected)$ ]] || { echo "::error::mode must be full/selected"; exit 1; }
+
+          if [ "$MODE" = "selected" ] && [ -z "$TEST_DIRECTORY" ]; then
+            echo "::error::selected mode requires non-empty test-directory"; exit 1
+          fi
+          if [ "$MODE" = "full" ] && [ -n "$TEST_DIRECTORY" ]; then
+            echo "::error::full mode rejects test-directory"; exit 1
+          fi
+
+          if [[ "$RUNNER_LABEL" =~ ^macos ]] && [ -n "$CONTAINER_IMAGE" ]; then
+            echo "::error::container-image must be empty for macOS"; exit 1
+          fi
+          [ -z "$CONTAINER_IMAGE" ] || [[ "$CONTAINER_IMAGE" =~ ^[^[:space:]]+@sha256:[0-9a-f]{64}$ ]] || {
+            echo "::error::container-image must have @sha256: digest"; exit 1; }
+
+  cache-mumps:
+    needs: validate-inputs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/actions/cache-mumps
+          persist-credentials: false
+
+      - uses: ./.github/actions/cache-mumps
+        with:
+          mumps-version: ${{ inputs.mumps-version }}
+
+  self-tests:
+    needs: cache-mumps
+    runs-on: ${{ inputs.runner }}
+    container:
+      image: ${{ inputs.container-image }}
+      options: --shm-size=1g
+      env:
+        OMPI_ALLOW_RUN_AS_ROOT: 1
+        OMPI_ALLOW_RUN_AS_ROOT_CONFIRM: 1
+        OMPI_MCA_btl_vader_single_copy_mechanism: none
+    timeout-minutes: 120
+
+    outputs:
+      ctest-outcome: ${{ steps.demo-drivers.outcome }}
+      ccache-cache-hit: ${{ steps.ccache-cache.outputs.cache-hit }}
+      tpl-cache-hit: ${{ steps.tpl-cache.outputs.cache-hit }}
+      validation-artifact: ${{ steps.upload-validation.outputs.artifact-url }}
+
+    steps:
+      - name: Check out oomph-lib repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install native Linux dependencies
+        if: startsWith(inputs.runner, 'ubuntu') && inputs.container-image == ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran ninja-build ccache
+
+      - name: Install MPI dependencies (if required)
+        if: inputs.enable-mpi == 'ON' && startsWith(inputs.runner, 'ubuntu') && inputs.container-image == ''
+        run: |
+          sudo apt-get install -y openmpi-bin libopenmpi-dev
+
+      - name: Install macOS dependencies
+        if: startsWith(inputs.runner, 'macos')
+        run: |
+          brew install ninja fd openblas ccache && brew reinstall gcc
+
+      - name: Install macOS MPI dependencies (if required)
+        if: inputs.enable-mpi == 'ON' && startsWith(inputs.runner, 'macos')
+        run: brew install open-mpi
+
+      - name: Verify container runtime
+        if: inputs.container-image != ''
+        run: |
+          id
+          test -w "$GITHUB_WORKSPACE"
+          test -w "$HOME"
+          cmake --version
+          ninja --version
+          python3 --version
+          gcc --version
+          ccache --version
+          if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+            mpirun --version
+          fi
+          df -h /dev/shm
+
+      - name: Restore MUMPS tarball
+        uses: ./.github/actions/restore-mumps
+        with:
+          mumps-version: ${{ inputs.mumps-version }}
+
+      - name: Configure ccache
+        run: |
+          CCACHE_PATH="${GITHUB_WORKSPACE}/.oomph-build-cache"
+          mkdir -p "$CCACHE_PATH"
+          echo "CCACHE_DIR=$CCACHE_PATH" >> "$GITHUB_ENV"
+          echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          echo "CCACHE_MAXSIZE=500M" >> "$GITHUB_ENV"
+          echo "CCACHE_COMPRESS=true" >> "$GITHUB_ENV"
+
+      - name: Restore ccache
+        id: ccache-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ github.workspace }}/.oomph-build-cache
+          key: &ccache_key ccache-${{ runner.os }}-${{ runner.arch }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.mode }}
+          restore-keys: ccache-${{ runner.os }}-${{ runner.arch }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-
+
+      - name: Reset ccache stats
+        run: ccache -z
+
+      - name: Get CMake v3.24
+        if: inputs.container-image == ''
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "~3.24.0"
+
+      - name: Check CMake version
+        run: cmake --version
+
+      - name: Record dependency versions
+        id: deps
+        env:
+          CONTAINER_IMAGE: ${{ inputs.container-image }}
+        run: |
+          set -euo pipefail
+          DEPS="deps.txt"
+
+          if [[ "${{ runner.os }}" = "Linux" ]]; then
+            . /etc/os-release
+            {
+              echo "os=$ID os_version=$VERSION_ID arch=$(uname -m)"
+              dpkg -s gfortran | grep Version | awk '{print "gfortran="$2}'
+              cc --version | head -n1
+              c++ --version | head -n1
+              dpkg -s libc6 | grep Version | awk '{print "pthread="$2}'
+              if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+                dpkg -s openmpi-bin | grep Version | awk '{print "openmpi-bin="$2}'
+                dpkg -s libopenmpi-dev | grep Version | awk '{print "libopenmpi-dev="$2}'
+              fi
+              if [ -n "$CONTAINER_IMAGE" ]; then
+                echo "container_image=$CONTAINER_IMAGE"
+              fi
+            } > "$DEPS"
+          else
+            {
+              echo "os=$(sw_vers -productName) arch=$(uname -m)"
+              brew list --versions openblas
+              cc --version | head -n1
+              c++ --version | head -n1
+              if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+                brew list --versions open-mpi
+              fi
+            } > "$DEPS"
+          fi
+
+          cat "$DEPS"
+          echo "hash=$(sha256sum "$DEPS" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore TPL cache
+        id: tpl-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            external_distributions/install
+            external_distributions/install/cmake_flags_for_oomph_lib.txt
+            external_distributions/install/cmake_flags_for_oomph_lib.json
+          key: tpl-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-${{ steps.deps.outputs.hash }}-${{ hashFiles('external_distributions/CMakeLists.txt', 'external_distributions/cmake/*.cmake') }}
+
+      - name: Build third-party libraries
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          MPI="${{ inputs.enable-mpi }}"
+          TPLS="${{ inputs.extended-tpls }}"
+
+          ARGS=(
+            --enable-ccache --OOMPH_ENABLE_MPI="$MPI"
+            --ext-OOMPH_BUILD_CGAL=ON --ext-OOMPH_BUILD_SUPERLU_DIST="$MPI"
+            --ext-OOMPH_BUILD_HYPRE="$TPLS" --ext-OOMPH_BUILD_MUMPS="$TPLS"
+            --ext-OOMPH_BUILD_TRILINOS="$TPLS"
+            --ext-OOMPH_MUMPS_TARBALL_PATH="$OOMPH_MUMPS_TARBALL_PATH"
+            --no-build-oomph --verbose
+          )
+          [[ "${{ runner.os }}" = "Linux" ]] \
+            && ARGS+=(--ext-OOMPH_BUILD_OPENBLAS=ON) \
+            || ARGS+=(--ext-OOMPH_USE_OPENBLAS_FROM="$(brew --prefix openblas)")
+
+          python3 oomph_build.py "${ARGS[@]}"
+
+      - name: Rename TPL build logs
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        run: |
+          [ -d external_distributions/build/logs ] && \
+            mv external_distributions/build/logs "tpl_build_logs-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}"
+
+      - name: Upload TPL build logs
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tpl_build_logs-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}
+          path: ./tpl_build_logs-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}/
+          compression-level: 6
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Remove TPL build directory
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: rm -rf external_distributions/build
+
+      - name: Build oomph-lib
+        run: |
+          python3 oomph_build.py \
+            --enable-ccache \
+            --oomph-OOMPH_ENABLE_MPI_OVERSUBSCRIPTION="${{ inputs.enable-mpi }}" \
+            --no-build-tpl --verbose
+
+      - name: Remove main build directory
+        continue-on-error: true
+        run: rm -rf build
+
+      - name: Configure demo drivers
+        run: |
+          cmake -G Ninja \
+            -S demo_drivers \
+            -B demo_drivers/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            --log-level=VERBOSE
+
+      - name: Run self-tests
+        id: demo-drivers
+        env:
+          TEST_JOBS: ${{ inputs.test-jobs }}
+          TEST_DIRECTORY: ${{ inputs.test-directory }}
+        run: |
+          set -euo pipefail
+
+          if [ -n "$TEST_JOBS" ]; then
+            JOBS="$TEST_JOBS"
+          else
+            RAW=$([[ "${{ runner.os }}" = "Linux" ]] && nproc || sysctl -n hw.logicalcpu)
+            JOBS=$((RAW > 8 ? 8 : RAW))
+          fi
+          echo "CTest parallelism: $JOBS"
+
+          if [ "${{ inputs.mode }}" = "selected" ]; then
+            TEST_DIR="demo_drivers/build/$TEST_DIRECTORY"
+            [ -f "$TEST_DIR/CTestTestfile.cmake" ] || { echo "::error::Invalid test dir: $TEST_DIR"; exit 1; }
+            ctest --preset ci --test-dir "$TEST_DIR" --no-tests=error -j "$JOBS"
+          else
+            ctest --preset ci --test-dir demo_drivers/build -j "$JOBS"
+          fi
+
+          python3 .github/generate_validation_log_summary.py validation.log
+
+      - name: Print disk usage after self-tests
+        if: always()
+        continue-on-error: true
+        run: |
+          df -h .
+          du -sk demo_drivers/build/* 2>/dev/null | sort -n | tail -30 | \
+            awk '{printf "%8.1f MiB  %s\n", $1/1024, $2}'
+
+      - name: Remove demo driver build directory
+        continue-on-error: true
+        run: rm -rf demo_drivers/build
+
+      - name: Print ccache stats
+        if: always()
+        run: ccache -s
+
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ github.workspace }}/.oomph-build-cache
+          key: *ccache_key
+
+      - name: Save TPL cache
+        if: steps.tpl-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            external_distributions/install
+            external_distributions/install/cmake_flags_for_oomph_lib.txt
+            external_distributions/install/cmake_flags_for_oomph_lib.json
+          key: tpl-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-${{ steps.deps.outputs.hash }}-${{ hashFiles('external_distributions/CMakeLists.txt', 'external_distributions/cmake/*.cmake') }}
+
+      - name: Upload CTest failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctest-logs-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}
+          path: demo_drivers/build/Testing/Temporary/
+          compression-level: 6
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Rename validation log
+        if: always()
+        run: |
+          [ -f validation.log ] && mv validation.log "validation-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}.log"
+
+      - name: Upload validation log
+        id: upload-validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}.log
+          path: ./validation-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}.log
+          compression-level: 6
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Summarise validation for GitHub
+        if: always()
+        run: |
+          LOG="validation-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}.log"
+          [ -f "$LOG" ] && python3 .github/generate_validation_log_summary.py "$LOG" --print-markdown-table >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write step summary metadata
+        if: always()
+        run: |
+          {
+            echo "## Self-test Summary"
+            echo "| Field | Value |"
+            echo "|:------|:------|"
+            echo "| OS | ${{ runner.os }} (${{ runner.arch }}) |"
+            echo "| Runner | ${{ inputs.runner }} |"
+            echo "| Container | ${{ inputs.container-image || 'native' }} |"
+            echo "| MPI | ${{ inputs.enable-mpi }} |"
+            echo "| Extended TPLs | ${{ inputs.extended-tpls }} |"
+            echo "| Mode | ${{ inputs.mode }} |"
+            echo "| CTest outcome | ${{ steps.demo-drivers.outcome }} |"
+            echo "| ccache hit | ${{ steps.ccache-cache.outputs.cache-hit || 'miss' }} |"
+            echo "| TPL cache hit | ${{ steps.tpl-cache.outputs.cache-hit || 'miss' }} |"
+            echo "| ccache dir | ${CCACHE_DIR:-unset} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Propagate CTest status
+        if: steps.demo-drivers.outcome == 'failure'
+        run: exit 8
