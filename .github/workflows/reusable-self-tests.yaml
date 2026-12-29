@@ -1,10 +1,9 @@
---- # ------------------------------------------------------------------------------
 # Reusable self-test workflow for oomph-lib.
-#
-# Owns a single matrix case (option 2): the caller supplies runner, container
-# image, MPI/TPL flags, and test-selection parameters. The caller owns the
-# four-way matrix so that aggregate gates can express OS-level concerns cleanly.
-# ------------------------------------------------------------------------------
+# Owns a single matrix case: the caller supplies runner, container
+# image, MPI/TPL flags, and test-selection parameters.
+
+# The caller owns the four-way matrix so that aggregate gates can express OS-level concerns cleanly.
+
 
 name: Reusable self-tests
 
@@ -195,9 +194,6 @@ jobs:
           cat "$DEPS"
           echo "hash=$(sha256sum "$DEPS" | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      # ------------------------------------------------------------------
-      # THIRD-PARTY LIBRARIES
-      # ------------------------------------------------------------------
       - name: Restore TPL cache
         id: tpl-cache
         uses: actions/cache/restore@v4
@@ -307,9 +303,6 @@ jobs:
         continue-on-error: true
         run: rm -rf demo_drivers/build
 
-      # ------------------------------------------------------------------
-      # UPLOAD ARTIFACTS AND SAVE CACHES
-      # ------------------------------------------------------------------
       - name: Print ccache stats
         if: always()
         run: ccache -s
