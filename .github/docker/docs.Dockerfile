@@ -1,0 +1,126 @@
+# syntax=docker/dockerfile:1
+# ------------------------------------------------------------------------------
+# oomph-lib documentation image
+#
+# Provides a reproducible Linux build environment for documentation generation.
+# ------------------------------------------------------------------------------
+
+ARG UBUNTU_VERSION=24.04
+ARG UBUNTU_DIGEST=sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+
+FROM ubuntu:${UBUNTU_VERSION}@${UBUNTU_DIGEST} AS base
+
+# Environment configuration
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+ENV TZ=Etc/UTC
+
+# [LAYER] - Packages
+FROM base AS packages
+
+# Copy package manifest first to maximize build cache reuse
+COPY .github/docker/apt-packages/docs.txt /tmp/docs-packages.txt
+
+# Update package indexes and install packages in the same layer
+RUN apt-get update \
+    && grep -v '^#' /tmp/docs-packages.txt | grep -v '^[[:space:]]*$' | xargs apt-get install -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm /tmp/docs-packages.txt
+
+
+# [LAYER] - Tooling
+FROM packages AS tooling
+
+# Keep per-build metadata out of the package layer's cache key.
+ARG VCS_REF
+ARG BUILD_DATE
+ARG VCS_URL="https://github.com/oomph-lib/oomph-lib"
+
+LABEL org.opencontainers.image.title="oomph-lib documentation image"
+LABEL org.opencontainers.image.description="Reproducible Linux documentation build environment for oomph-lib"
+LABEL org.opencontainers.image.source="${VCS_URL}"
+LABEL org.opencontainers.image.revision="${VCS_REF}"
+LABEL org.opencontainers.image.created="${BUILD_DATE}"
+LABEL org.opencontainers.image.licenses="BSD-3-Clause"
+
+# Create a directory for recording tool versions at build time
+RUN mkdir -p /opt/oomph-ci
+
+# Record tool versions in /opt/oomph-ci/versions.txt
+RUN set -e; \
+    echo "# oomph-lib documentation image tool versions" > /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## OS Release" >> /opt/oomph-ci/versions.txt; \
+    cat /etc/os-release >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Architecture" >> /opt/oomph-ci/versions.txt; \
+    uname -m >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Build tools" >> /opt/oomph-ci/versions.txt; \
+    cmake --version | head -n1 >> /opt/oomph-ci/versions.txt; \
+    ninja --version >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Documentation" >> /opt/oomph-ci/versions.txt; \
+    doxygen --version >> /opt/oomph-ci/versions.txt; \
+    latexmk --version | head -n1 >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Python" >> /opt/oomph-ci/versions.txt; \
+    python3 --version >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Utilities" >> /opt/oomph-ci/versions.txt; \
+    git --version >> /opt/oomph-ci/versions.txt; \
+    echo "" >> /opt/oomph-ci/versions.txt; \
+    echo "## Image source revision" >> /opt/oomph-ci/versions.txt; \
+    echo "${VCS_REF:-unknown}" >> /opt/oomph-ci/versions.txt
+
+
+# [LAYER] - Runtime and entrypoint.
+FROM tooling AS user
+
+# Create non-root oomphci user with stable UID/GID
+RUN groupadd -g 1001 oomphci \
+    && useradd -u 1001 -g 1001 -m -s /bin/bash oomphci
+
+# The repository is bind-mounted into the container rather than copied into the
+# image, so its ownership and directory modes come from the host. oomphci needs
+# to be able to create doc/build/ and the generated html byproducts inside that
+# tree, so the start-up wrapper in the final stage makes the workspace
+# group-writable and, when it has the privileges, hands group ownership to oomphci.
+
+# Set the default work directory
+WORKDIR /workspace
+
+# Make /workspace itself group-writable with the setgid bit, so anything created
+# directly in it inherits an owner group oomphci can write to.
+RUN chown -R oomphci:oomphci /workspace \
+    && chmod 2775 /workspace
+
+FROM user AS smoke-test
+
+# Copy smoke test script
+COPY .github/docker/docs-smoke-test.sh /opt/oomph-ci/docs-smoke-test.sh
+
+# Make it executable
+RUN chmod +x /opt/oomph-ci/docs-smoke-test.sh
+
+# Run the smoke test as the non-root user
+USER oomphci
+RUN /opt/oomph-ci/docs-smoke-test.sh
+
+# [LAYER] - Entrypoint and final
+FROM smoke-test AS final
+USER root
+
+# Copy the start-up wrapper, which runs as root and then re-execs the real command
+# as oomphci once the workspace permissions have been settled.
+COPY .github/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
+RUN chmod +x /opt/oomph-ci/entrypoint.sh
+
+ENTRYPOINT ["/opt/oomph-ci/entrypoint.sh"]
+
+# Default user for everything the entrypoint execs.
+ENV OOMPH_RUN_USER=oomphci
+
+# Default command: print versions (non-destructive)
+CMD ["cat", "/opt/oomph-ci/versions.txt"]
