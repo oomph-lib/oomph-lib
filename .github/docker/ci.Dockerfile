@@ -42,7 +42,7 @@ LABEL org.opencontainers.image.description="Reproducible Linux CI toolchain for 
 LABEL org.opencontainers.image.source="${VCS_URL}"
 LABEL org.opencontainers.image.revision="${VCS_REF}"
 LABEL org.opencontainers.image.created="${BUILD_DATE}"
-LABEL org.opencontainers.image.licenses="BSD-3-Clause"
+LABEL org.opencontainers.image.licenses="LGPL-2.1-or-later"
 
 # Create a directory for recording tool versions at build time
 RUN mkdir -p /opt/oomph-ci
