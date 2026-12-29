@@ -29,17 +29,17 @@ jobs:
     env:
       IMAGE: oomph-${{ matrix.image }}:test
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
 
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
 
       - name: Record build date
         run: echo "BUILD_DATE=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
 
       - name: Build and load image
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
         with:
           context: .
           file: .github/docker/${{ matrix.image }}.Dockerfile
@@ -73,7 +73,7 @@ jobs:
 
       - name: Upload tested image
         if: *publish
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: oomph-${{ matrix.image }}
           path: ${{ runner.temp }}/image.tar.gz
@@ -86,27 +86,77 @@ jobs:
     needs: build
     runs-on: ubuntu-24.04
     permissions:
+      contents: write
       packages: write
     strategy:
       matrix:
         image: [ci, docs]
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: oomph-${{ matrix.image }}
           path: ${{ runner.temp }}
 
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push revision and latest tags
+        id: push-tags
+        shell: bash
         run: |
           docker load --input "$RUNNER_TEMP/image.tar.gz"
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/oomph-${{ matrix.image }}"
-          docker tag "oomph-${{ matrix.image }}:test" "$image:sha-$GITHUB_SHA"
-          docker tag "$image:sha-$GITHUB_SHA" "$image:latest"
-          docker push "$image:sha-$GITHUB_SHA"
+          revision="$image:sha-$GITHUB_SHA"
+          docker tag "oomph-${{ matrix.image }}:test" "$revision"
+          docker tag "$revision" "$image:latest"
+          docker push "$revision"
           docker push "$image:latest"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+      - name: Verify published CI digest is publicly pullable
+        id: push-digest
+        if: &update_manifest matrix.image == 'ci' && github.repository == 'oomph-lib/oomph-lib'
+        shell: bash
+        env:
+          REVISION: ${{ steps.push-tags.outputs.revision }}
+        run: |
+          digest=$(docker buildx imagetools inspect "$REVISION" --format '{{json .Manifest}}' | jq -er .digest)
+          if [[ ! "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Registry did not return a valid image digest"
+            exit 1
+          fi
+          image_ref="${REVISION%:*}@$digest"
+          if ! docker --config "$RUNNER_TEMP/anonymous-docker" manifest inspect "$image_ref" >/dev/null; then
+            echo "::error::The CI image must be publicly pullable before its digest can be pinned"
+            exit 1
+          fi
+          echo "image-ref=$image_ref" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout for manifest update
+        if: *update_manifest
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/image-digest.yaml
+          sparse-checkout-cone-mode: false
+
+      - name: Commit updated manifest
+        if: *update_manifest
+        env:
+          IMAGE_REF: ${{ steps.push-digest.outputs.image-ref }}
+        run: |
+          printf 'Published CI image: `%s`\n' "$IMAGE_REF" >> "$GITHUB_STEP_SUMMARY"
+          printf 'ci-image: %s\n' "$IMAGE_REF" > .github/image-digest.yaml
+          git add .github/image-digest.yaml
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "ci: update oomph-ci image digest ($GITHUB_SHA)"
+          if ! git push origin HEAD:main; then
+            echo "::error::Could not update main; use the published CI image from the job summary to update .github/image-digest.yaml in a pull request"
+            exit 1
+          fi
