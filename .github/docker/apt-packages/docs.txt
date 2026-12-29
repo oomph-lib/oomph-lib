@@ -1,0 +1,54 @@
+# Build tools
+cmake
+ninja-build
+
+# The Doxygen-generated LaTeX refman pages are driven by 'make', and epstopdf
+# needs ghostscript to convert the encapsulated PostScript figures.
+make
+ghostscript
+
+# TeX Live pulls in the fontconfig runtime library but not the package itself, so
+# pdflatex cannot write a font cache and emits "No writable cache directories".
+fontconfig
+
+# listofitems.sty is required by the Doxygen refman style but ships in
+# texlive-plain-generic, not in texlive-latex-extra.
+texlive-plain-generic
+
+# doc/CMakeLists.txt declares project(doc LANGUAGES C CXX Fortran) needs compilers.
+gcc
+g++
+gfortran
+
+# Documentation
+doxygen
+texlive
+texlive-latex-extra
+texlive-font-utils
+texlive-latex-recommended
+texlive-publishers
+texlive-metapost
+latexmk
+texlive-xetex
+
+# Python
+python3
+python3-pip
+
+# Utilities
+git
+curl
+ca-certificates
+tar
+gzip
+xz-utils
+unzip
+
+# Core utilities
+coreutils
+findutils
+procps
+
+# Locale
+locales
+tzdata

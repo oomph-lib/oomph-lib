@@ -1,0 +1,20 @@
+ARG CI_IMAGE=oomph-ci:local
+
+FROM ${CI_IMAGE} AS dev
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        vim \
+        nano \
+        tmux \
+        htop \
+        tree \
+    && rm -rf /var/lib/apt/lists/*
+
+USER oomphci
+
+WORKDIR /workspace
+
+CMD ["/bin/bash"]
