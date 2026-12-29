@@ -1,0 +1,39 @@
+name: Resolve CI image
+
+on:
+  workflow_call:
+    outputs:
+      image-ref:
+        description: Pinned CI image reference, or empty before the first publish
+        value: ${{ jobs.resolve.outputs.image-ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    outputs:
+      image-ref: ${{ steps.manifest.outputs.image-ref }}
+    steps:
+      - name: Check out manifest
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/image-digest.yaml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Read image digest
+        id: manifest
+        shell: bash
+        run: |
+          manifest=$(cat .github/image-digest.yaml)
+          if [[ "$manifest" == 'ci-image: ""' ]]; then
+            image=
+          elif [[ "$manifest" =~ ^ci-image:\ (ghcr\.io/oomph-lib/oomph-ci@sha256:[0-9a-f]{64})$ ]]; then
+            image=${BASH_REMATCH[1]}
+          else
+            echo "::error::Invalid CI image manifest"
+            exit 1
+          fi
+          echo "image-ref=$image" >> "$GITHUB_OUTPUT"
