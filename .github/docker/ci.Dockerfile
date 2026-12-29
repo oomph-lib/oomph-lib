@@ -125,7 +125,7 @@ RUN chown -R oomphci:oomphci /workspace \
 FROM user AS smoke-test
 
 # Copy smoke test script
-COPY .github/docker/smoke-test.sh /opt/oomph-ci/smoke-test.sh
+COPY .github/scripts/docker/smoke-tests/ci.sh /opt/oomph-ci/smoke-test.sh
 
 # Make it executable
 RUN chmod +x /opt/oomph-ci/smoke-test.sh
@@ -145,7 +145,7 @@ USER root
 
 # Copy the start-up wrapper, which runs as root and then re-execs the real command
 # as oomphci once the workspace permissions have been settled.
-COPY .github/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
+COPY .github/scripts/docker/entrypoint.sh /opt/oomph-ci/entrypoint.sh
 RUN chmod +x /opt/oomph-ci/entrypoint.sh
 
 ENTRYPOINT ["/opt/oomph-ci/entrypoint.sh"]

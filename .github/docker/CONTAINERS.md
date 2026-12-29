@@ -4,6 +4,9 @@ Both `linux/amd64` images use the same Ubuntu 24.04 base pinned by digest.
 They contain tools, not a checkout of oomph-lib. Run the examples from the
 repository root.
 
+Dockerfiles and package manifests live here. The entrypoint, build probes,
+and smoke tests live in [`.github/scripts/docker`](../scripts/docker).
+
 | Image | Purpose |
 | --- | --- |
 | `ghcr.io/oomph-lib/oomph-ci` | GCC, G++, GFortran, CMake, Ninja, OpenMPI and ccache for library builds and self-tests |
@@ -12,7 +15,8 @@ repository root.
 ## Build and publish in GitHub Actions
 
 [CI images](../workflows/ci-images.yaml) runs for pull requests and pushes to
-`main` that change `.github/docker/**`, `.dockerignore` or the workflow itself.
+`main` that change `.github/docker/**`, `.github/scripts/docker/**`,
+`.dockerignore` or the workflow itself.
 Use **Run workflow** to rebuild both images without the layer cache, for
 example to refresh apt packages without changing the manifests.
 
@@ -56,11 +60,11 @@ Use a **fresh checkout** for the build probes. They write to the source tree;
 `oomph_build.py` rejects existing build and install directories by default in its own internal integration process.
 
 ```bash
-docker run --rm -v "$PWD:/workspace" oomph-ci:local bash .github/docker/ci-probe.sh
-docker run --rm -v "$PWD:/workspace" oomph-docs:local bash .github/docker/docs-probe.sh
+docker run --rm -v "$PWD:/workspace" oomph-ci:local bash .github/scripts/docker/probes/ci.sh
+docker run --rm -v "$PWD:/workspace" oomph-docs:local bash .github/scripts/docker/probes/docs.sh
 ```
 
-For an interactive shell, replace `bash .github/docker/ci-probe.sh` with
+For an interactive shell, replace `bash .github/scripts/docker/probes/ci.sh` with
 `bash` and add `-it` to `docker run`. To build documentation without cleaning
 the results:
 

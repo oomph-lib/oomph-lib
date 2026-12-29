@@ -5,6 +5,7 @@ on:
     paths: &image-paths
       - ".dockerignore"
       - ".github/docker/**"
+      - ".github/scripts/docker/**"
       - ".github/workflows/ci-images.yaml"
   push:
     branches: [main]
@@ -63,7 +64,7 @@ jobs:
             test -w /workspace
             test "$(git config --global --get safe.directory)" = /workspace
             test "$(git rev-parse --show-toplevel)" = /workspace
-            bash .github/docker/${{ matrix.image }}-probe.sh
+            bash .github/scripts/docker/probes/${{ matrix.image }}.sh
           '
 
       - name: Save tested image
