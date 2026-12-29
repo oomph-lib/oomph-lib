@@ -153,6 +153,9 @@ namespace oomph
       this->Isotropic_growth_fct_pt =
         cast_father_element_pt->isotropic_growth_fct_pt();
 
+      // Set pointer to prestress function
+      this->Prestress_fct_pt = cast_father_element_pt->prestress_fct_pt();
+
       // Set pointer to body force function
       this->Body_force_fct_pt = cast_father_element_pt->body_force_fct_pt();
 
@@ -395,6 +398,9 @@ namespace oomph
       // Set pointer to isotropic growth function
       this->Isotropic_growth_fct_pt =
         cast_father_element_pt->isotropic_growth_fct_pt();
+
+      // Set pointer to prestress function
+      this->Prestress_fct_pt = cast_father_element_pt->prestress_fct_pt();
 
       // Set pointer to body force function
       this->Body_force_fct_pt = cast_father_element_pt->body_force_fct_pt();
