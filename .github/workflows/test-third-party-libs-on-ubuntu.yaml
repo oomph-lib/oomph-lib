@@ -1,44 +1,35 @@
-# ------------------------------------------------------------------------------
-
 name: Test third-party libraries (Ubuntu)
 
 concurrency:
-  # One active run per PR or per ref (branch), cancel older ones
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
-# Test third-party libs building ONLY if we edited code in external_distributions/
 on:
   push:
-    paths:
+    paths: &tpl_paths
       - ".github/workflows/test-third-party-libs-on-ubuntu.yaml"
+      - ".github/workflows/resolve-ci-image.yaml"
+      - ".github/image-digest.yaml"
       - "external_distributions/CMakeLists.txt"
       - "external_distributions/cmake/**"
       - "oomph_build.py"
   pull_request:
-    # Run for PRs targeting main or development
     branches:
       - main
       - development
-    paths:
-      - ".github/workflows/test-third-party-libs-on-ubuntu.yaml"
-      - "external_distributions/CMakeLists.txt"
-      - "external_distributions/cmake/**"
-      - "oomph_build.py"
+    paths: *tpl_paths
 
-# Print the output of a test if it fails
 env:
   CTEST_OUTPUT_ON_FAILURE: 1
-  # Enable oversubscription for OpenMPI to handle MPI-enabled tests requiring
-  # more processors than are available
   OMPI_MCA_rmaps_base_oversubscribe: 1
   MUMPS_UPSTREAM_VERSION: &mumps_upstream_version 5.8.1
 
-# ------------------------------------------------------------------------------
-
 jobs:
+  resolve-image:
+    uses: ./.github/workflows/resolve-ci-image.yaml
+
   cache-mumps:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Grab actions (only) from oomph-lib repository
         uses: actions/checkout@v6
@@ -54,40 +45,52 @@ jobs:
           mumps-version: *mumps_upstream_version
 
   build:
-    needs: cache-mumps
+    needs: [resolve-image, cache-mumps]
     strategy:
       fail-fast: false
       matrix:
         mpi: ["OFF", "ON"]
 
-    runs-on: ubuntu-latest
+    name: TPL tests (MPI=${{ matrix.mpi }})
+    runs-on: ubuntu-24.04
+    container:
+      image: ${{ needs.resolve-image.outputs.image-ref }}
+      options: --shm-size=1g
+      env:
+        OMPI_ALLOW_RUN_AS_ROOT: 1
+        OMPI_ALLOW_RUN_AS_ROOT_CONFIRM: 1
+
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 1
+          persist-credentials: false
 
-      - name: Install dependencies
+      - name: Install native dependencies
+        if: needs.resolve-image.outputs.image-ref == ''
         run: sudo apt-get update && sudo apt-get install -y gfortran ninja-build
 
-      - name: Install MPI dependencies (if required)
-        if: matrix.mpi == 'ON'
+      - name: Install native MPI dependencies
+        if: needs.resolve-image.outputs.image-ref == '' && matrix.mpi == 'ON'
         run: sudo apt-get install -y openmpi-bin libopenmpi-dev
+
+      - name: Get CMake v3.24
+        if: needs.resolve-image.outputs.image-ref == ''
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: "~3.24.0"
 
       - name: Restore MUMPS tarball
         uses: ./.github/actions/restore-mumps
         with:
           mumps-version: *mumps_upstream_version
 
-      - name: Get CMake v3.24
-        uses: lukka/get-cmake@latest
-        with:
-          cmakeVersion: "~3.24.0"
-
-      - name: Check CMake version
-        run: cmake --version
-
       - name: Configure, build, and install
         id: build
+        shell: bash
         run: |
+          set -euo pipefail
           python3 oomph_build.py \
             --OOMPH_ENABLE_MPI=${{ matrix.mpi }} \
             --ext-OOMPH_ENABLE_THIRD_PARTY_LIBRARY_TESTS=ON \
@@ -108,4 +111,3 @@ jobs:
       - name: Propagate build status
         if: steps.build.outcome == 'failure'
         run: exit 1
-# ------------------------------------------------------------------------------
