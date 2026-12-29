@@ -1,10 +1,3 @@
-# Reusable self-test workflow for oomph-lib.
-# Owns a single matrix case: the caller supplies runner, container
-# image, MPI/TPL flags, and test-selection parameters.
-
-# The caller owns the four-way matrix so that aggregate gates can express OS-level concerns cleanly.
-
-
 name: Reusable self-tests
 
 on:
@@ -50,9 +43,14 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   CTEST_OUTPUT_ON_FAILURE: 1
   OOMPH_DELETE_VALIDATION_DIRECTORY_AFTER_SUCCESSFUL_TEST: "yes"
+  OMPI_MCA_rmaps_base_oversubscribe: 1
 
 jobs:
   validate-inputs:
@@ -90,13 +88,32 @@ jobs:
           if [[ "$RUNNER_LABEL" =~ ^macos ]] && [ -n "$CONTAINER_IMAGE" ]; then
             echo "::error::container-image must be empty for macOS"; exit 1
           fi
-          [ -z "$CONTAINER_IMAGE" ] || [[ "$CONTAINER_IMAGE" =~ @sha256: ]] || {
+          [ -z "$CONTAINER_IMAGE" ] || [[ "$CONTAINER_IMAGE" =~ ^[^[:space:]]+@sha256:[0-9a-f]{64}$ ]] || {
             echo "::error::container-image must have @sha256: digest"; exit 1; }
 
-  self-tests:
+  cache-mumps:
     needs: validate-inputs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/actions/cache-mumps
+          persist-credentials: false
+
+      - uses: ./.github/actions/cache-mumps
+        with:
+          mumps-version: ${{ inputs.mumps-version }}
+
+  self-tests:
+    needs: cache-mumps
     runs-on: ${{ inputs.runner }}
-    container: ${{ inputs.container-image != '' && fromJSON(format('"{0}"', inputs.container-image)) || null }}
+    container:
+      image: ${{ inputs.container-image }}
+      options: --shm-size=1g
+      env:
+        OMPI_ALLOW_RUN_AS_ROOT: 1
+        OMPI_ALLOW_RUN_AS_ROOT_CONFIRM: 1
+        OMPI_MCA_btl_vader_single_copy_mechanism: none
     timeout-minutes: 120
 
     outputs:
@@ -107,7 +124,7 @@ jobs:
 
     steps:
       - name: Check out oomph-lib repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 1
           persist-credentials: false
@@ -132,11 +149,21 @@ jobs:
         if: inputs.enable-mpi == 'ON' && startsWith(inputs.runner, 'macos')
         run: brew install open-mpi
 
-      - name: Verify container image tools
+      - name: Verify container runtime
         if: inputs.container-image != ''
         run: |
-          cmake --version | head -n1 && ninja --version && python3 --version && gcc --version | head -n1
-          cat /opt/oomph-ci/versions.txt 2>/dev/null || true
+          id
+          test -w "$GITHUB_WORKSPACE"
+          test -w "$HOME"
+          cmake --version
+          ninja --version
+          python3 --version
+          gcc --version
+          ccache --version
+          if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+            mpirun --version
+          fi
+          df -h /dev/shm
 
       - name: Restore MUMPS tarball
         uses: ./.github/actions/restore-mumps
@@ -145,19 +172,26 @@ jobs:
 
       - name: Configure ccache
         run: |
-          [ -z "${CCACHE_DIR:-}" ] && echo "CCACHE_DIR=${{ github.workspace }}/.oomph-build-cache" >> "$GITHUB_ENV"
+          CCACHE_PATH="${GITHUB_WORKSPACE}/.oomph-build-cache"
+          mkdir -p "$CCACHE_PATH"
+          echo "CCACHE_DIR=$CCACHE_PATH" >> "$GITHUB_ENV"
+          echo "CCACHE_BASEDIR=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
           echo "CCACHE_MAXSIZE=500M" >> "$GITHUB_ENV"
           echo "CCACHE_COMPRESS=true" >> "$GITHUB_ENV"
-          ccache -z
 
       - name: Restore ccache
         id: ccache-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ github.workspace }}/.oomph-build-cache
-          key: ccache-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}
+          key: &ccache_key ccache-${{ runner.os }}-${{ runner.arch }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.mode }}
+          restore-keys: ccache-${{ runner.os }}-${{ runner.arch }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-
+
+      - name: Reset ccache stats
+        run: ccache -z
 
       - name: Get CMake v3.24
+        if: inputs.container-image == ''
         uses: lukka/get-cmake@latest
         with:
           cmakeVersion: "~3.24.0"
@@ -167,6 +201,8 @@ jobs:
 
       - name: Record dependency versions
         id: deps
+        env:
+          CONTAINER_IMAGE: ${{ inputs.container-image }}
         run: |
           set -euo pipefail
           DEPS="deps.txt"
@@ -179,7 +215,13 @@ jobs:
               cc --version | head -n1
               c++ --version | head -n1
               dpkg -s libc6 | grep Version | awk '{print "pthread="$2}'
-              [ "${{ inputs.enable-mpi }}" = "ON" ] && dpkg -s openmpi-bin | grep Version | awk '{print "openmpi-bin="$2}'
+              if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+                dpkg -s openmpi-bin | grep Version | awk '{print "openmpi-bin="$2}'
+                dpkg -s libopenmpi-dev | grep Version | awk '{print "libopenmpi-dev="$2}'
+              fi
+              if [ -n "$CONTAINER_IMAGE" ]; then
+                echo "container_image=$CONTAINER_IMAGE"
+              fi
             } > "$DEPS"
           else
             {
@@ -187,7 +229,9 @@ jobs:
               brew list --versions openblas
               cc --version | head -n1
               c++ --version | head -n1
-              [ "${{ inputs.enable-mpi }}" = "ON" ] && brew list --versions open-mpi
+              if [ "${{ inputs.enable-mpi }}" = "ON" ]; then
+                brew list --versions open-mpi
+              fi
             } > "$DEPS"
           fi
 
@@ -270,11 +314,14 @@ jobs:
 
       - name: Run self-tests
         id: demo-drivers
+        env:
+          TEST_JOBS: ${{ inputs.test-jobs }}
+          TEST_DIRECTORY: ${{ inputs.test-directory }}
         run: |
           set -euo pipefail
 
-          if [ -n "${{ inputs.test-jobs }}" ]; then
-            JOBS="${{ inputs.test-jobs }}"
+          if [ -n "$TEST_JOBS" ]; then
+            JOBS="$TEST_JOBS"
           else
             RAW=$([[ "${{ runner.os }}" = "Linux" ]] && nproc || sysctl -n hw.logicalcpu)
             JOBS=$((RAW > 8 ? 8 : RAW))
@@ -282,7 +329,7 @@ jobs:
           echo "CTest parallelism: $JOBS"
 
           if [ "${{ inputs.mode }}" = "selected" ]; then
-            TEST_DIR="demo_drivers/build/${{ inputs.test-directory }}"
+            TEST_DIR="demo_drivers/build/$TEST_DIRECTORY"
             [ -f "$TEST_DIR/CTestTestfile.cmake" ] || { echo "::error::Invalid test dir: $TEST_DIR"; exit 1; }
             ctest --preset ci --test-dir "$TEST_DIR" --no-tests=error -j "$JOBS"
           else
@@ -312,7 +359,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ github.workspace }}/.oomph-build-cache
-          key: ccache-${{ runner.os }}-MPI_${{ inputs.enable-mpi }}-TPL_${{ inputs.extended-tpls }}-${{ github.run_id }}
+          key: *ccache_key
 
       - name: Save TPL cache
         if: steps.tpl-cache.outputs.cache-hit != 'true'
@@ -372,6 +419,7 @@ jobs:
             echo "| CTest outcome | ${{ steps.demo-drivers.outcome }} |"
             echo "| ccache hit | ${{ steps.ccache-cache.outputs.cache-hit || 'miss' }} |"
             echo "| TPL cache hit | ${{ steps.tpl-cache.outputs.cache-hit || 'miss' }} |"
+            echo "| ccache dir | ${CCACHE_DIR:-unset} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Propagate CTest status
